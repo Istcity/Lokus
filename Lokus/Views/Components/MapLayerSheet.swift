@@ -3,25 +3,30 @@
 
 import SwiftUI
 
-/// Harita katmanları — kompakt yüzen düğme + alt sayfa.
+/// Harita katmanları ve altlık görünümü — yüzen düğme + alt sayfa.
 struct MapLayerToolbar: View {
     @Binding var activeOverlays: Set<MapOverlayType>
+    @Binding var mapBaseStyle: MapBaseStyle
     @State private var showSheet = false
+
+    private var badgeCount: Int {
+        activeOverlays.count + (mapBaseStyle == .standard ? 0 : 1)
+    }
 
     var body: some View {
         Button {
             showSheet = true
         } label: {
             ZStack(alignment: .topTrailing) {
-                Image(systemName: "square.3.layers.3d")
+                Image(systemName: mapBaseStyle == .satellite ? "globe.americas.fill" : "square.3.layers.3d")
                     .font(.title3)
                     .foregroundStyle(Color("AccentOrange"))
                     .padding(12)
                     .background(.ultraThinMaterial, in: Circle())
                     .shadow(radius: 2)
 
-                if activeOverlays.count > 0 {
-                    Text("\(activeOverlays.count)")
+                if badgeCount > 0 {
+                    Text("\(badgeCount)")
                         .font(.caption2.bold())
                         .foregroundStyle(.white)
                         .padding(4)
@@ -30,26 +35,58 @@ struct MapLayerToolbar: View {
                 }
             }
         }
-        .accessibilityLabel("Harita katmanları")
+        .accessibilityLabel("Harita katmanları ve görünüm")
         .sheet(isPresented: $showSheet) {
-            MapLayerSheet(activeOverlays: $activeOverlays)
-                .presentationDetents([.medium])
-                .presentationDragIndicator(.visible)
+            MapLayerSheet(
+                activeOverlays: $activeOverlays,
+                mapBaseStyle: $mapBaseStyle
+            )
+            .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
         }
     }
 }
 
 struct MapLayerSheet: View {
     @Binding var activeOverlays: Set<MapOverlayType>
+    @Binding var mapBaseStyle: MapBaseStyle
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    Text("Katmanlar yalnızca geo backend veya pilot seed alanında (ör. Kadıköy) görünür. Veri yoksa alt panelden resmi kaynaklara gidebilirsiniz.")
+                    Text("Katmanlar harita üzerinde renkli poligon/çizgi olarak gösterilir. Parsel (mavi), imar (turuncu), altyapı (yeşil), fay hatları (kırmızı), yüksek gerilim (sarı).")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    Text("Deprem riski katmanı: 59 aktif fay segmenti (KAF/DAF/Ege); analizde zemin çarpanı da uygulanır. Yüksek gerilim: 380/154 kV hatları ve geçiş noktaları (⚡). Pilot parsel/imar: Kadıköy.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Harita Görünümü") {
+                    ForEach(MapBaseStyle.allCases) { style in
+                        Button {
+                            mapBaseStyle = style
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: style.icon)
+                                    .frame(width: 28)
+                                    .foregroundStyle(mapBaseStyle == style ? Color("AccentOrange") : .secondary)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(style.title)
+                                        .font(.body.weight(.medium))
+                                        .foregroundStyle(.primary)
+                                    Text(style.subtitle)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: mapBaseStyle == style ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(mapBaseStyle == style ? Color("AccentOrange") : Color.secondary.opacity(0.4))
+                            }
+                        }
+                    }
                 }
 
                 Section("Harita Katmanları") {
@@ -77,9 +114,8 @@ struct MapLayerSheet: View {
                     }
                 }
             }
-            .navigationTitle("Katmanlar")
+            .navigationTitle("Harita Özellikleri")
             .navigationBarTitleDisplayMode(.inline)
-            .lokusNavigationBarLogo()
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Tamam") { dismiss() }

@@ -58,15 +58,22 @@ struct LokusBrandView: View {
     }
 
     var style: Style = .header
+    /// Uygulama içi cam kapsül; App Store ikonu ayrı asset (`AppIcon`).
+    var usesGlassBackground: Bool = true
 
     var body: some View {
         Image("LokusLogo")
             .resizable()
+            .renderingMode(.original)
             .scaledToFit()
             .frame(height: style.logoHeight)
             .padding(.horizontal, style.horizontalPadding)
             .padding(.vertical, style.verticalPadding)
-            .background { glassBackground }
+            .background {
+                if usesGlassBackground {
+                    glassBackground
+                }
+            }
             .accessibilityLabel("Lokus")
     }
 
@@ -77,38 +84,48 @@ struct LokusBrandView: View {
                 RoundedRectangle(cornerRadius: style.cornerRadius, style: .continuous)
                     .stroke(
                         LinearGradient(
-                            colors: [.white.opacity(0.5), .white.opacity(0.15)],
+                            colors: [
+                                Color.primary.opacity(0.12),
+                                Color.primary.opacity(0.04),
+                            ],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         ),
                         lineWidth: 0.75
                     )
             )
-            .shadow(color: .black.opacity(0.1), radius: style.shadowRadius, y: 2)
+            .shadow(color: Color.black.opacity(0.08), radius: style.shadowRadius, y: 2)
     }
 }
 
-/// Navigation bar için ortalanmış cam logo başlığı.
+/// Navigation bar için ortadan hizalı cam logo.
 struct LokusNavigationTitle: View {
     var style: LokusBrandView.Style = .toolbar
+    var usesGlassBackground: Bool = true
 
     var body: some View {
-        LokusBrandView(style: style)
+        LokusBrandView(style: style, usesGlassBackground: usesGlassBackground)
     }
 }
 
 extension View {
-    /// Ana sekme navigation bar'ına cam Lokus logosu ekler.
-    func lokusNavigationBarLogo(style: LokusBrandView.Style = .toolbar) -> some View {
+    /// Ana sekme navigation bar'ına Lokus logosu ekler.
+    /// - Parameters:
+    ///   - style: Logo boyutu (Keşfet için `.header` önerilir).
+    ///   - usesGlassBackground: Cam kapsül; harita üstünde genelde `false`.
+    func lokusNavigationBarLogo(
+        style: LokusBrandView.Style = .toolbar,
+        usesGlassBackground: Bool = true
+    ) -> some View {
         toolbar {
             ToolbarItem(placement: .principal) {
-                LokusNavigationTitle(style: style)
+                LokusNavigationTitle(style: style, usesGlassBackground: usesGlassBackground)
             }
         }
     }
 }
 
-#Preview {
+#Preview("Cam — koyu zemin") {
     ZStack {
         LinearGradient(
             colors: [Color("PrimaryNavy"), Color("AccentOrange").opacity(0.35)],
@@ -124,5 +141,12 @@ extension View {
             LokusBrandView(style: .compact)
         }
         .padding()
+    }
+}
+
+#Preview("Cam — açık zemin") {
+    ZStack {
+        Color("SurfaceWhite").ignoresSafeArea()
+        LokusBrandView(style: .header)
     }
 }

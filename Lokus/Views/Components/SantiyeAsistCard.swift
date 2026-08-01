@@ -27,6 +27,11 @@ struct SantiyeAsistCard: View {
                 }
             }
 
+            Text("İnşaat sahası maliyet takip uygulaması. Beton, demir, işçilik ve iskele birim fiyatlarını Şantiye Asist'te girersiniz; App Group ile Lokus fizibilite hesabına otomatik aktarılır.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
             if let costs {
                 Text("Güncel inşaat maliyetleri paylaşıldı · \(costs.lastUpdated.formatted(date: .abbreviated, time: .shortened))")
                     .font(.caption)
@@ -50,7 +55,7 @@ struct SantiyeAsistCard: View {
                         .buttonStyle(.bordered)
                 }
             } else {
-                Text("Şantiye Asist'te maliyetlerinizi kaydedin; Lokus otomatik olarak okur.")
+                Text("Henüz maliyet paylaşılmadı. Şantiye Asist'te proje maliyetlerinizi kaydedin; Lokus buradan okuyacaktır.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 

@@ -101,4 +101,39 @@ struct Infrastructure: Codable, Hashable {
     let naturalGas: Bool
     let road: Bool
     let internet: Bool
+    let publicTransport: Bool
+    let fiber: Bool
+
+    init(
+        electricity: Bool,
+        water: Bool,
+        naturalGas: Bool,
+        road: Bool,
+        internet: Bool,
+        publicTransport: Bool = false,
+        fiber: Bool = false
+    ) {
+        self.electricity = electricity
+        self.water = water
+        self.naturalGas = naturalGas
+        self.road = road
+        self.internet = internet
+        self.publicTransport = publicTransport
+        self.fiber = fiber
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        electricity = try c.decode(Bool.self, forKey: .electricity)
+        water = try c.decode(Bool.self, forKey: .water)
+        naturalGas = try c.decode(Bool.self, forKey: .naturalGas)
+        road = try c.decode(Bool.self, forKey: .road)
+        internet = try c.decode(Bool.self, forKey: .internet)
+        publicTransport = try c.decodeIfPresent(Bool.self, forKey: .publicTransport) ?? false
+        fiber = try c.decodeIfPresent(Bool.self, forKey: .fiber) ?? internet
+    }
+
+    var activeCount: Int {
+        [electricity, water, naturalGas, road, internet, publicTransport, fiber].filter { $0 }.count
+    }
 }

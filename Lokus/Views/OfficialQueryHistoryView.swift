@@ -20,20 +20,23 @@ struct OfficialQueryHistoryView: View {
                 )
             } else {
                 List {
-                    ForEach(store.records) { record in
-                        OfficialQueryHistoryRow(record: record) {
-                            openWeb(record)
-                        } onMap: {
-                            AppRouter.shared.openExplore(at: record.coordinate)
+                    Section {
+                        ForEach(Array(store.records.prefix(5))) { record in
+                            OfficialQueryHistoryRow(record: record) {
+                                openWeb(record)
+                            } onMap: {
+                                AppRouter.shared.openExplore(at: record.coordinate)
+                            }
                         }
+                        .onDelete(perform: delete)
+                    } footer: {
+                        Text("Yalnızca son 5 resmi sorgu gösterilir.")
                     }
-                    .onDelete(perform: delete)
                 }
             }
         }
-        .navigationTitle("Sorgu Geçmişi")
+        .navigationTitle("Son 5 Sorgu")
         .navigationBarTitleDisplayMode(.inline)
-        .lokusNavigationBarLogo()
         .toolbar {
             if !store.records.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -66,8 +69,9 @@ struct OfficialQueryHistoryView: View {
     }
 
     private func delete(at offsets: IndexSet) {
-        for index in offsets {
-            store.remove(id: store.records[index].id)
+        let visible = Array(store.records.prefix(5))
+        for index in offsets where index < visible.count {
+            store.remove(id: visible[index].id)
         }
     }
 }

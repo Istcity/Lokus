@@ -6,6 +6,7 @@
 // WARRANTY OF ANY KIND.
 
 import UIKit
+import BackgroundTasks
 
 /// SDK yaşam döngüsü delegesi — ağır SDK'lar lazy yüklenir.
 class AppDelegate: NSObject, UIApplicationDelegate {
@@ -13,6 +14,10 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        true
+        BackgroundDataRefreshScheduler.register()
+        BackgroundDataRefreshScheduler.scheduleNext()
+        BackgroundDataRefreshScheduler.runForegroundSyncIfStale()
+        Task { await FavoriteNotificationService.requestAuthorizationIfNeeded() }
+        return true
     }
 }

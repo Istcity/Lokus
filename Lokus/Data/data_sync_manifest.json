@@ -1,11 +1,21 @@
 {
-  "version": "1.1.0",
-  "updatedAt": "2026-06-27",
+  "version": "1.7.0",
+  "updatedAt": "2026-07-15",
   "files": [
+    {
+      "key": "turkey_public_facilities",
+      "path": "turkey_public_facilities.json",
+      "sha256": "e11f25ccfd57a069cf3fb54a813e0467b3f99c93d14819d80f66840e5951adbc"
+    },
     {
       "key": "fault_lines",
       "path": "fault_lines.json",
-      "sha256": "ccbe15d2bf8bba93918c658b7b91de98610f521943e436b175a686a1e4bc5b51"
+      "sha256": "6dbcaf0ffe90991b480eb70a90e2dcf4a97c0e69d75cc44162d29dfb53833042"
+    },
+    {
+      "key": "high_voltage_transmission",
+      "path": "high_voltage_transmission.json",
+      "sha256": "b082181b40b86aaeb8dc2656b203bb2eefb5e6f2ec9f9ef57213f461da6e495c"
     },
     {
       "key": "province_climate",
@@ -20,22 +30,52 @@
     {
       "key": "district_price_anchors",
       "path": "district_price_anchors.json",
-      "sha256": "8acc0ff31a997ec0db64022dda7033e08b95f7572f57fcd901f9c8b3357218de"
+      "sha256": "7f50f8375e980766cf252494e35714fbec9cf5064a12cb6313f36f553de51cc3"
+    },
+    {
+      "key": "tcmb_province_prices",
+      "path": "tcmb_province_prices.json",
+      "sha256": "332c4a3144ca4d4b6522ab2ba59fb4b4e7686cb6e25595d73916e6c26cbc24bd"
+    },
+    {
+      "key": "municipal_rayic_references",
+      "path": "municipal_rayic_references.json",
+      "sha256": "8b6f0570aa21c2e7a1696448fd8436d39cc9e05387f337f07d396602c7277327"
+    },
+    {
+      "key": "turkey_geography",
+      "path": "turkey_geography.json",
+      "sha256": "dbcfe5be8df5fb4ad2617ecab9be9b77b8884db45640e139203d7c6f3ef54090"
     },
     {
       "key": "water_landscape",
       "path": "water_landscape.json",
-      "sha256": "c5af343d1b73a5bdb2a15f33564c4f0bead85597342ad0210e92eb732a3cded6"
+      "sha256": "9e2056e377ce315099c7f94575fd16b54b434174f9eaa03ee13d876927194c4c"
+    },
+    {
+      "key": "district_centers",
+      "path": "district_centers.json",
+      "sha256": "1c6a9b8c884157efc68c810880b797a6726f0304d8d402798a7459e607b33419"
     },
     {
       "key": "regional_summary",
       "path": "regional_summary.json",
-      "sha256": "c5db31018d7cbf8b418e1ac0201ba5c31091fa927550c88ce202623d1b7d8781"
+      "sha256": "0fdc8f502d50df5d426118981183039b0a491c654d5af635d1ad746549c7da68"
     },
     {
       "key": "administrative_index",
       "path": "administrative_index.json",
-      "sha256": "61ff6a6d42ab3e5a82a43381c48a8952c743b8461aba1f803d8a72c81b12985c"
+      "sha256": "759ad45803444f9dc6974fb78fc650092130750375486c5d0de69975ee6dba4c"
+    },
+    {
+      "key": "settlement_reference_prices",
+      "path": "settlement_reference_prices.json",
+      "sha256": "2cc1302f600e06f3b1a2b334286e35aa1e55c860fc7f3ed9970069c8e7f527a3"
+    },
+    {
+      "key": "market_premium_locations",
+      "path": "market_premium_locations.json",
+      "sha256": "b571681366038e0133bf20ae515aefcfaa95a2b473fbfc16b769f1a7c60c9937"
     }
   ]
 }

@@ -21,26 +21,27 @@ actor GeoLayerService {
         region: MKCoordinateRegion,
         active: Set<MapOverlayType>
     ) async -> [GeoLayerFeature] {
-        guard AppConfiguration.isGeoBackendConfigured,
-              let base = AppConfiguration.geoBackendURL else { return [] }
-
-        let geoLayers = active.filter { $0 != .faultLines }
+        let geoLayers = active.filter { $0 != .faultLines && $0 != .highVoltageLines }
         guard !geoLayers.isEmpty else { return [] }
 
-        let bbox = bbox(for: region)
-        var all: [GeoLayerFeature] = []
-
-        await withTaskGroup(of: [GeoLayerFeature].self) { group in
-            for layer in geoLayers {
-                group.addTask {
-                    await self.fetchLayer(layer: layer, base: base, bbox: bbox)
+        var remote: [GeoLayerFeature] = []
+        if AppConfiguration.isGeoBackendConfigured, let base = AppConfiguration.geoBackendURL {
+            let bbox = bbox(for: region)
+            await withTaskGroup(of: [GeoLayerFeature].self) { group in
+                for layer in geoLayers {
+                    group.addTask {
+                        await self.fetchLayer(layer: layer, base: base, bbox: bbox)
+                    }
+                }
+                for await features in group {
+                    remote.append(contentsOf: features)
                 }
             }
-            for await features in group {
-                all.append(contentsOf: features)
-            }
         }
-        return all
+
+        if !remote.isEmpty { return remote }
+
+        return LocalGeoLayerLoader.fetchLayers(region: region, active: active)
     }
 
     private func fetchLayer(

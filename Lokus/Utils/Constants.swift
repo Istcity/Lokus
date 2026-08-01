@@ -14,8 +14,14 @@ enum Constants {
     static let premiumProductID = "lokus_premium_annual"
     static let premiumEntitlementID = "premium"
     static let revenueCatOfferingID = "default"
-    static let unlockDurationHours: TimeInterval = 2
+    /// Ödüllü reklam ile açılan geçici erişim süresi (dakika).
+    static let unlockDurationMinutes: TimeInterval = 5
     static let lastUnlockTimestampKey = "lastUnlockTimestamp"
+    /// İlk açılışta örnek bölge analizi gösterildi mi.
+    static let hasCompletedDiscoverTourKey = "hasCompletedDiscoverTour"
+    /// Tam ekran reklam: kullanıcı akışını bölmemek için seyrek gösterilir.
+    static let interstitialEveryNTaps = 25
+    static let interstitialTapCountKey = "interstitialTapCount"
     static let regionalSummaryFileName = "regional_summary"
     static let administrativeIndexFileName = "administrative_index"
     static let turkiyeAPIBaseURL = "https://api.turkiyeapi.dev/v2"
@@ -35,6 +41,7 @@ enum LokusError: LocalizedError {
     case odrDownloadFailed(Int)
     case santiyeAsistNotInstalled
     case premiumRequired
+    case offeringsEmpty
     case networkUnavailable
 
     var errorDescription: String? {
@@ -51,6 +58,8 @@ enum LokusError: LocalizedError {
             return "Şantiye Asist uygulaması yüklü değil veya henüz veri paylaşılmamış."
         case .premiumRequired:
             return "Bu özellik için Lokus Premium gerekli."
+        case .offeringsEmpty:
+            return "Premium paketi henüz hazır değil. RevenueCat Offerings’e lokus_premium_annual eklenmeli."
         case .networkUnavailable:
             return "Çevrimiçi yerleşim verisi alınamadı. Tahmini veriler gösteriliyor."
         }

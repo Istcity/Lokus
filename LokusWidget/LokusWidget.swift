@@ -102,9 +102,26 @@ struct LokusWidgetView: View {
 struct LokusWidget: Widget {
     let kind = "LokusWidget"
 
+    private func widgetDeepLink(for entry: LokusEntry) -> URL? {
+        guard entry.hasData else { return URL(string: "lokus://kesfet") }
+        let defaults = UserDefaults(suiteName: "group.com.sinannergiz.shared")
+        let lat = defaults?.double(forKey: "lokus_last_lat") ?? 0
+        let lon = defaults?.double(forKey: "lokus_last_lon") ?? 0
+        guard lat != 0, lon != 0 else { return URL(string: "lokus://widget") }
+        var components = URLComponents()
+        components.scheme = "lokus"
+        components.host = "widget"
+        components.queryItems = [
+            URLQueryItem(name: "lat", value: String(format: "%.5f", lat)),
+            URLQueryItem(name: "lon", value: String(format: "%.5f", lon)),
+        ]
+        return components.url
+    }
+
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: LokusProvider()) { entry in
             LokusWidgetView(entry: entry)
+                .widgetURL(widgetDeepLink(for: entry))
         }
         .configurationDisplayName("Son Bölge")
         .description("Son baktığınız gayrimenkul bölgesini gösterir.")

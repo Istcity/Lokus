@@ -4,6 +4,8 @@ Secrets.plist
 xcuserdata/
 DerivedData/
 build/
+Lokus/Data/.private/
+lokus-backend/data/.private/
 
 # Python
 .venv/

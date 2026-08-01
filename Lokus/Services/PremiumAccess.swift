@@ -3,23 +3,30 @@
 
 import Foundation
 
-/// Premium erişim — test bypass ve RevenueCat birleşimi.
+/// Premium erişim — Release sürümünde yalnızca doğrulanmış App Store aboneliği.
 enum PremiumAccess {
-    /// TestFlight / geliştirme: tüm premium özellikler açık, reklam kapısı yok.
+    /// Geliştirme için test bypass. Release sürümünde daima kapalıdır.
     static var bypassEnabled: Bool {
-        if AppConfiguration.testBypassPremium { return true }
         #if DEBUG
-        return true
+        AppConfiguration.testBypassPremium
         #else
-        return false
+        false
+        #endif
+    }
+
+    static var inviteUnlocked: Bool {
+        #if DEBUG
+        InviteCodeUnlock.isUnlocked
+        #else
+        false
         #endif
     }
 
     static func hasPremium(isSubscribed: Bool) -> Bool {
-        bypassEnabled || isSubscribed
+        bypassEnabled || inviteUnlocked || isSubscribed
     }
 
     static func hasFeatureAccess(isSubscribed: Bool, unlockedByAd: Bool) -> Bool {
-        bypassEnabled || isSubscribed || unlockedByAd
+        bypassEnabled || inviteUnlocked || isSubscribed || unlockedByAd
     }
 }

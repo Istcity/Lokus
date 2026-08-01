@@ -24,6 +24,9 @@ struct FaultLine: Codable, Identifiable, Hashable {
     let endLongitude: Double
     let magnitude: String
     let description: String
+    let system: String?
+    let region: String?
+    let isActive: Bool?
 
     var startCoordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: startLatitude, longitude: startLongitude)
@@ -32,18 +35,24 @@ struct FaultLine: Codable, Identifiable, Hashable {
     var endCoordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: endLatitude, longitude: endLongitude)
     }
+
+    var isActiveFault: Bool { isActive ?? true }
+
+    var systemLabel: String { system ?? "Aktif fay" }
 }
 
-/// Deprem risk seviyeleri.
+/// Deprem risk seviyeleri — fay mesafesi (ve zemin çarpanlı etkin mesafe) için.
 enum RiskLevel: String, CaseIterable {
     case low = "Düşük"
     case medium = "Orta"
     case high = "Yüksek"
 
-    /// Fay mesafesine göre risk seviyesi belirler (km).
+    /// Fay mesafesine göre taban risk seviyesi (km).
+    /// Yüksek: < 50 km · Orta: 50–100 km · Düşük: ≥ 100 km
+    /// Not: Nihai risk `EarthquakeRiskService` ile zemin çarpanıyla yeniden hesaplanır.
     static func from(distanceKm: Double) -> RiskLevel {
-        if distanceKm < 5 { return .high }
-        if distanceKm < 15 { return .medium }
+        if distanceKm < 50 { return .high }
+        if distanceKm < 100 { return .medium }
         return .low
     }
 }

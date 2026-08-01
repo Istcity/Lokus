@@ -10,31 +10,76 @@ import SwiftUI
 /// Açılış yasal uyarı ekranı.
 struct DisclaimerView: View {
     @AppStorage("disclaimerAccepted") private var accepted = false
+    @State private var acceptedTerms = false
+    @State private var showTerms = false
 
     var body: some View {
         if !accepted {
-            VStack(spacing: 24) {
-                LokusBrandView(style: .hero)
+            ScrollView {
+                VStack(spacing: 20) {
+                    LokusBrandView(style: .hero)
 
-                Text("Önemli Uyarı")
-                    .font(.title2.bold())
+                    Text("Önemli Uyarı")
+                        .font(.title2.bold())
 
-                Text("Lokus tarafından sunulan veriler bölgesel tahminlere ve geçmiş endekslere dayanmaktadır. Resmi imar durumu yerine geçmez. Yatırım kararı vermeden önce ilgili belediyelerden resmi imar durumu (çap) belgesi talep edilmelidir. Lokus, yatırım kararlarının sonuçlarından sorumlu tutulamaz.")
-                    .font(.body)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
+                    Text("Lokus tarafından sunulan veriler bölgesel tahminlere ve geçmiş endekslere dayanmaktadır. Resmi imar durumu yerine geçmez. Yatırım kararı vermeden önce ilgili belediyelerden resmi imar durumu (çap) belgesi talep edilmelidir. Lokus, yatırım kararlarının sonuçlarından sorumlu tutulamaz.")
+                        .font(.body)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
 
-                Button("Anladım, Devam Et") {
-                    accepted = true
+                    Text(LegalPriceAttribution.disclaimerPriceParagraph)
+                        .font(.footnote)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+
+                    Text(LokusLegalRights.shortRightsLine)
+                        .font(.caption)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+
+                    Button {
+                        showTerms = true
+                    } label: {
+                        Label("Kullanım Koşulları’nı oku", systemImage: "doc.plaintext")
+                            .font(.subheadline.weight(.semibold))
+                    }
+
+                    Toggle(isOn: $acceptedTerms) {
+                        Text(LokusLegalRights.termsSummary)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .tint(Color("AccentOrange"))
+
+                    Button("Anladım, Devam Et") {
+                        accepted = true
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color("AccentOrange"))
+                    .disabled(!acceptedTerms)
+
+                    Text(LokusLegalRights.copyrightLine)
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Color("AccentOrange"))
+                .padding(30)
             }
-            .padding(30)
+            .sheet(isPresented: $showTerms) {
+                NavigationStack {
+                    TermsOfUseView()
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("Kapat") { showTerms = false }
+                            }
+                        }
+                }
+            }
         }
     }
 }
 
 #Preview {
-    DisclaimerView()
+    NavigationStack {
+        DisclaimerView()
+    }
 }

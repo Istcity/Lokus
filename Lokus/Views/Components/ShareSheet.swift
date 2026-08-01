@@ -4,6 +4,12 @@
 import SwiftUI
 import UIKit
 
+/// Paylaşım sayfasına aktarılacak tek dosya.
+struct SharePayload: Identifiable, Equatable {
+    let id = UUID()
+    let url: URL
+}
+
 /// Sistem paylaşım sayfası.
 struct ShareSheet: UIViewControllerRepresentable {
     let items: [Any]

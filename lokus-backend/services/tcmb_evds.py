@@ -131,18 +131,111 @@ async def get_province_unit_price(plate: int) -> dict[str, Any] | None:
         return None
 
     value, period = _latest_value(rows, field)
-    if value is None:
+    if value is not None:
+        return {
+            "plateNumber": plate,
+            "provinceName": PLATE_TO_NAME.get(plate, str(plate)),
+            "housePricePerM2": round(value),
+            "period": period,
+            "source": "TCMB EVDS — Konut Birim Fiyatları (ortanca m²)",
+            "isOfficial": True,
+            "field": field,
+            "isInterpolated": False,
+        }
+
+    return await _interpolate_province_price(plate, rows, period_hint=period)
+
+
+async def _interpolate_province_price(
+    plate: int,
+    rows: list[dict[str, Any]],
+    period_hint: str | None,
+) -> dict[str, Any] | None:
+    """Doğrudan il verisi yoksa yakın iller + TR ortalaması ile tahmin."""
+    if not rows:
         return None
 
+    latest = rows[-1]
+    period = period_hint or latest.get("Tarih") or "—"
+
+    estimates: list[float] = []
+
+    tr_value, _ = _latest_value(rows, "TP_BIRIMFIYAT_TR")
+    if tr_value is not None:
+        estimates.append(tr_value)
+
+    target = PROVINCE_CENTROIDS.get(plate)
+    if target:
+        weighted_sum = 0.0
+        weight_total = 0.0
+        for other_plate, coord in PROVINCE_CENTROIDS.items():
+            if other_plate == plate:
+                continue
+            suffix = PLATE_TO_FIELD_SUFFIX.get(other_plate)
+            if not suffix:
+                continue
+            other_field = f"TP_BIRIMFIYAT_{suffix}"
+            other_value, _ = _latest_value(rows, other_field)
+            if other_value is None:
+                continue
+            dist = _haversine_km(target, coord)
+            if dist < 0.5:
+                continue
+            weight = 1.0 / (dist * dist)
+            weighted_sum += other_value * weight
+            weight_total += weight
+        if weight_total > 0:
+            estimates.append(weighted_sum / weight_total)
+
+    if not estimates:
+        return None
+
+    blended = sum(estimates) / len(estimates)
     return {
         "plateNumber": plate,
         "provinceName": PLATE_TO_NAME.get(plate, str(plate)),
-        "housePricePerM2": round(value),
-        "period": period,
-        "source": "TCMB EVDS — Konut Birim Fiyatları (ortanca m²)",
-        "isOfficial": True,
-        "field": field,
+        "housePricePerM2": round(blended / 500) * 500,
+        "period": str(period),
+        "source": "Yakın iller + piyasa ortalaması (tahmini)",
+        "isOfficial": False,
+        "isInterpolated": True,
     }
+
+
+def _haversine_km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    import math
+
+    lat1, lon1 = math.radians(a[0]), math.radians(a[1])
+    lat2, lon2 = math.radians(b[0]), math.radians(b[1])
+    dlat = lat2 - lat1
+    dlon = lon2 - lon1
+    h = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
+    return 6371.0 * 2 * math.asin(math.sqrt(h))
+
+
+PROVINCE_CENTROIDS: dict[int, tuple[float, float]] = {
+    1: (37.0, 35.32), 2: (37.76, 38.28), 3: (38.75, 30.56), 4: (39.72, 43.05),
+    5: (40.65, 35.84), 6: (39.93, 32.86), 7: (36.90, 30.71), 8: (41.18, 41.82),
+    9: (37.86, 27.84), 10: (39.65, 27.88), 11: (40.15, 29.98), 12: (38.89, 40.50),
+    13: (38.40, 42.11), 14: (40.74, 31.61), 15: (37.72, 30.29), 16: (40.19, 29.06),
+    17: (40.16, 26.41), 18: (40.60, 33.61), 19: (40.55, 34.96), 20: (37.78, 29.09),
+    21: (37.91, 40.23), 22: (41.68, 26.56), 23: (38.68, 39.23), 24: (39.75, 39.50),
+    25: (39.90, 41.27), 26: (39.78, 30.52), 27: (37.07, 37.38), 28: (40.91, 38.39),
+    29: (40.46, 39.48), 30: (37.57, 43.74), 31: (36.40, 36.35), 32: (37.76, 30.56),
+    33: (36.81, 34.64), 34: (41.01, 28.98), 35: (38.42, 27.14), 36: (40.60, 43.10),
+    37: (41.39, 33.78), 38: (38.73, 35.48), 39: (41.73, 27.22), 40: (39.14, 34.17),
+    41: (40.85, 29.88), 42: (37.87, 32.48), 43: (39.42, 29.98), 44: (38.36, 38.31),
+    45: (38.62, 27.43), 46: (37.59, 36.94), 47: (37.32, 40.72), 48: (37.22, 28.36),
+    49: (38.74, 41.51), 50: (38.62, 34.72), 51: (37.97, 34.68), 52: (40.98, 37.88),
+    53: (41.02, 40.52), 54: (40.76, 30.38), 55: (41.29, 36.33), 56: (37.93, 41.95),
+    57: (42.03, 35.16), 58: (39.75, 37.02), 59: (40.98, 27.51), 60: (40.32, 36.55),
+    61: (41.00, 39.72), 62: (39.11, 39.54), 63: (37.16, 38.80), 64: (38.68, 29.41),
+    65: (38.49, 43.41), 66: (39.82, 34.81), 67: (41.46, 31.80), 68: (38.37, 34.04),
+    69: (40.26, 40.22), 70: (37.18, 33.23), 71: (39.85, 33.52), 72: (37.88, 41.14),
+    73: (37.52, 42.46), 74: (41.63, 32.34), 75: (41.11, 42.70), 76: (40.91, 43.88),
+    77: (40.65, 29.27), 78: (41.21, 32.62), 79: (36.72, 37.12), 80: (37.07, 36.25),
+    81: (40.84, 31.16),
+}
 
 
 async def get_national_kfe() -> dict[str, Any] | None:

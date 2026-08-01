@@ -22,6 +22,17 @@ enum CostSource: String, CaseIterable, Identifiable {
         case .marketAvg: "⚪ Piyasa Ort."
         }
     }
+
+    var shortInfo: String {
+        switch self {
+        case .santiyeAsist:
+            return "Şantiye Asist, Lokus ile aynı geliştirici ekosistemindeki inşaat maliyet takip uygulamasıdır. Sahada beton, demir, işçilik ve iskele birim fiyatlarını girersiniz; App Group üzerinden Lokus fizibilite hesabına aktarılır. Uygulama yüklü değilse veya maliyet paylaşılmamışsa bu kaynak pasif kalır."
+        case .manual:
+            return "Satış ve inşaat birim maliyetlerini kendiniz girersiniz. Senaryo karşılaştırması ve hassasiyet analizi için uygundur."
+        case .marketAvg:
+            return "Lokus’un bölge piyasa ortalaması (TCMB / rayiç / yerleşim referansları) kullanılır. Satış fiyatı kilitlenir; hızlı ön fizibilite için seçilir."
+        }
+    }
 }
 
 /// Fizibilite hesaplama girdileri.

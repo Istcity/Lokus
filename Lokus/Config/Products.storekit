@@ -65,7 +65,16 @@
     {
       "id" : "21517214",
       "localizations" : [
-
+        {
+          "description" : "PDF export and ad-free experience",
+          "displayName" : "Lokus Premium",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "PDF çıktısı ve reklamsız deneyim",
+          "displayName" : "Lokus Premium",
+          "locale" : "tr"
+        }
       ],
       "name" : "Lokus Premium",
       "subscriptions" : [
@@ -76,16 +85,21 @@
           "codeOffers" : [
 
           ],
-          "displayPrice" : "499.99",
+          "displayPrice" : "1999.00",
           "familyShareable" : false,
           "groupNumber" : 1,
           "internalID" : "6670123456",
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Sınırsız analiz, PDF belgeler ve reklamsız deneyim",
+              "description" : "Reklamsız deneyim, PDF rapor ve belge çıktısı",
               "displayName" : "Lokus Premium Yıllık",
               "locale" : "tr"
+            },
+            {
+              "description" : "Ad-free experience, PDF reports, and document export",
+              "displayName" : "Lokus Premium Annual",
+              "locale" : "en_US"
             }
           ],
           "productID" : "lokus_premium_annual",

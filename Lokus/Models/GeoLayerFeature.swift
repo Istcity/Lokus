@@ -27,11 +27,31 @@ struct GeoLayerFeature: Identifiable, Equatable {
         case .parcels: Color.blue
         case .infrastructure: Color.green
         case .faultLines: Color("DangerRed")
+        case .highVoltageLines: .yellow
+        case .rentalYield: Color("SuccessGreen")
         }
     }
 
     var fillColor: Color {
-        strokeColor.opacity(layer == .infrastructure ? 0 : 0.15)
+        switch layer {
+        case .zoning: strokeColor.opacity(0.22)
+        case .parcels: Color.blue.opacity(0.12)
+        case .infrastructure: strokeColor.opacity(0)
+        case .faultLines: strokeColor.opacity(0.1)
+        case .highVoltageLines: strokeColor.opacity(0.15)
+        case .rentalYield: strokeColor.opacity(0.2)
+        }
+    }
+
+    var lineWidth: CGFloat {
+        switch layer {
+        case .zoning: 2.5
+        case .parcels: 2.5
+        case .infrastructure: 4
+        case .faultLines: 3
+        case .highVoltageLines: 2.5
+        case .rentalYield: 2
+        }
     }
 }
 
@@ -121,6 +141,13 @@ enum GeoLayerParser {
         case .infrastructure:
             return props["tur"] as? String ?? layer.title
         case .faultLines:
+            return layer.title
+        case .highVoltageLines:
+            return props["name"] as? String ?? layer.title
+        case .rentalYield:
+            if let yield = props["yieldPercent"] as? Double {
+                return String(format: "%.1f%% getiri", yield)
+            }
             return layer.title
         }
     }

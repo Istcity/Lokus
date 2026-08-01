@@ -15,18 +15,21 @@ final class AdministrativeDataStore {
 
     private init() {}
 
+    func invalidateCache() {
+        cachedIndex = nil
+    }
+
     /// Tam idari indeksi yükler.
     func loadIndex() throws -> AdministrativeIndex {
         if let cachedIndex { return cachedIndex }
 
-        guard let url = Bundle.main.url(
-            forResource: Constants.administrativeIndexFileName,
-            withExtension: "json"
+        guard let data = VerifiedDataStore.shared.dataPreferringCache(
+            bundleResource: Constants.administrativeIndexFileName,
+            cacheKey: "administrative_index"
         ) else {
             throw LokusError.regionDataNotFound
         }
 
-        let data = try Data(contentsOf: url)
         let index = try JSONDecoder().decode(AdministrativeIndex.self, from: data)
         cachedIndex = index
         return index
@@ -49,5 +52,22 @@ final class AdministrativeDataStore {
             return nil
         }
         return (province, district)
+    }
+
+    /// district_centers.json anahtarından ilçe kaydını çözer (`istanbul|kadikoy`).
+    func district(fromCenterKey key: String) -> (ProvinceIndex, DistrictIndex)? {
+        let parts = key.split(separator: "|", omittingEmptySubsequences: false)
+        guard parts.count == 2 else { return nil }
+        let provinceKey = String(parts[0])
+        let districtKey = String(parts[1])
+        guard let index = try? loadIndex() else { return nil }
+        for province in index.provinces {
+            guard GeoUtils.normalize(province.name) == provinceKey else { continue }
+            guard let district = province.districts.first(where: { GeoUtils.normalize($0.name) == districtKey }) else {
+                return nil
+            }
+            return (province, district)
+        }
+        return nil
     }
 }

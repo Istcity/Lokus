@@ -27,4 +27,5 @@ struct ResolvedSettlement: Identifiable, Hashable {
     let dataSource: SettlementDataSource
     let officialPopulation: Int?
     let isNeighborhood: Bool
+    let settlementApiId: Int?
 }

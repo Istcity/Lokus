@@ -48,15 +48,42 @@ enum AppConfiguration {
 
     /// Test aşamasında premium + reklam kapılarını atla (`Secrets.plist` → TEST_BYPASS_PREMIUM).
     static var testBypassPremium: Bool {
+        #if DEBUG
         guard let raw = stringRaw(forKey: "TEST_BYPASS_PREMIUM") else {
             return true
         }
         return raw == "1" || raw.lowercased() == "true" || raw.lowercased() == "yes"
+        #else
+        guard let raw = stringRaw(forKey: "TEST_BYPASS_PREMIUM") else {
+            return false
+        }
+        return raw == "1" || raw.lowercased() == "true" || raw.lowercased() == "yes"
+        #endif
     }
 
     /// Premium ürün kimliği (App Store Connect Product ID).
     static var premiumProductID: String {
         string(forKey: "PREMIUM_PRODUCT_ID") ?? Constants.premiumProductID
+    }
+
+    /// TestFlight / iç test: Google resmi test reklam birimlerini kullan.
+    /// Secrets.plist → USE_ADMOB_TEST_ADS = true
+    static var useAdMobTestAds: Bool {
+        #if DEBUG
+        true
+        #else
+        guard let raw = stringRaw(forKey: "USE_ADMOB_TEST_ADS") else {
+            return false
+        }
+        return raw == "1" || raw.lowercased() == "true" || raw.lowercased() == "yes"
+        #endif
+    }
+
+    /// Google test birimleri (DEBUG veya USE_ADMOB_TEST_ADS).
+    enum AdMobTestIDs {
+        static let banner = "ca-app-pub-3940256099942544/2934735716"
+        static let interstitial = "ca-app-pub-3940256099942544/4411468910"
+        static let rewarded = "ca-app-pub-3940256099942544/1712485313"
     }
 
     /// RevenueCat API anahtarı gerçek bir değerle yapılandırılmış mı?
@@ -77,9 +104,35 @@ enum AppConfiguration {
         return url
     }
 
+    /// Uzak veri senkron tabanı (GitHub raw veya CDN).
+    static var dataSyncBaseURL: URL? {
+        guard let raw = string(forKey: "DATA_SYNC_BASE_URL"),
+              let url = URL(string: raw) else {
+            return nil
+        }
+        return url
+    }
+
     /// Geo backend yapılandırılmış mı?
     static var isGeoBackendConfigured: Bool {
         geoBackendURL != nil
+    }
+
+    /// TCMB EVDS3 API anahtarı — backend yoksa doğrudan EVDS çağrısı için.
+    static var tcmbEVDSAPIKey: String? {
+        string(forKey: "TCMB_EVDS_API_KEY")
+    }
+
+    static var isTCMBConfigured: Bool {
+        tcmbEVDSAPIKey != nil || isGeoBackendConfigured
+    }
+
+    /// Sahibinden kurumsal EİDS API — yalnızca resmi sözleşme sonrası etkinleştirin.
+    static var sahibindenCorporateAPIEnabled: Bool {
+        guard let raw = stringRaw(forKey: "SAHIBINDEN_CORPORATE_API_ENABLED") else {
+            return false
+        }
+        return raw == "1" || raw.lowercased() == "true" || raw.lowercased() == "yes"
     }
 
     /// Yasal veri kaynağı attribution metni.

@@ -8,12 +8,18 @@ enum OfficialQueryKind: String, Codable, CaseIterable {
     case parcel
     case zoning
     case infrastructure
+    case marketplaceSale
+    case marketplaceLand
+    case marketplaceRent
 
     var title: String {
         switch self {
         case .parcel: "Parsel (TKGM)"
         case .zoning: "İmar / e-Plan"
         case .infrastructure: "Altyapı"
+        case .marketplaceSale: "Satılık konut (Sahibinden)"
+        case .marketplaceLand: "Satılık arsa (Sahibinden)"
+        case .marketplaceRent: "Kiralık konut (Sahibinden)"
         }
     }
 
@@ -22,6 +28,7 @@ enum OfficialQueryKind: String, Codable, CaseIterable {
         case .parcel: "map"
         case .zoning: "building.2"
         case .infrastructure: "bolt"
+        case .marketplaceSale, .marketplaceLand, .marketplaceRent: "storefront"
         }
     }
 }
@@ -74,7 +81,8 @@ final class OfficialQueryLogStore: ObservableObject {
     @Published private(set) var records: [OfficialQueryRecord] = []
 
     private let storageKey = "official_query_log_v1"
-    private let maxRecords = 80
+    /// Profilde yalnızca son 5 resmi sorgu tutulur.
+    private let maxRecords = 5
 
     private init() {
         load()
@@ -153,10 +161,17 @@ final class OfficialQueryLogStore: ObservableObject {
               let decoded = try? JSONDecoder().decode([OfficialQueryRecord].self, from: data) else {
             return
         }
-        records = decoded
+        records = Array(decoded.prefix(maxRecords))
+        if decoded.count > maxRecords {
+            save()
+        }
     }
 
     private func save() {
+        let trimmed = Array(records.prefix(maxRecords))
+        if trimmed.count != records.count {
+            records = trimmed
+        }
         guard let data = try? JSONEncoder().encode(records) else { return }
         UserDefaults.standard.set(data, forKey: storageKey)
     }

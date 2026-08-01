@@ -1,5 +1,5 @@
 // MIT License
-// Copyright (c) 2025 Sinan Nergiz — Lokus Gayrimenkul Konum Radarı
+// Copyright (c) 2025 Sinan Nergiz — Lokus
 
 import Charts
 import SwiftUI
@@ -9,15 +9,51 @@ struct ROIAnalysisView: View {
     var preloadedVillage: Village?
 
     @StateObject private var viewModel = ROIViewModel()
+    @ObservedObject private var router = AppRouter.shared
     @State private var showDistrictPicker = false
-    @State private var showPDFShare = false
-    @State private var pdfURL: URL?
+    @State private var sharePayload: SharePayload?
+    @State private var showPremiumExportAlert = false
     @Environment(\.scenePhase) private var scenePhase
+    @FocusState private var focusedField: Field?
+
+    private enum Field: Hashable {
+        case salePrice, constructionCost, monthlyRent, growthRate
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 regionHeader
+                marketReferenceCard
+                InlineAdBanner()
+
+                priceTimeSeriesSection
+                costSourcePicker
+
+                inputSection
+
+                if let result = viewModel.result {
+                    metricsSection(result: result)
+                    projectionChart(result: result)
+
+                    mortgageSection()
+                    detailSection(result: result)
+
+                    Button {
+                        Task {
+                            guard await PremiumFeatureGate.ensureExportAccess() else {
+                                showPremiumExportAlert = true
+                                return
+                            }
+                            exportPDF(result: result)
+                        }
+                    } label: {
+                        Label("PDF Raporu Paylaş", systemImage: "doc.richtext")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color("AccentOrange"))
+                }
 
                 SantiyeAsistCard(
                     costs: viewModel.santiyeAsistCosts,
@@ -32,32 +68,20 @@ struct ROIAnalysisView: View {
                         viewModel.applyCostSource(.santiyeAsist)
                     }
                 )
-
-                costSourcePicker
-                inputSection
-
-                if let result = viewModel.result {
-                    metricsSection(result: result)
-                    projectionChart(result: result)
-                    detailSection(result: result)
-
-                    Button {
-                        exportPDF(result: result)
-                    } label: {
-                        Label("PDF Raporu Paylaş", systemImage: "doc.richtext")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Color("AccentOrange"))
-                }
             }
             .padding()
         }
-        .navigationTitle("Fizibilite")
+        .lokusInteractiveKeyboardDismiss()
+        .lokusKeyboardDoneToolbar()
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .lokusNavigationBarLogo()
         .task {
             await viewModel.configure(with: preloadedVillage)
+        }
+        .onChange(of: router.selectedTab) { _, tab in
+            if tab == .roi {
+                Task { await viewModel.consumeHandoffIfAvailable() }
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
@@ -69,12 +93,14 @@ struct ROIAnalysisView: View {
                 viewModel.loadVillage(province: province, district: district)
             }
         }
-        .sheet(isPresented: $showPDFShare) {
-            if let pdfURL {
-                ShareSheet(items: [pdfURL])
-            }
+        .sheet(item: $sharePayload) { payload in
+            ShareSheet(items: [payload.url])
         }
-        .lokusAdBanner()
+        .alert("Premium gerekli", isPresented: $showPremiumExportAlert) {
+            Button("Tamam", role: .cancel) {}
+        } message: {
+            Text(PremiumFeatureGate.exportDenialMessage)
+        }
     }
 
     private var regionHeader: some View {
@@ -83,8 +109,8 @@ struct ROIAnalysisView: View {
                 if let village = viewModel.village {
                     Text(village.name)
                         .font(.title2.bold())
-                    Text("Arsa: \(village.landPricePerM2.formatted()) ₺/m² · Konut: \(village.housePricePerM2.formatted()) ₺/m²")
-                        .font(.footnote)
+                    Text("Çok noktalı ortalama fiyat tahmini")
+                        .font(.caption)
                         .foregroundStyle(.secondary)
                     ZoningInfoRow(zoning: village.zoning, showDisclaimer: false)
                 } else {
@@ -117,10 +143,62 @@ struct ROIAnalysisView: View {
         }
     }
 
+    private var marketReferenceCard: some View {
+        GlassCardView {
+            VStack(alignment: .leading, spacing: 10) {
+                InfoTitle(
+                    title: "Lokus Piyasa Ortalaması",
+                    info: "Seçili bölge için TCMB, rayiç ve yerleşim referanslarından türetilen ortalama konut/arsa/inşaat m² fiyatlarıdır. Resmi ekspertiz veya satış vaadi değildir."
+                )
+
+                lockedRow("Konut m²", value: viewModel.marketHousePricePerM2)
+                lockedRow("Arsa m²", value: viewModel.marketLandPricePerM2)
+                lockedRow("İnşaat m²", value: viewModel.marketConstructionCostPerM2)
+
+                if let estimate = viewModel.priceEstimate {
+                    PriceReferenceCard(estimate: estimate, showCalibrationHint: true)
+                }
+
+                Text("Bu değerler bölge verisinden hesaplanır; manuel giriş bunları değiştirmez.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var priceTimeSeriesSection: some View {
+        if let plate = viewModel.activeProvincePlate, plate > 0 {
+            GlassCardView {
+                TCMBPriceChart(
+                    plate: plate,
+                    districtMultiplier: viewModel.activeDistrictMultiplier,
+                    title: "TCMB Fiyat Zaman Serisi"
+                )
+            }
+        }
+    }
+
+    private func mortgageSection() -> some View {
+        MortgageCalculatorCard(monthlyRent: viewModel.monthlyRent)
+    }
+
+    private func lockedRow(_ title: String, value: Double) -> some View {
+        HStack {
+            Text(title)
+                .foregroundStyle(.secondary)
+            Spacer()
+            Text("\(Int(value).formatted()) ₺/m²")
+                .font(.subheadline.bold())
+        }
+    }
+
     private var costSourcePicker: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Maliyet Kaynağı")
-                .font(.subheadline.bold())
+            InfoTitle(
+                title: "Maliyet Kaynağı",
+                info: "Fizibilitede inşaat/satış birim maliyetinin nereden alınacağını seçersiniz. Şantiye Asist gerçek saha maliyetlerini; Piyasa Ort. Lokus tahminini; Manuel Giriş kendi senaryonuzu kullanır."
+            )
             Picker("Maliyet Kaynağı", selection: $viewModel.costSource) {
                 ForEach(CostSource.allCases) { source in
                     Text(source.displayName).tag(source)
@@ -128,16 +206,30 @@ struct ROIAnalysisView: View {
             }
             .pickerStyle(.segmented)
             .onChange(of: viewModel.costSource) { _, newValue in
+                focusedField = nil
+                KeyboardDismiss.resign()
                 viewModel.applyCostSource(newValue)
+            }
+
+            Text(viewModel.costSource.shortInfo)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if viewModel.costSource == .marketAvg {
+                Text("Piyasa Ort. seçili — satış fiyatı kilitli.")
+                    .font(.caption2)
+                    .foregroundStyle(Color("SuccessGreen"))
             }
         }
     }
 
     private var inputSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Proje Parametreleri")
-                .font(.subheadline.bold())
-
+            InfoTitle(
+                title: "Proje Parametreleri",
+                info: "Arsa alanı, satış ve inşaat birim maliyetleri ile kira varsayımları. Değiştirdikçe ROI ve projeksiyon güncellenir."
+            )
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("Arsa Alanı")
@@ -165,34 +257,35 @@ struct ROIAnalysisView: View {
             }
 
             numericField(
-                title: "Satış Fiyatı (₺/m²)",
-                value: $viewModel.salePricePerM2,
-                onChange: { viewModel.calculate() }
+                title: viewModel.salePriceIsEditable ? "Senaryo Satış (₺/m²)" : "Satış — Piyasa Ort. (₺/m²)",
+                value: viewModel.salePriceIsEditable
+                    ? $viewModel.scenarioSalePricePerM2
+                    : .constant(viewModel.marketHousePricePerM2),
+                disabled: !viewModel.salePriceIsEditable,
+                field: .salePrice,
+                onChange: { viewModel.userDidEditSalePrice() }
             )
 
-            VStack(alignment: .leading, spacing: 6) {
-                numericField(
-                    title: "İnşaat Maliyeti (₺/m²)",
-                    value: $viewModel.constructionCostPerM2,
-                    disabled: !viewModel.constructionCostIsEditable,
-                    onChange: { viewModel.calculate() }
-                )
-                if !viewModel.constructionCostIsEditable {
-                    Text("Manuel giriş için \"Manuel Giriş\" kaynağını seçin.")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            }
+            numericField(
+                title: viewModel.constructionCostIsEditable ? "Senaryo İnşaat (₺/m²)" : "İnşaat — Piyasa Ort. (₺/m²)",
+                value: viewModel.constructionCostIsEditable
+                    ? $viewModel.scenarioConstructionCostPerM2
+                    : .constant(viewModel.displayedConstructionCostPerM2),
+                disabled: !viewModel.constructionCostIsEditable,
+                field: .constructionCost,
+                onChange: { viewModel.userDidEditConstructionCost() }
+            )
 
             VStack(alignment: .leading, spacing: 6) {
                 numericField(
                     title: "Aylık Kira (₺)",
                     value: $viewModel.monthlyRent,
+                    field: .monthlyRent,
                     onChange: { viewModel.userDidEditRent() }
                 )
                 if viewModel.rentUsesAutoEstimate {
                     HStack {
-                        Text("Otomatik tahmin")
+                        Text("Piyasa ortalamasından otomatik")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                         Spacer()
@@ -208,6 +301,7 @@ struct ROIAnalysisView: View {
             numericField(
                 title: "Yıllık Büyüme (%)",
                 value: $viewModel.annualGrowthRate,
+                field: .growthRate,
                 onChange: { viewModel.calculate() }
             )
         }
@@ -219,6 +313,7 @@ struct ROIAnalysisView: View {
         title: String,
         value: Binding<Double>,
         disabled: Bool = false,
+        field: Field,
         onChange: @escaping () -> Void
     ) -> some View {
         LabeledContent(title) {
@@ -226,24 +321,32 @@ struct ROIAnalysisView: View {
                 .keyboardType(.decimalPad)
                 .multilineTextAlignment(.trailing)
                 .disabled(disabled)
-                .opacity(disabled ? 0.5 : 1)
+                .opacity(disabled ? 0.55 : 1)
+                .focused($focusedField, equals: field)
                 .onChange(of: value.wrappedValue) { _, _ in onChange() }
         }
     }
 
     private func metricsSection(result: ROIResult) -> some View {
-        HStack(spacing: 16) {
+        let isNegative = result.profitMargin < 0 || result.grossProfit < 0
+        let tint = isNegative ? Color("DangerRed") : Color("SuccessGreen")
+
+        return VStack(alignment: .leading, spacing: 10) {
+            InfoTitle(
+                title: "Özet Metrikler",
+                info: "Kâr marjı: tahmini satış hasılatı eksi toplam maliyete göre yüzde getiri. Başa baş fiyatı: zarar etmeden satabileceğiniz minimum m² satış fiyatı."
+            )
+            HStack(spacing: 16) {
             VStack(alignment: .leading) {
                 Text("Kâr Marjı")
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                NumberTickerView(
-                    targetValue: max(result.profitMargin, 0),
-                    prefix: "",
-                    suffix: "%",
-                    duration: 1.2
-                )
+                Text(String(format: "%.1f%%", result.profitMargin))
+                    .font(.title3.bold())
+                    .foregroundStyle(tint)
             }
+            .accessibilityLabel("Kâr marjı yüzde \(String(format: "%.1f", result.profitMargin))")
+
             VStack(alignment: .leading) {
                 Text("Başa Baş Fiyatı")
                     .font(.caption)
@@ -255,15 +358,25 @@ struct ROIAnalysisView: View {
                     duration: 1.2
                 )
             }
+
+            if isNegative {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(Color("DangerRed"))
+                    .accessibilityLabel("Negatif getiri uyarısı")
+            }
         }
+        }
+        .padding(12)
+        .background(tint.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
     }
 
     private func projectionChart(result: ROIResult) -> some View {
         GlassCardView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("5 Yıllık Değer Projeksiyonu")
-                    .font(.headline)
-
+                InfoTitle(
+                    title: "5 Yıllık Değer Projeksiyonu",
+                    info: "Varsayılan yıllık değer artış oranına göre mülkün tahmini gelecek değeri. Gerçek piyasa getirisi farklı olabilir."
+                )
                 Chart(Array(result.fiveYearProjection.enumerated()), id: \.offset) { item in
                     LineMark(
                         x: .value("Yıl", item.offset),
@@ -290,7 +403,7 @@ struct ROIAnalysisView: View {
             resultRow("İnşaat Maliyeti", value: "\(result.totalConstructionCost.formatted()) ₺")
             resultRow("Toplam Maliyet", value: "\(result.totalCost.formatted()) ₺")
             resultRow("Tahmini Gelir", value: "\(result.totalRevenue.formatted()) ₺")
-            resultRow("Brüt Kâr", value: "\(result.grossProfit.formatted()) ₺")
+            resultRow("Brüt Kâr", value: "\(result.grossProfit.formatted()) ₺", highlightNegative: result.grossProfit < 0)
             resultRow("Kira Getirisi", value: String(format: "%.1f%%", result.rentalYieldPercent))
             resultRow("Geri Ödeme Süresi", value: String(format: "%.1f yıl", result.paybackYears))
         }
@@ -303,11 +416,13 @@ struct ROIAnalysisView: View {
         return "\(area.formatted(.number.precision(.fractionLength(0)))) m² (KAKS \(kaksText))"
     }
 
-    private func resultRow(_ title: String, value: String) -> some View {
+    private func resultRow(_ title: String, value: String, highlightNegative: Bool = false) -> some View {
         HStack {
             Text(title)
             Spacer()
-            Text(value).bold()
+            Text(value)
+                .bold()
+                .foregroundStyle(highlightNegative ? Color("DangerRed") : .primary)
         }
         .font(.subheadline)
     }
@@ -323,22 +438,26 @@ struct ROIAnalysisView: View {
             provincePlate: 0,
             dataSource: .estimated,
             officialPopulation: nil,
-            isNeighborhood: true
+            isNeighborhood: true,
+            settlementApiId: nil
         )
-        do {
-            pdfURL = try RegionReportGenerator().generateRegionReport(
-                village: village,
-                settlement: settlement.provinceName.isEmpty ? nil : settlement,
-                coordinate: LocationViewModel.shared.selectedCoordinate,
-                roiResult: result,
-                roiInputs: (
-                    landM2: viewModel.landAreaM2,
-                    salePrice: viewModel.salePricePerM2,
-                    constructionCost: viewModel.constructionCostPerM2
+        Task {
+            do {
+                let url = try await RegionReportGenerator().generateRegionReport(
+                    village: village,
+                    settlement: settlement.provinceName.isEmpty ? nil : settlement,
+                    coordinate: LocationViewModel.shared.selectedCoordinate,
+                    roiResult: result,
+                    roiInputs: (
+                        landM2: viewModel.landAreaM2,
+                        salePrice: viewModel.displayedSalePricePerM2,
+                        constructionCost: viewModel.displayedConstructionCostPerM2
+                    )
                 )
-            )
-            showPDFShare = true
-        } catch {}
+                await Task.yield()
+                ActivitySharePresenter.present(items: [url])
+            } catch {}
+        }
     }
 }
 

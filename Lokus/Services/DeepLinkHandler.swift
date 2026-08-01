@@ -32,10 +32,18 @@ enum DeepLinkHandler {
                 if let coordinate {
                     LocationViewModel.shared.update(coordinate: coordinate, address: "Deep link konumu")
                 }
+            case "widget", "sonbolge":
+                AppRouter.shared.selectedTab = .explore
+                if let coordinate {
+                    AppRouter.shared.openExplore(at: coordinate)
+                    LocationViewModel.shared.update(coordinate: coordinate, address: "Widget konumu")
+                }
             case "favoriler", "favorites":
                 AppRouter.shared.openFavoritesList()
-            case "tapu":
-                AppRouter.shared.selectedTab = .tapu
+            case "tapu", "hukuk", "glossary":
+                AppRouter.shared.openTapuGlossary()
+            case "piyasa", "market":
+                AppRouter.shared.selectedTab = .market
             default:
                 AppRouter.shared.selectedTab = .explore
             }
@@ -49,7 +57,9 @@ enum DeepLinkHandler {
         switch tab {
         case .explore: host = "kesfet"
         case .roi: host = "fizibilite"
-        default: host = "kesfet"
+        case .market: host = "piyasa"
+        case .documents: host = "belgeler"
+        case .profile: host = "profil"
         }
         var components = URLComponents()
         components.scheme = "lokus"

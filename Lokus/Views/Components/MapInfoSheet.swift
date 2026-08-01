@@ -3,20 +3,27 @@
 
 import SwiftUI
 
-/// Harita bilgi kartı — kısmi yükseklik, sürüklenebilir, içerik kaydırılabilir.
+/// Harita bilgi kartı — varsayılan yarım ekran; üstte konum haritada görünür kalır.
 enum MapInfoSheetDetents {
-    static let peek = PresentationDetent.fraction(0.34)
-    static let half = PresentationDetent.fraction(0.52)
-    static let expanded = PresentationDetent.medium
+    static let peek = PresentationDetent.fraction(0.32)
+    /// Yaklaşık yarım ekran — haritanın üst yarısı açık kalır.
+    static let half = PresentationDetent.fraction(0.50)
+    static let expanded = PresentationDetent.large
 
-    static var all: [PresentationDetent] { [peek, half, expanded] }
+    /// Açık sheet’te kullanılacak detent’ler — peek’e düşüp “özet”e dönmeyi engeller.
+    static var detail: Set<PresentationDetent> { [half, expanded] }
 }
 
 extension View {
     func mapInfoSheetStyle(detent: Binding<PresentationDetent>) -> some View {
-        presentationDetents(Set(MapInfoSheetDetents.all), selection: detent)
+        frame(maxWidth: .infinity)
+            .presentationDetents(MapInfoSheetDetents.detail, selection: detent)
             .presentationDragIndicator(.visible)
-            .presentationBackgroundInteraction(.enabled(upThrough: MapInfoSheetDetents.peek))
+            // Dikey kaydırma sheet içinde kalsın; yatay kayma / map pan kartı sürüklemesin.
+            .presentationContentInteraction(.scrolls)
+            // Analiz kartı açıkken harita pani kartı yatay kaydırmasın.
+            .presentationBackgroundInteraction(.disabled)
+            .interactiveDismissDisabled(false)
             .presentationCornerRadius(22)
     }
 }

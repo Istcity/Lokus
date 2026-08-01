@@ -9,28 +9,62 @@ import Foundation
 final class ROIViewModel: ObservableObject {
     @Published var village: Village?
     @Published var landAreaM2: Double = 500
-    @Published var salePricePerM2: Double = 0
-    @Published var constructionCostPerM2: Double = 18_500
-    @Published var monthlyRent: Double = 0
     @Published var annualGrowthRate: Double = 12
     @Published var costSource: CostSource = .marketAvg
     @Published var result: ROIResult?
     @Published private(set) var santiyeAsistCosts: ConstructionCosts?
     @Published private(set) var rentUsesAutoEstimate = true
 
+    /// Lokus piyasa ortalaması — kullanıcı değiştiremez.
+    @Published var priceEstimate: PriceEstimate?
+    @Published private(set) var marketHousePricePerM2: Double = 0
+    @Published private(set) var marketLandPricePerM2: Double = 0
+    @Published private(set) var marketConstructionCostPerM2: Double = 18_500
+
+    /// Yalnızca "Manuel Giriş" senaryosunda düzenlenebilir.
+    @Published var scenarioSalePricePerM2: Double = 0
+    @Published var scenarioConstructionCostPerM2: Double = 18_500
+    @Published var monthlyRent: Double = 0
+
+    private var activeProvince: ProvinceIndex?
+    private var activeDistrict: DistrictIndex?
+
     private let appGroupManager = AppGroupManager.shared
-    private var manualConstructionCost: Double = 18_500
 
     var isSantiyeAsistAvailable: Bool { santiyeAsistCosts != nil }
     var constructionCostIsEditable: Bool { costSource == .manual }
+    var salePriceIsEditable: Bool { costSource == .manual }
+    var activeProvincePlate: Int? { activeProvince?.plateNumber }
+    var activeDistrictMultiplier: Double {
+        guard let province = activeProvince, let district = activeDistrict else { return 1.0 }
+        return DistrictPricePremium.multiplier(district: district, province: province)
+    }
 
-    /// Önceden yüklenmiş köy ile başlatır.
+    var displayedConstructionCostPerM2: Double {
+        switch costSource {
+        case .marketAvg: marketConstructionCostPerM2
+        case .manual: scenarioConstructionCostPerM2
+        case .santiyeAsist:
+            santiyeAsistCosts?.derivedBuildingCostPerM2 ?? marketConstructionCostPerM2
+        }
+    }
+
+    var displayedSalePricePerM2: Double {
+        costSource == .manual ? scenarioSalePricePerM2 : marketHousePricePerM2
+    }
+
+    /// Önceden yüklenmiş köy ile başlatır; varsa keşfet aktarımını tüketir.
     func configure(with preloadedVillage: Village?) async {
+        if let handoff = FeasibilityContextStore.consume() {
+            await configureFromHandoff(handoff)
+            return
+        }
+
         refreshSantiyeAsistStatus()
 
         if let preloadedVillage {
             village = preloadedVillage
-            salePricePerM2 = preloadedVillage.housePricePerM2
+            applyMarketSnapshot(from: preloadedVillage)
             estimateMonthlyRent(force: true)
         } else if let location = LocationViewModel.shared.selectedCoordinate {
             await loadVillageFromCoordinate(location)
@@ -38,7 +72,7 @@ final class ROIViewModel: ObservableObject {
             await loadDefaultVillage()
         }
 
-        if santiyeAsistCosts != nil {
+        if santiyeAsistCosts != nil, costSource != .manual {
             costSource = .santiyeAsist
         }
 
@@ -46,31 +80,84 @@ final class ROIViewModel: ObservableObject {
         calculate()
     }
 
+    /// Keşfet → Fizibilite aktarım paketini uygular.
+    func configureFromHandoff(_ handoff: FeasibilityHandoff) async {
+        refreshSantiyeAsistStatus()
+        village = handoff.village
+        if let area = handoff.landAreaM2, area > 0 {
+            landAreaM2 = area
+        }
+
+        if handoff.provincePlate > 0,
+           let index = try? AdministrativeDataStore.shared.loadIndex(),
+           let province = index.provinces.first(where: { $0.plateNumber == handoff.provincePlate }),
+           let district = province.districts.first(where: { $0.apiId == handoff.districtId }) {
+            activeProvince = province
+            activeDistrict = district
+            if let estimate = handoff.priceEstimate {
+                marketHousePricePerM2 = estimate.housePricePerM2
+                marketLandPricePerM2 = estimate.landPricePerM2
+                marketConstructionCostPerM2 = PriceCalibrationStore.marketConstructionCostPerM2(
+                    province: province,
+                    district: district
+                )
+                priceEstimate = estimate
+            } else {
+                applyMarketSnapshot(from: handoff.village, province: province, district: district)
+            }
+        } else if let estimate = handoff.priceEstimate {
+            marketHousePricePerM2 = estimate.housePricePerM2
+            marketLandPricePerM2 = estimate.landPricePerM2
+            priceEstimate = estimate
+        } else {
+            applyMarketSnapshot(from: handoff.village)
+        }
+
+        estimateMonthlyRent(force: true)
+
+        if santiyeAsistCosts != nil, costSource != .manual {
+            costSource = .santiyeAsist
+        }
+
+        applyCostSource(costSource)
+        calculate()
+    }
+
+    /// Sekme değişiminde bekleyen aktarım varsa uygular.
+    func consumeHandoffIfAvailable() async {
+        guard let handoff = FeasibilityContextStore.consume() else { return }
+        await configureFromHandoff(handoff)
+    }
+
     /// Şantiye Asist verisini yeniden okur.
     func refreshSantiyeAsistStatus() {
         santiyeAsistCosts = appGroupManager.loadConstructionCosts()
     }
 
-    /// Maliyet kaynağına göre inşaat maliyetini günceller.
+    /// Maliyet kaynağına göre hesaplama modunu günceller.
     func applyCostSource(_ source: CostSource) {
         if costSource == .manual, source != .manual {
-            manualConstructionCost = constructionCostPerM2
+            scenarioConstructionCostPerM2 = scenarioConstructionCostPerM2
         }
 
         costSource = source
-        switch source {
-        case .santiyeAsist:
-            refreshSantiyeAsistStatus()
-            if let costs = santiyeAsistCosts {
-                constructionCostPerM2 = costs.derivedBuildingCostPerM2
-            } else {
-                constructionCostPerM2 = 18_000
-            }
-        case .manual:
-            constructionCostPerM2 = manualConstructionCost
-        case .marketAvg:
-            constructionCostPerM2 = 18_500
+
+        if source != .manual, marketHousePricePerM2 > 0 {
+            scenarioSalePricePerM2 = marketHousePricePerM2
         }
+
+        calculate()
+    }
+
+    /// Manuel inşaat maliyeti güncellendiğinde.
+    func userDidEditConstructionCost() {
+        guard costSource == .manual else { return }
+        calculate()
+    }
+
+    /// Manuel satış fiyatı güncellendiğinde.
+    func userDidEditSalePrice() {
+        guard costSource == .manual else { return }
         calculate()
     }
 
@@ -79,7 +166,7 @@ final class ROIViewModel: ObservableObject {
         guard force || rentUsesAutoEstimate else { return }
         guard let village else { return }
         let grossArea = ROIFormulas.buildableArea(landM2: landAreaM2, kaks: village.zoning.kaks)
-        monthlyRent = grossArea * village.housePricePerM2 * 0.004
+        monthlyRent = grossArea * marketHousePricePerM2 * 0.004
         rentUsesAutoEstimate = true
     }
 
@@ -103,10 +190,10 @@ final class ROIViewModel: ObservableObject {
         let grossArea = ROIFormulas.buildableArea(landM2: landAreaM2, kaks: village.zoning.kaks)
         let input = ROIInput(
             landAreaM2: landAreaM2,
-            landPricePerM2: village.landPricePerM2,
-            constructionCostPerM2: constructionCostPerM2,
+            landPricePerM2: marketLandPricePerM2,
+            constructionCostPerM2: displayedConstructionCostPerM2,
             grossFloorArea: grossArea,
-            salePricePerM2: salePricePerM2
+            salePricePerM2: displayedSalePricePerM2
         )
 
         result = ROIFormulas.calculate(
@@ -118,14 +205,14 @@ final class ROIViewModel: ObservableObject {
 
     /// İl/ilçe seçimine göre bölge profili yükler.
     func loadVillage(province: ProvinceIndex, district: DistrictIndex) {
-        let estimated = RegionEstimator.estimateVillage(
-            settlementName: district.name,
+        activeProvince = province
+        activeDistrict = district
+        let estimated = RegionEstimator.estimateVillageForDistrict(
             district: district,
-            province: province,
-            dataSource: .localIndex
+            province: province
         )
         village = estimated
-        salePricePerM2 = estimated.housePricePerM2
+        applyMarketSnapshot(from: estimated, province: province, district: district)
         estimateMonthlyRent(force: true)
         calculate()
     }
@@ -136,13 +223,57 @@ final class ROIViewModel: ObservableObject {
         do {
             let resolved = try await resolver.resolve(at: coordinate)
             village = resolved.village
-            if salePricePerM2 == 0 {
-                salePricePerM2 = resolved.village.housePricePerM2
+            if let index = try? AdministrativeDataStore.shared.loadIndex(),
+               let province = index.provinces.first(where: { $0.plateNumber == resolved.provincePlate }),
+               let district = province.districts.first(where: { $0.apiId == resolved.districtId }) {
+                activeProvince = province
+                activeDistrict = district
+                applyMarketSnapshot(from: resolved.village, province: province, district: district)
+            } else {
+                applyMarketSnapshot(from: resolved.village)
             }
             estimateMonthlyRent(force: true)
             calculate()
         } catch {
             await loadDefaultVillage()
+        }
+    }
+
+    private func applyMarketSnapshot(
+        from village: Village,
+        province: ProvinceIndex? = nil,
+        district: DistrictIndex? = nil
+    ) {
+        if let province, let district {
+            let coordinate = LocationViewModel.shared.selectedCoordinate
+            let estimate = RegionEstimator.priceEstimate(
+                at: coordinate,
+                settlementName: village.name,
+                district: district,
+                province: province,
+                isSettlementNeighborhood: true
+            )
+            marketHousePricePerM2 = estimate.housePricePerM2
+            marketLandPricePerM2 = estimate.landPricePerM2
+            marketConstructionCostPerM2 = PriceCalibrationStore.marketConstructionCostPerM2(
+                province: province,
+                district: district
+            )
+            priceEstimate = estimate
+        } else {
+            marketHousePricePerM2 = village.housePricePerM2
+            marketLandPricePerM2 = village.landPricePerM2
+            marketConstructionCostPerM2 = PriceCalibrationStore.marketConstructionCostPerM2(
+                housePricePerM2: village.housePricePerM2
+            )
+            priceEstimate = nil
+        }
+
+        if costSource != .manual {
+            scenarioSalePricePerM2 = marketHousePricePerM2
+        }
+        if scenarioConstructionCostPerM2 <= 0 {
+            scenarioConstructionCostPerM2 = marketConstructionCostPerM2
         }
     }
 

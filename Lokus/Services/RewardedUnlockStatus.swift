@@ -5,12 +5,15 @@ import Foundation
 
 /// Ödüllü reklam ile açılan geçici erişim.
 enum RewardedUnlockStatus {
+    private static var unlockDurationSeconds: TimeInterval {
+        Constants.unlockDurationMinutes * 60
+    }
+
     static var remainingSeconds: TimeInterval? {
         let stored = UserDefaults.standard.double(forKey: Constants.lastUnlockTimestampKey)
         guard stored > 0 else { return nil }
         let elapsed = Date().timeIntervalSince(Date(timeIntervalSince1970: stored))
-        let total = Constants.unlockDurationHours * 3600
-        let remaining = total - elapsed
+        let remaining = unlockDurationSeconds - elapsed
         return remaining > 0 ? remaining : nil
     }
 
@@ -20,11 +23,12 @@ enum RewardedUnlockStatus {
 
     static var formattedRemaining: String? {
         guard let seconds = remainingSeconds else { return nil }
-        let hours = Int(seconds) / 3600
-        let minutes = (Int(seconds) % 3600) / 60
-        if hours > 0 {
-            return "\(hours) sa \(minutes) dk"
+        let totalSeconds = Int(seconds.rounded(.up))
+        let minutes = totalSeconds / 60
+        let secs = totalSeconds % 60
+        if minutes > 0 {
+            return secs > 0 ? "\(minutes) dk \(secs) sn" : "\(minutes) dk"
         }
-        return "\(max(minutes, 1)) dk"
+        return "\(max(secs, 1)) sn"
     }
 }

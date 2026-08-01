@@ -1,10 +1,120 @@
 // MIT License
 // Copyright (c) 2025 Sinan Nergiz — Lokus Gayrimenkul Konum Radarı
 
+import CoreLocation
 import Foundation
 
 /// İl/ilçe/yerleşim meta verisinden gayrimenkul profili türetir.
 enum RegionEstimator {
+    /// Koordinat çevresinde PriceEngine ile tahmini profil üretir.
+    static func estimateVillageLocalized(
+        at coordinate: CLLocationCoordinate2D,
+        settlementName: String,
+        district: DistrictIndex,
+        province: ProvinceIndex,
+        population: Int? = nil,
+        dataSource: SettlementDataSource,
+        apiSettlementName: String? = nil,
+        isSettlementNeighborhood: Bool = true,
+        settlementApiId: Int? = nil
+    ) -> Village {
+        let price = PriceEngine.estimateLocalized(
+            at: coordinate,
+            settlementName: settlementName,
+            district: district,
+            province: province,
+            population: population,
+            isSettlementNeighborhood: isSettlementNeighborhood,
+            settlementApiId: settlementApiId
+        )
+
+        var base = estimateVillageCore(
+            settlementName: settlementName,
+            district: district,
+            province: province,
+            population: population,
+            dataSource: dataSource,
+            apiSettlementName: apiSettlementName,
+            isSettlementNeighborhood: isSettlementNeighborhood,
+            housePrice: price.housePricePerM2,
+            landPrice: price.landPricePerM2
+        )
+
+        let localizedNote = "Lokus Endeks — 3 yerleşim referans ort. + TCMB EVDS + ilçe profili."
+        base = Village(
+            name: base.name,
+            housePricePerM2: price.housePricePerM2,
+            landPricePerM2: price.landPricePerM2,
+            zoning: base.zoning,
+            infrastructure: base.infrastructure,
+            notes: base.notes.replacingOccurrences(
+                of: "İmar ve fiyatlar tahminidir;",
+                with: "\(localizedNote) İmar ve fiyatlar tahminidir;"
+            )
+        )
+        return base
+    }
+
+    /// İlçe seçiminde referans fiyat çapası.
+    static func estimateVillageForDistrict(
+        district: DistrictIndex,
+        province: ProvinceIndex,
+        settlementName: String? = nil
+    ) -> Village {
+        let price = PriceEngine.estimate(
+            coordinate: nil,
+            settlementName: settlementName ?? district.name,
+            district: district,
+            province: province
+        )
+
+        var base = estimateVillageCore(
+            settlementName: settlementName ?? district.name,
+            district: district,
+            province: province,
+            dataSource: .localIndex,
+            housePrice: price.housePricePerM2,
+            landPrice: price.landPricePerM2
+        )
+
+        return Village(
+            name: base.name,
+            housePricePerM2: price.housePricePerM2,
+            landPricePerM2: price.landPricePerM2,
+            zoning: base.zoning,
+            infrastructure: base.infrastructure,
+            notes: base.notes + " İlçe fiyat çapası referansı."
+        )
+    }
+
+    static func priceEstimate(
+        at coordinate: CLLocationCoordinate2D?,
+        settlementName: String,
+        district: DistrictIndex,
+        province: ProvinceIndex,
+        population: Int? = nil,
+        isSettlementNeighborhood: Bool = true
+    ) -> PriceEstimate {
+        if let coordinate {
+            return PriceEngine.estimateLocalized(
+                at: coordinate,
+                settlementName: settlementName,
+                district: district,
+                province: province,
+                population: population,
+                isSettlementNeighborhood: isSettlementNeighborhood
+            )
+        }
+        return PriceEngine.estimate(
+            coordinate: nil,
+            settlementName: settlementName,
+            district: district,
+            province: province,
+            population: population,
+            isSettlementNeighborhood: isSettlementNeighborhood
+        )
+    }
+
     /// Tahmini köy/mahalle profili üretir.
     static func estimateVillage(
         settlementName: String,
@@ -15,19 +125,38 @@ enum RegionEstimator {
         apiSettlementName: String? = nil,
         isSettlementNeighborhood: Bool = true
     ) -> Village {
-        let districtMultiplier = priceMultiplier(for: district, in: province)
-        let calibrationFactor = PriceCalibrationStore.factor(forDistrictId: district.apiId)
-        let settlementFactor = settlementPriceFactor(
-            name: settlementName,
+        let price = PriceEngine.estimate(
+            coordinate: nil,
+            settlementName: settlementName,
+            district: district,
+            province: province,
             population: population,
-            isNeighborhood: isSettlementNeighborhood
+            isSettlementNeighborhood: isSettlementNeighborhood
         )
-        let blendedProvincePrice = PriceCalibrationStore.provincePrice(
-            from: province.avgHousePrice,
-            plateNumber: province.plateNumber
+        return estimateVillageCore(
+            settlementName: settlementName,
+            district: district,
+            province: province,
+            population: population,
+            dataSource: dataSource,
+            apiSettlementName: apiSettlementName,
+            isSettlementNeighborhood: isSettlementNeighborhood,
+            housePrice: price.housePricePerM2,
+            landPrice: price.landPricePerM2
         )
-        let housePrice = round(blendedProvincePrice * districtMultiplier * settlementFactor * calibrationFactor / 100) * 100
-        let landPrice = round(housePrice * landRatio(for: district, isNeighborhood: isSettlementNeighborhood) / 100) * 100
+    }
+
+    private static func estimateVillageCore(
+        settlementName: String,
+        district: DistrictIndex,
+        province: ProvinceIndex,
+        population: Int? = nil,
+        dataSource: SettlementDataSource,
+        apiSettlementName: String? = nil,
+        isSettlementNeighborhood: Bool = true,
+        housePrice: Double,
+        landPrice: Double
+    ) -> Village {
         let zoning = zoningProfile(
             for: district,
             province: province,
@@ -67,54 +196,6 @@ enum RegionEstimator {
             infrastructure: infrastructure,
             notes: notes
         )
-    }
-
-    private static func priceMultiplier(for district: DistrictIndex, in province: ProvinceIndex) -> Double {
-        var multiplier = 1.0
-
-        if province.isMetropolitan == true {
-            multiplier += 0.15
-        }
-
-        if let population = district.population {
-            let popFactor = min(log10(Double(max(population, 1_000))) / 5.5, 1.4)
-            multiplier *= (0.75 + popFactor * 0.35)
-        }
-
-        if let area = district.areaKm2, area > 500, (district.population ?? 0) < 50_000 {
-            multiplier *= 0.82
-        }
-
-        return min(max(multiplier, 0.55), 2.8)
-    }
-
-    private static func settlementPriceFactor(
-        name: String,
-        population: Int?,
-        isNeighborhood: Bool
-    ) -> Double {
-        var factor = 1.0
-
-        if let population {
-            if population > 20_000 { factor += 0.12 }
-            else if population > 8_000 { factor += 0.06 }
-            else if population < 800 { factor -= 0.10 }
-        }
-
-        if !isNeighborhood {
-            factor -= 0.08
-        }
-
-        let hash = abs(name.hashValue % 7)
-        factor += Double(hash) * 0.015 - 0.045
-
-        return min(max(factor, 0.75), 1.35)
-    }
-
-    private static func landRatio(for district: DistrictIndex, isNeighborhood: Bool) -> Double {
-        if !isNeighborhood { return 0.38 }
-        let isRural = (district.villageCount ?? 0) > (district.neighborhoodCount ?? 0)
-        return isRural ? 0.45 : 0.58
     }
 
     private static func zoningProfile(
@@ -205,12 +286,17 @@ enum RegionEstimator {
         let settlementPop = population ?? districtPop
         let urban = districtPop > 30_000 || province.isMetropolitan == true
 
+        let metropolitan = province.isMetropolitan == true
+        let denseUrban = settlementPop > 8_000 && isNeighborhood
+
         return Infrastructure(
             electricity: true,
             water: settlementPop > 200 || isNeighborhood,
-            naturalGas: urban && isNeighborhood && settlementPop > 3_000,
+            naturalGas: (urban || denseUrban) && isNeighborhood && settlementPop > 2_500,
             road: true,
-            internet: urban || settlementPop > 1_500 || isNeighborhood
+            internet: urban || settlementPop > 1_500 || isNeighborhood,
+            publicTransport: metropolitan || (urban && isNeighborhood && settlementPop > 5_000),
+            fiber: (metropolitan || denseUrban) && isNeighborhood && settlementPop > 3_000
         )
     }
 }

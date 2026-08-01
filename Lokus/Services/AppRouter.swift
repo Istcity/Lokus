@@ -7,16 +7,16 @@ import Foundation
 /// Uygulama sekmeleri.
 enum AppTab: Int, Hashable, CaseIterable {
     case explore = 0
-    case roi = 1
-    case tapu = 2
+    case market = 1
+    case roi = 2
     case documents = 3
     case profile = 4
 
     var title: String {
         switch self {
         case .explore: "Keşfet"
+        case .market: "Piyasa"
         case .roi: "Fizibilite"
-        case .tapu: "Tapu & Hukuk"
         case .documents: "Belgeler"
         case .profile: "Profil"
         }
@@ -30,8 +30,10 @@ final class AppRouter: ObservableObject {
 
     @Published var selectedTab: AppTab = .explore
     @Published var pendingCoordinate: CLLocationCoordinate2D?
+    @Published var pendingDocumentType: DocumentType?
     @Published var showFavorites = false
     @Published var showCompare = false
+    @Published var showTapuGlossary = false
 
     private init() {}
 
@@ -41,10 +43,25 @@ final class AppRouter: ObservableObject {
     }
 
     func openROI(at coordinate: CLLocationCoordinate2D?) {
+        // Keşfet haritasının pendingCoordinate kuyruğunu bozma —
+        // konum FeasibilityContextStore / LocationViewModel ile taşınır.
         if let coordinate {
-            pendingCoordinate = coordinate
+            let location = LocationViewModel.shared
+            if location.selectedCoordinate == nil {
+                location.update(coordinate: coordinate, address: location.formattedAddress)
+            }
         }
         selectedTab = .roi
+    }
+
+    func openDocuments(with type: DocumentType? = nil) {
+        pendingDocumentType = type
+        selectedTab = .documents
+    }
+
+    func openTapuGlossary() {
+        selectedTab = .profile
+        showTapuGlossary = true
     }
 
     func openFavoritesList() {

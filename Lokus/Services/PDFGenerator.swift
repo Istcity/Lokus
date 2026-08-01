@@ -1,44 +1,97 @@
 // MIT License
 // Copyright (c) 2025 Sinan Nergiz — Lokus Gayrimenkul Konum Radarı
-// Permission is hereby granted, free of charge, to any person obtaining a copy
-// of this software and associated documentation files (the "Software"), to deal
-// in the Software without restriction. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
-// WARRANTY OF ANY KIND.
 
 import PDFKit
 import UIKit
 
-/// PDFKit ile belge üretimi.
+/// Resmi dilekçe / sözleşme PDF üretimi — markasız, hologramsız A4 çıktı.
 final class PDFGenerator {
-    /// Şablon ve kullanıcı bilgilerinden A4 PDF verisi üretir.
-    func generate(template: DocumentTemplate, userInfo: DocumentUserInfo) -> Data {
-        let pageRect = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
-        let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
+    private let pageRect = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
+    private let margin: CGFloat = 48
 
+    /// Şablon ve kullanıcı bilgilerinden resmi evrak görünümünde A4 PDF üretir.
+    func generate(template: DocumentTemplate, userInfo: DocumentUserInfo) -> Data {
         let paragraphStyle = NSMutableParagraphStyle()
-        paragraphStyle.lineSpacing = 6
+        paragraphStyle.lineSpacing = 5
         paragraphStyle.alignment = .left
 
+        let bodyFont = UIFont(name: "TimesNewRomanPSMT", size: 11)
+            ?? UIFont.systemFont(ofSize: 11)
+        let titleFont = UIFont(name: "TimesNewRomanPS-BoldMT", size: 13)
+            ?? UIFont.boldSystemFont(ofSize: 13)
+
         let attributes: [NSAttributedString.Key: Any] = [
-            .font: UIFont.systemFont(ofSize: 12),
-            .foregroundColor: UIColor.label,
+            .font: bodyFont,
+            .foregroundColor: UIColor.black,
             .paragraphStyle: paragraphStyle
         ]
 
         let titleAttributes: [NSAttributedString.Key: Any] = [
-            .font: UIFont.boldSystemFont(ofSize: 16),
-            .foregroundColor: UIColor.label,
-            .paragraphStyle: paragraphStyle
+            .font: titleFont,
+            .foregroundColor: UIColor.black
         ]
 
+        let centerParagraph = NSMutableParagraphStyle()
+        centerParagraph.alignment = .center
+        centerParagraph.lineSpacing = 4
+        let centeredTitleAttributes: [NSAttributedString.Key: Any] = [
+            .font: titleFont,
+            .foregroundColor: UIColor.black,
+            .paragraphStyle: centerParagraph
+        ]
+
+        let title = template.type.rawValue
+        let text = template.renderedText(userInfo: userInfo)
+        let contentWidth = pageRect.width - margin * 2
+        let lines = text.components(separatedBy: "\n")
+        let renderer = UIGraphicsPDFRenderer(bounds: pageRect)
+
         return renderer.pdfData { context in
-            context.beginPage()
-            let text = template.renderedText(userInfo: userInfo)
-            let title = template.type.rawValue
-            let titleRect = CGRect(x: 40, y: 40, width: pageRect.width - 80, height: 40)
-            title.draw(in: titleRect, withAttributes: titleAttributes)
-            let bodyRect = CGRect(x: 40, y: 90, width: pageRect.width - 80, height: pageRect.height - 130)
-            text.draw(in: bodyRect, withAttributes: attributes)
+            var y: CGFloat = 0
+            var contentBottom: CGFloat = 0
+            var isFirstPage = true
+
+            func startPage() {
+                context.beginPage()
+                // Resmi evrak: Lokus hologramı / logosu / marka footeri yok.
+
+                if isFirstPage {
+                    title.draw(
+                        in: CGRect(x: margin, y: margin, width: contentWidth, height: 48),
+                        withAttributes: template.type.isPetition ? titleAttributes : centeredTitleAttributes
+                    )
+                    y = margin + 56
+                    isFirstPage = false
+                } else {
+                    y = margin + 8
+                }
+                contentBottom = pageRect.height - margin
+            }
+
+            startPage()
+
+            for line in lines {
+                let displayLine = line.isEmpty ? " " : line
+                let attributed = NSAttributedString(string: displayLine, attributes: attributes)
+                let lineHeight = ceil(
+                    attributed.boundingRect(
+                        with: CGSize(width: contentWidth, height: .greatestFiniteMagnitude),
+                        options: [.usesLineFragmentOrigin, .usesFontLeading],
+                        context: nil
+                    ).height
+                ) + 2
+
+                if y + lineHeight > contentBottom {
+                    startPage()
+                }
+
+                attributed.draw(
+                    with: CGRect(x: margin, y: y, width: contentWidth, height: lineHeight),
+                    options: [.usesLineFragmentOrigin, .usesFontLeading],
+                    context: nil
+                )
+                y += lineHeight
+            }
         }
     }
 

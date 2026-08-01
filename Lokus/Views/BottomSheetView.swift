@@ -10,60 +10,189 @@ struct BottomSheetView: View {
     let village: Village
     let coordinate: CLLocationCoordinate2D
     var settlement: ResolvedSettlement?
+    var priceEstimate: PriceEstimate?
+    var lokusScore: LokusScore?
     var nearestFault: (fault: FaultLine, distanceKm: Double)?
+    var faultAnalysis: FaultProximityReport?
+    var environmentProfile: RegionEnvironmentProfile?
     var tkgmLookup: TKGMParcelResult?
     var onDismiss: (() -> Void)?
     var onZoningUpdated: (() -> Void)?
+    var onRefresh: (() async -> Void)?
 
     @ObservedObject private var favorites = FavoritesStore.shared
-    @State private var showZoningSheet = false
-    @State private var showShareSheet = false
-    @State private var shareURL: URL?
-    @State private var pdfURL: URL?
-    @State private var showPDFShare = false
     @State private var savedToast = false
+    @State private var syncToast: String?
+    @State private var showARPreview = false
+    @State private var showPremiumExportAlert = false
 
     private var isFavorite: Bool {
         favorites.contains(name: village.name, district: settlement?.districtName ?? "")
     }
 
+    private var environmentServicesPOI: GeoPOIData {
+        let empty = GeoPOIData(okullar: [], hastaneler: [], marketler: [], parklar: [], duraklar: [])
+        guard let report = environmentProfile?.publicFacilities else { return empty }
+        return PublicFacilityProximityAnalyzer.poiData(from: report)
+    }
+
+    private var resolvedPriceEstimate: PriceEstimate? {
+        if let priceEstimate { return priceEstimate }
+        guard let settlement,
+              let (province, district) = try? AdministrativeDataStore.shared.district(
+                provinceName: settlement.provinceName,
+                districtName: settlement.districtName
+              ) else { return nil }
+        return RegionEstimator.priceEstimate(
+            at: coordinate,
+            settlementName: settlement.settlementName,
+            district: district,
+            province: province,
+            population: settlement.officialPopulation,
+            isSettlementNeighborhood: settlement.isNeighborhood
+        )
+    }
+
+    private var resolvedLokusScore: LokusScore {
+        if let lokusScore { return lokusScore }
+        return LokusScoreService.compute(
+            priceEstimate: resolvedPriceEstimate,
+            verification: environmentProfile?.verification,
+            infrastructure: village.infrastructure,
+            nearestFaultKm: nearestFault?.distanceKm,
+            geographic: environmentProfile?.geographicProximity,
+            terrainFeatures: environmentProfile?.terrainProximityFeatures ?? []
+        )
+    }
+
     var body: some View {
-        ScrollView {
+        LokusVerticalScroll {
             VStack(alignment: .leading, spacing: 14) {
                 headerRow
                 locationMeta
-                priceRow
-                ZoningInfoRow(zoning: village.zoning, showDisclaimer: true)
-                InfrastructureRow(infra: village.infrastructure)
+
+                sectionCard(title: "Resmi Parsel Sorgu", icon: "building.columns") {
+                    OfficialQueryActionsView(
+                        coordinate: coordinate,
+                        settlement: settlement,
+                        tkgmLookup: tkgmLookup,
+                        showZoning: true,
+                        showInfrastructure: false
+                    )
+                }
+
+                if let resolvedPriceEstimate {
+                    sectionCard(title: "Piyasa Karşılaştırma", icon: "storefront") {
+                        MarketplaceCompareCard(
+                            coordinate: coordinate,
+                            settlement: settlement,
+                            priceEstimate: resolvedPriceEstimate
+                        )
+                    }
+                }
+
+                sectionCard(title: "Lokus Skoru", icon: "star.circle.fill") {
+                    LokusScoreCard(score: resolvedLokusScore)
+                }
+
+                sectionCard(title: "İmar Durumu", icon: "building.2") {
+                    ZoningInfoRow(zoning: village.zoning, showDisclaimer: true, embedded: true)
+                }
+
+                sectionCard(title: "Altyapı", icon: "bolt.fill") {
+                    InfrastructureDetailGrid(infra: village.infrastructure)
+                }
+
+                sectionCard(title: "Çevre Hizmetleri", icon: "mappin.and.ellipse") {
+                    POIListView(pois: environmentServicesPOI)
+                }
+
+                InlineAdBanner()
+
+                if let environmentProfile {
+                    sectionCard(title: "Coğrafi Yakınlık", icon: "map.fill") {
+                        if let geo = environmentProfile.geographicProximity {
+                            GeographicProximityCard(report: geo)
+                        } else {
+                            Text("Coğrafi referans verisi yüklenemedi.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
+                    sectionCard(title: "Satın Alma Faktörleri", icon: "lightbulb.fill") {
+                        PurchaseDecisionInsightsCard(factors: environmentProfile.purchaseDecisionFactors)
+                    }
+
+                    sectionCard(title: "İklim ve Çevre", icon: "leaf.fill") {
+                        ClimateEnvironmentCard(profile: environmentProfile)
+                    }
+
+                    sectionCard(title: "Arazi Yapısı", icon: "mountain.2.fill") {
+                        TerrainStructureCard(profile: environmentProfile)
+                    }
+                }
 
                 if let nearestFault {
-                    faultRow(nearestFault)
+                    sectionCard(title: "Deprem Riski", icon: "waveform.path.ecg") {
+                        EarthquakeRiskCard(
+                            assessment: EarthquakeRiskService.assess(
+                                distanceKm: nearestFault.distanceKm,
+                                fault: nearestFault.fault,
+                                faultAnalysis: faultAnalysis,
+                                geographic: environmentProfile?.geographicProximity,
+                                terrainFeatures: environmentProfile?.terrainProximityFeatures ?? []
+                            )
+                        )
+                    }
                 }
 
-                if !village.notes.isEmpty {
-                    Text(village.notes)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .padding(10)
-                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10))
+                if let resolvedPriceEstimate {
+                    sectionCard(title: "Fiyat Analizi", icon: "banknote.fill") {
+                        PriceReferenceCard(estimate: resolvedPriceEstimate, showCalibrationHint: true, embedded: true)
+                    }
+
+                    if let valuation = parcelValuation(estimate: resolvedPriceEstimate) {
+                        sectionCard(title: "Parsel Değerlemesi", icon: "square.grid.3x3") {
+                            ParcelPricingCard(valuation: valuation)
+                        }
+                    }
+
+                    if let plate = settlement?.provincePlate, plate > 0 {
+                        sectionCard(title: "Fiyat Zaman Serisi", icon: "chart.xyaxis.line") {
+                            TCMBPriceChart(
+                                plate: plate,
+                                districtMultiplier: districtMultiplier,
+                                title: "TCMB Endeks"
+                            )
+                        }
+                    }
                 }
 
-                OfficialQueryActionsView(
-                    coordinate: coordinate,
-                    settlement: settlement,
-                    geoResult: nil,
-                    tkgmLookup: tkgmLookup,
-                    showParcel: true,
-                    showZoning: true
-                )
+                feasibilityTransferButton
 
-                actionButtons
+                if let resolvedPriceEstimate, parcelValuation(estimate: resolvedPriceEstimate) != nil {
+                    Button {
+                        showARPreview = true
+                    } label: {
+                        Label("AR Parsel Önizleme", systemImage: "arkit")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
             .padding(.bottom, 24)
         }
-        .scrollIndicators(.visible)
+        .refreshable {
+            await onRefresh?()
+            withAnimation {
+                syncToast = "Veriler senkronize edildi"
+            }
+            try? await Task.sleep(for: .seconds(2))
+            withAnimation { syncToast = nil }
+        }
         .overlay(alignment: .top) {
             if savedToast {
                 Text("Favorilere eklendi")
@@ -74,28 +203,72 @@ struct BottomSheetView: View {
                     .foregroundStyle(.white)
                     .offset(y: -20)
                     .transition(.move(edge: .top).combined(with: .opacity))
+            } else if let syncToast {
+                SyncFeedbackBanner(message: syncToast)
+                    .offset(y: -20)
+                    .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .sheet(isPresented: $showZoningSheet) {
-            ZoningOverrideSheet(
-                coordinate: coordinate,
-                villageName: village.name,
-                zoning: village.zoning,
-                existing: ParcelZoningStore.shared.override(for: coordinate)
-            ) { override in
-                ParcelZoningStore.shared.save(override)
-                onZoningUpdated?()
+        .onAppear {
+            AnalysisContextStore.record(
+                verification: environmentProfile?.verification,
+                locationLabel: settlement.map { "\($0.settlementName), \($0.districtName)" } ?? village.name
+            )
+        }
+        .alert("Premium gerekli", isPresented: $showPremiumExportAlert) {
+            Button("Tamam", role: .cancel) {}
+        } message: {
+            Text(PremiumFeatureGate.exportDenialMessage)
+        }
+        .sheet(isPresented: $showARPreview) {
+            if let valuation = resolvedPriceEstimate.flatMap({ parcelValuation(estimate: $0) }) {
+                NavigationStack {
+                    ARParcelPreviewView(
+                        landAreaM2: valuation.landAreaM2,
+                        parcelLabel: valuation.parcelLabel
+                    )
+                }
             }
         }
-        .sheet(isPresented: $showShareSheet) {
-            if let shareURL {
-                ShareSheet(items: [shareURL])
+    }
+
+    private var districtMultiplier: Double {
+        guard let settlement,
+              let (province, district) = try? AdministrativeDataStore.shared.district(
+                provinceName: settlement.provinceName,
+                districtName: settlement.districtName
+              ) else { return 1.0 }
+        return DistrictPricePremium.multiplier(district: district, province: province)
+    }
+
+    private func parcelValuation(estimate: PriceEstimate) -> ParcelPricingService.ParcelValuation? {
+        ParcelPricingService.valuation(
+            tkgm: tkgmLookup,
+            geoParcel: nil,
+            zoning: village.zoning,
+            priceEstimate: estimate,
+            parcelLabel: tkgmLookup.map { "Ada \($0.adaNo) / Parsel \($0.parselNo)" }
+        )
+    }
+
+    @ViewBuilder
+    private var feasibilityTransferButton: some View {
+        if tkgmLookup != nil {
+            Button {
+                FeasibilityContextStore.transferToFeasibility(
+                    coordinate: coordinate,
+                    village: village,
+                    settlement: settlement,
+                    tkgm: tkgmLookup,
+                    geoParcel: nil,
+                    priceEstimate: resolvedPriceEstimate
+                )
+            } label: {
+                Label("Fizibiliteye Aktar", systemImage: "chart.line.uptrend.xyaxis")
+                    .frame(maxWidth: .infinity)
             }
-        }
-        .sheet(isPresented: $showPDFShare) {
-            if let pdfURL {
-                ShareSheet(items: [pdfURL])
-            }
+            .buttonStyle(.borderedProminent)
+            .tint(Color("AccentOrange"))
         }
     }
 
@@ -105,6 +278,18 @@ struct BottomSheetView: View {
                 .fill(Color.secondary.opacity(0.4))
                 .frame(width: 40, height: 5)
             Spacer()
+            Button {
+                Task {
+                    guard await PremiumFeatureGate.ensureExportAccess() else {
+                        showPremiumExportAlert = true
+                        return
+                    }
+                    await exportPDF()
+                }
+            } label: {
+                Image(systemName: "square.and.arrow.up")
+                    .foregroundStyle(Color("AccentOrange"))
+            }
             Button {
                 toggleFavorite()
             } label: {
@@ -133,6 +318,21 @@ struct BottomSheetView: View {
     }
 
     @ViewBuilder
+    private func sectionCard<Content: View>(title: String, icon: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            DetailSectionHeader(title: title, icon: icon)
+            content()
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Color("AccentOrange").opacity(0.18), lineWidth: 1)
+        )
+    }
+
+    @ViewBuilder
     private var settlementLine: some View {
         if let settlement {
             HStack(spacing: 6) {
@@ -154,82 +354,6 @@ struct BottomSheetView: View {
         }
     }
 
-    private var priceRow: some View {
-        HStack(spacing: 20) {
-            PriceCard(label: "Konut m²", value: village.housePricePerM2, suffix: "₺")
-            PriceCard(label: "Arsa m²", value: village.landPricePerM2, suffix: "₺")
-        }
-    }
-
-    private func faultRow(_ info: (fault: FaultLine, distanceKm: Double)) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: "waveform.path.ecg")
-                .foregroundStyle(Color("DangerRed"))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(info.fault.name)
-                    .font(.caption.bold())
-                Text(String(format: "%.1f km mesafede · Risk: %@", info.distanceKm, RiskLevel.from(distanceKm: info.distanceKm).rawValue))
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .padding(10)
-        .background(Color("DangerRed").opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
-    }
-
-    private var actionButtons: some View {
-        VStack(spacing: 8) {
-            NavigationLink {
-                ROIAnalysisView(preloadedVillage: village)
-            } label: {
-                Text("Fizibilite Analizi →")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Color("AccentOrange"))
-
-            HStack(spacing: 8) {
-                Button {
-                    showZoningSheet = true
-                } label: {
-                    Label("Çap Gir", systemImage: "doc.text")
-                        .font(.caption)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-
-                Button {
-                    exportPDF()
-                } label: {
-                    Label("PDF", systemImage: "square.and.arrow.up")
-                        .font(.caption)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-            }
-
-            HStack(spacing: 8) {
-                Button {
-                    shareDeepLink()
-                } label: {
-                    Label("Paylaş", systemImage: "link")
-                        .font(.caption)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-
-                Button {
-                    sendToSantiyeAsist()
-                } label: {
-                    Label("Şantiye Asist", systemImage: "hammer")
-                        .font(.caption)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-            }
-        }
-    }
-
     private func toggleFavorite() {
         guard let settlement else { return }
         if isFavorite { return }
@@ -240,35 +364,23 @@ struct BottomSheetView: View {
         }
     }
 
-    private func shareDeepLink() {
-        shareURL = DeepLinkHandler.shareURL(for: coordinate)
-        showShareSheet = true
-    }
-
-    private func sendToSantiyeAsist() {
-        AppGroupManager.shared.saveLocationHandoff(
-            coordinate: coordinate,
-            address: LocationViewModel.shared.formattedAddress,
-            villageName: village.name
-        )
-        AppRouter.shared.openROI(at: coordinate)
-        if let schemeURL = URL(string: Constants.santiyeAsistURLScheme),
-           UIApplication.shared.canOpenURL(schemeURL) {
-            UIApplication.shared.open(schemeURL)
-        }
-    }
-
-    private func exportPDF() {
+    private func exportPDF() async {
         do {
-            pdfURL = try RegionReportGenerator().generateRegionReport(
+            let url = try await RegionReportGenerator().generateDetailReport(
                 village: village,
                 settlement: settlement,
                 coordinate: coordinate,
-                roiResult: nil,
-                roiInputs: nil
+                priceEstimate: resolvedPriceEstimate,
+                lokusScore: resolvedLokusScore,
+                environmentProfile: environmentProfile,
+                nearestFault: nearestFault,
+                faultAnalysis: faultAnalysis
             )
-            showPDFShare = true
-        } catch {}
+            await Task.yield()
+            ActivitySharePresenter.present(items: [url])
+        } catch {
+            // Paylaşım sessizce başarısız olabilir; sheet zaten açık.
+        }
     }
 }
 
@@ -294,14 +406,27 @@ struct PriceCard: View {
 struct ZoningInfoRow: View {
     let zoning: ZoningInfo
     var showDisclaimer = false
+    var embedded = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("İmar Durumu")
-                    .font(.subheadline.bold())
-                Spacer()
-                if showDisclaimer {
+            if !embedded {
+                HStack {
+                    Text("İmar Durumu")
+                        .font(.subheadline.bold())
+                    Spacer()
+                    if showDisclaimer {
+                        Text("Tahmini")
+                            .font(.caption2)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(Color("WarningAmber").opacity(0.2), in: Capsule())
+                            .foregroundStyle(Color("WarningAmber"))
+                    }
+                }
+            } else if showDisclaimer {
+                HStack {
+                    Spacer()
                     Text("Tahmini")
                         .font(.caption2)
                         .padding(.horizontal, 8)
@@ -343,8 +468,13 @@ struct ZoningInfoRow: View {
                     .foregroundStyle(.tertiary)
             }
         }
-        .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+        .padding(embedded ? 0 : 12)
+        .background {
+            if !embedded {
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(.ultraThinMaterial)
+            }
+        }
     }
 
     private func zoningMetric(abbreviation: String, fullName: String, value: Double) -> some View {
@@ -360,18 +490,12 @@ struct ZoningInfoRow: View {
     }
 }
 
-/// Altyapı ikon satırı.
+/// Altyapı grid satırı (geriye dönük).
 struct InfrastructureRow: View {
     let infra: Infrastructure
 
     var body: some View {
-        HStack(spacing: 16) {
-            InfraIcon(name: "bolt.fill", active: infra.electricity, label: "Elektrik")
-            InfraIcon(name: "drop.fill", active: infra.water, label: "Su")
-            InfraIcon(name: "flame.fill", active: infra.naturalGas, label: "Gaz")
-            InfraIcon(name: "road.lanes", active: infra.road, label: "Yol")
-            InfraIcon(name: "wifi", active: infra.internet, label: "İnternet")
-        }
+        InfrastructureDetailGrid(infra: infra)
     }
 }
 

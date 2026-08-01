@@ -116,11 +116,38 @@ enum GeoConfidenceLevel: String, Codable {
     }
 }
 
+extension GeoInfrastructureData {
+    var asInfrastructure: Infrastructure {
+        Infrastructure(
+            electricity: elektrik,
+            water: su,
+            naturalGas: dogalgaz,
+            road: yol,
+            internet: fiber || topluTasima,
+            publicTransport: topluTasima,
+            fiber: fiber
+        )
+    }
+
+    init(from infrastructure: Infrastructure) {
+        self.init(
+            yol: infrastructure.road,
+            su: infrastructure.water,
+            elektrik: infrastructure.electricity,
+            dogalgaz: infrastructure.naturalGas,
+            fiber: infrastructure.fiber,
+            topluTasima: infrastructure.publicTransport
+        )
+    }
+}
+
 enum MapOverlayType: String, CaseIterable, Identifiable {
     case zoning
     case parcels
     case infrastructure
     case faultLines
+    case highVoltageLines
+    case rentalYield
 
     var id: String { rawValue }
 
@@ -129,7 +156,9 @@ enum MapOverlayType: String, CaseIterable, Identifiable {
         case .zoning: "İmar"
         case .parcels: "Parsel"
         case .infrastructure: "Altyapı"
-        case .faultLines: "Fay Hatları"
+        case .faultLines: "Deprem Riski"
+        case .highVoltageLines: "Yüksek Gerilim"
+        case .rentalYield: "Kira Getirisi"
         }
     }
 
@@ -139,6 +168,8 @@ enum MapOverlayType: String, CaseIterable, Identifiable {
         case .parcels: "square.grid.3x3"
         case .infrastructure: "bolt"
         case .faultLines: "waveform.path.ecg"
+        case .highVoltageLines: "bolt.horizontal.fill"
+        case .rentalYield: "percent"
         }
     }
 
@@ -147,7 +178,56 @@ enum MapOverlayType: String, CaseIterable, Identifiable {
         case .zoning: "İmar planı poligonları"
         case .parcels: "Ada / parsel sınırları"
         case .infrastructure: "Yol, su, enerji hatları"
-        case .faultLines: "Aktif fay hatları (Lokus verisi)"
+        case .faultLines: "Aktif fay + zemin riski için mesafe"
+        case .highVoltageLines: "380/154 kV iletim hatları ve geçiş noktaları"
+        case .rentalYield: "İlçe bazlı tahmini kira getirisi (%)"
         }
+    }
+}
+
+/// Harita altlık görünümü — standart, uydu veya hibrit.
+enum MapBaseStyle: String, CaseIterable, Identifiable, Codable {
+    case standard
+    case satellite
+    case hybrid
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .standard: "Standart"
+        case .satellite: "Uydu"
+        case .hybrid: "Hibrit"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .standard: "Yol, bina ve arazi — gerçekçi yükseklik"
+        case .satellite: "Uydu görüntüsü"
+        case .hybrid: "Uydu + yol ve etiketler"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .standard: "map"
+        case .satellite: "globe.americas.fill"
+        case .hybrid: "square.2.layers.3d"
+        }
+    }
+
+    private static let storageKey = "lokus_map_base_style"
+
+    static func loadSaved() -> MapBaseStyle {
+        guard let raw = UserDefaults.standard.string(forKey: storageKey),
+              let style = MapBaseStyle(rawValue: raw) else {
+            return .standard
+        }
+        return style
+    }
+
+    func save() {
+        UserDefaults.standard.set(rawValue, forKey: Self.storageKey)
     }
 }

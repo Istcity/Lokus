@@ -17,18 +17,16 @@ final class DataLoader {
             return cachedSummary
         }
 
-        guard let url = Bundle.main.url(
-            forResource: Constants.regionalSummaryFileName,
-            withExtension: "json"
-        ) else {
-            throw LokusError.regionDataNotFound
+        if let data = VerifiedDataStore.shared.dataPreferringCache(
+            bundleResource: Constants.regionalSummaryFileName,
+            cacheKey: "regional_summary"
+        ) {
+            let summary = try JSONDecoder().decode(RegionalSummary.self, from: data)
+            cachedSummary = summary
+            return summary
         }
 
-        let data = try Data(contentsOf: url)
-        let decoder = JSONDecoder()
-        let summary = try decoder.decode(RegionalSummary.self, from: data)
-        cachedSummary = summary
-        return summary
+        throw LokusError.regionDataNotFound
     }
 
     /// Tüm il özetlerini döndürür (detaylı ilçe/köy verisi ODR'da).
@@ -55,13 +53,15 @@ final class DataLoader {
         throw LokusError.odrDownloadFailed(plateNumber)
     }
 
-    /// `fault_lines.json` dosyasını bundle'dan yükler.
+    /// `fault_lines.json` dosyasını yükler (önbellek → bundle).
     func loadFaultLines() throws -> [FaultLine] {
-        guard let url = Bundle.main.url(forResource: "fault_lines", withExtension: "json") else {
-            throw LokusError.regionDataNotFound
+        if let data = VerifiedDataStore.shared.dataPreferringCache(
+            bundleResource: "fault_lines",
+            cacheKey: "fault_lines"
+        ) {
+            let collection = try JSONDecoder().decode(FaultLineCollection.self, from: data)
+            return collection.faultLines
         }
-        let data = try Data(contentsOf: url)
-        let collection = try JSONDecoder().decode(FaultLineCollection.self, from: data)
-        return collection.faultLines
+        throw LokusError.regionDataNotFound
     }
 }

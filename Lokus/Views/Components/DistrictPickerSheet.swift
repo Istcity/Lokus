@@ -54,7 +54,6 @@ struct DistrictPickerSheet: View {
             .searchable(text: $searchText, prompt: "Ara…")
             .navigationTitle("Bölge Seç")
             .navigationBarTitleDisplayMode(.inline)
-            .lokusNavigationBarLogo()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Kapat") { dismiss() }

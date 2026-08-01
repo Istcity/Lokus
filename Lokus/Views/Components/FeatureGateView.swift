@@ -7,32 +7,33 @@
 
 import SwiftUI
 
-/// Ödüllü reklam veya Premium ile kilidi açılan özellik kapısı.
+enum FeatureGateMode {
+    /// PDF / belge / paylaşım — yalnızca Premium.
+    case export
+}
+
+/// Premium ile kilidi açılan özellik kapısı (PDF / dışa aktarma).
 struct FeatureGateView<Content: View>: View {
     let featureName: String
+    let mode: FeatureGateMode
     let content: Content
 
-    @AppStorage(Constants.lastUnlockTimestampKey) private var lastUnlockTimestamp: Double = 0
     @ObservedObject private var revenueCat = RevenueCatService.shared
-    @ObservedObject private var adMob = AdMobService.shared
-    @State private var isLoadingAd = false
+    @State private var isPurchasing = false
     @State private var showError = false
     @State private var errorText = ""
 
-    private var isUnlockedByAd: Bool {
-        RewardedUnlockStatus.isActive
-    }
-
-    private var remainingUnlockText: String? {
-        RewardedUnlockStatus.formattedRemaining
-    }
-
     private var hasAccess: Bool {
-        PremiumAccess.hasFeatureAccess(isSubscribed: revenueCat.isPremium, unlockedByAd: isUnlockedByAd)
+        PremiumAccess.hasPremium(isSubscribed: revenueCat.isPremium)
     }
 
-    init(featureName: String, @ViewBuilder content: () -> Content) {
+    init(
+        featureName: String,
+        mode: FeatureGateMode = .export,
+        @ViewBuilder content: () -> Content
+    ) {
         self.featureName = featureName
+        self.mode = mode
         self.content = content()
     }
 
@@ -47,35 +48,34 @@ struct FeatureGateView<Content: View>: View {
                     .foregroundStyle(Color("AccentOrange"))
                 Text("\(featureName) kilitli")
                     .font(.headline)
-                Text("Tam analiz için ödüllü reklam izleyin (\(Int(Constants.unlockDurationHours)) saat geçerli) veya Premium'a geçin.")
+
+                Text(PremiumFeatureGate.exportDenialMessage)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
-                if let remaining = remainingUnlockText {
-                    Text("Son izleme süresi: \(remaining) kaldı")
-                        .font(.caption2)
-                        .foregroundStyle(Color("WarningAmber"))
-                }
-
-                Button {
-                    watchAd()
-                } label: {
-                    if isLoadingAd {
-                        ProgressView()
-                    } else {
-                        Text("Reklam İzle ve Aç")
+                if revenueCat.isConfigured, !revenueCat.hasPremiumAccess {
+                    Button {
+                        purchasePremium()
+                    } label: {
+                        if isPurchasing {
+                            ProgressView()
+                        } else {
+                            HStack {
+                                Text("Lokus Premium (Yıllık)")
+                                Spacer()
+                                Text(revenueCat.premiumPriceText ?? "App Store")
+                            }
+                        }
                     }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color("AccentOrange"))
+                    .disabled(isPurchasing)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Color("AccentOrange"))
-                .disabled(isLoadingAd)
             }
             .padding()
-            .task {
-                await adMob.preloadAds()
-            }
-            .alert("Reklam", isPresented: $showError) {
+            .lokusSuppressAdBanner()
+            .alert("Bilgi", isPresented: $showError) {
                 Button("Tamam", role: .cancel) {}
             } message: {
                 Text(errorText)
@@ -83,24 +83,26 @@ struct FeatureGateView<Content: View>: View {
         }
     }
 
-    private func watchAd() {
-        isLoadingAd = true
+    private func purchasePremium() {
+        isPurchasing = true
         Task {
-            let rewarded = await adMob.showRewardedAd()
-            isLoadingAd = false
-            if rewarded {
-                lastUnlockTimestamp = Date().timeIntervalSince1970
-            } else {
-                errorText = "Reklam yüklenemedi. Lütfen tekrar deneyin."
+            do {
+                try await revenueCat.purchasePremium()
+                if !revenueCat.hasPremiumAccess {
+                    errorText = "Satın alma tamamlanamadı."
+                    showError = true
+                }
+            } catch {
+                errorText = error.localizedDescription
                 showError = true
-                await adMob.loadRewardedAd()
             }
+            isPurchasing = false
         }
     }
 }
 
 #Preview {
-    FeatureGateView(featureName: "Bölge Analizi") {
+    FeatureGateView(featureName: "PDF Raporu") {
         Text("Açık içerik")
     }
 }

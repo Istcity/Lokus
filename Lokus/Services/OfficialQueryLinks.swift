@@ -104,6 +104,24 @@ enum OfficialQueryLinks {
         case .parcel: tkgmParcelQuery(record: record)
         case .zoning: zoningURL(record: record)
         case .infrastructure: infrastructurePortal(coordinate: record.coordinate)
+        case .marketplaceSale:
+            MarketplaceQueryLinks.sahibindenSaleApartment(
+                provinceName: record.provinceName,
+                districtName: record.districtName,
+                settlementName: record.settlementName
+            ).url
+        case .marketplaceLand:
+            MarketplaceQueryLinks.sahibindenSaleLand(
+                provinceName: record.provinceName,
+                districtName: record.districtName,
+                settlementName: record.settlementName
+            ).url
+        case .marketplaceRent:
+            MarketplaceQueryLinks.sahibindenRentApartment(
+                provinceName: record.provinceName,
+                districtName: record.districtName,
+                settlementName: record.settlementName
+            ).url
         }
     }
 

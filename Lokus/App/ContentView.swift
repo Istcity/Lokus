@@ -7,29 +7,53 @@ import SwiftUI
 struct ContentView: View {
     @AppStorage("disclaimerAccepted") private var disclaimerAccepted = false
     @ObservedObject private var router = AppRouter.shared
+    @ObservedObject private var syncStatus = SyncStatusStore.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        ZStack {
-            MainTabView()
-                .opacity(disclaimerAccepted ? 1 : 0)
-
-            if !disclaimerAccepted {
+        ZStack(alignment: .top) {
+            if disclaimerAccepted {
+                MainTabView()
+                SyncStatusBanner()
+                    .allowsHitTesting(syncStatus.bannerMessage != nil)
+            } else {
                 DisclaimerView()
             }
         }
         .task {
             bootstrapSDKs()
             consumeHandoff()
+            InterstitialTapTracker.installIfNeeded()
+            _ = await RemoteDataSyncService.shared.syncIfNeeded(force: false)
+            await TCMBReferenceStore.shared.refreshAllProvinces()
+            PriceEngine.reloadCache()
+            await OfflinePrefetchService.prefetchFavoritesAndReferences()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 consumeHandoff()
+                InterstitialTapTracker.installIfNeeded()
+                BackgroundDataRefreshScheduler.runForegroundSyncIfStale()
+            }
+        }
+        .onChange(of: disclaimerAccepted) { _, accepted in
+            if accepted {
+                InterstitialTapTracker.installIfNeeded()
             }
         }
         .sheet(isPresented: $router.showFavorites) {
             NavigationStack {
                 FavoritesView()
+            }
+        }
+        .sheet(isPresented: $router.showTapuGlossary) {
+            NavigationStack {
+                TapuAssistantView()
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Kapat") { router.showTapuGlossary = false }
+                        }
+                    }
             }
         }
     }
@@ -38,6 +62,7 @@ struct ContentView: View {
         AdMobService.shared.ensureSDKStarted()
         RevenueCatService.shared.configure()
         Task { @MainActor in
+            await RevenueCatService.shared.syncAppleIdentityOnLaunch()
             await RevenueCatService.shared.checkPremiumStatus()
             await AdMobService.shared.preloadAds()
         }

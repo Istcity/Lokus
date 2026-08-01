@@ -83,7 +83,8 @@ struct ZoningOverrideSheet: View {
             }
             .navigationTitle("İmar Girişi")
             .navigationBarTitleDisplayMode(.inline)
-            .lokusNavigationBarLogo()
+            .scrollDismissesKeyboard(.interactively)
+            .lokusKeyboardDoneToolbar()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("İptal") { dismiss() }

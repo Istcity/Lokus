@@ -14,16 +14,20 @@ struct MainTabView: View {
                 .tag(AppTab.explore)
 
             NavigationStack {
+                MarketOverviewView { province in
+                    if let coordinate = ProvinceMapFocus.defaultCoordinate(for: province) {
+                        AppRouter.shared.openExplore(at: coordinate)
+                    }
+                }
+            }
+            .tabItem { Label("Piyasa", systemImage: "chart.bar.doc.horizontal") }
+            .tag(AppTab.market)
+
+            NavigationStack {
                 ROIAnalysisView()
             }
             .tabItem { Label("Fizibilite", systemImage: "chart.line.uptrend.xyaxis") }
             .tag(AppTab.roi)
-
-            NavigationStack {
-                TapuAssistantView()
-            }
-            .tabItem { Label("Tapu & Hukuk", systemImage: "doc.text.magnifyingglass") }
-            .tag(AppTab.tapu)
 
             NavigationStack {
                 DocumentBuilderView()

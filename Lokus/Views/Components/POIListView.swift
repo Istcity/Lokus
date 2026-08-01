@@ -3,18 +3,26 @@
 
 import SwiftUI
 
-/// Yakın çevre POI listesi — yarıçap filtresi.
+/// Yakın çevre POI listesi — hastane/okul statik indeks + MapKit diğer hizmetler.
 struct POIListView: View {
     let pois: GeoPOIData
-    @State private var radiusM = 500
+    var usesStaticHealthEducation: Bool = PublicFacilityReferenceStore.isLoaded
 
-    private let radiusOptions = [500, 1000, 5000]
+    @State private var radiusM = 2000
+
+    private let radiusOptions = [500, 1000, 2000, 5000, 10000]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if usesStaticHealthEducation {
+                Text("Hastane ve okullar Türkiye statik indeksinden; market, park ve durak MapKit ile.")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+            }
+
             Picker("Yarıçap", selection: $radiusM) {
                 ForEach(radiusOptions, id: \.self) { r in
-                    Text("\(r) m").tag(r)
+                    Text(r >= 1000 ? "\(r / 1000) km" : "\(r) m").tag(r)
                 }
             }
             .pickerStyle(.segmented)
@@ -24,6 +32,14 @@ struct POIListView: View {
             poiSection("Marketler", items: filtered(pois.marketler))
             poiSection("Parklar", items: filtered(pois.parklar))
             poiSection("Duraklar", items: filtered(pois.duraklar))
+
+            if filtered(pois.okullar).isEmpty && filtered(pois.hastaneler).isEmpty
+                && filtered(pois.marketler).isEmpty && filtered(pois.parklar).isEmpty
+                && filtered(pois.duraklar).isEmpty {
+                Text("Seçili yarıçapta kayıt yok — yarıçapı artırın.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -37,16 +53,25 @@ struct POIListView: View {
             Text(title)
                 .font(.caption.bold())
                 .foregroundStyle(.secondary)
-            ForEach(items.prefix(5)) { item in
+            ForEach(items.prefix(6)) { item in
                 HStack {
                     Text(item.name)
                         .font(.footnote)
+                        .lineLimit(2)
                     Spacer()
-                    Text("\(item.distanceM) m")
+                    Text(formatDistance(item.distanceM))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
             }
         }
+    }
+
+    private func formatDistance(_ meters: Int) -> String {
+        if meters >= 1000 {
+            let km = Double(meters) / 1000.0
+            return km < 10 ? String(format: "%.1f km", km) : String(format: "%.0f km", km)
+        }
+        return "\(meters) m"
     }
 }

@@ -3,18 +3,27 @@
 
 import SwiftUI
 
-/// Backend altyapı grid bileşeni.
+/// Altyapı grid — kesin durum etiketli.
 struct InfrastructureGrid: View {
     let infra: GeoInfrastructureData
 
     var body: some View {
+        InfrastructureDetailGrid(infra: infra.asInfrastructure)
+    }
+}
+
+struct InfrastructureDetailGrid: View {
+    let infra: Infrastructure
+
+    var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 10) {
-            InfraGridItem(icon: "road.lanes", label: "Yol", available: infra.yol)
-            InfraGridItem(icon: "drop.fill", label: "Su", available: infra.su)
-            InfraGridItem(icon: "bolt.fill", label: "Elektrik", available: infra.elektrik)
-            InfraGridItem(icon: "flame.fill", label: "Doğalgaz", available: infra.dogalgaz)
-            InfraGridItem(icon: "wifi", label: "Fiber", available: infra.fiber)
-            InfraGridItem(icon: "bus.fill", label: "Toplu T.", available: infra.topluTasima)
+            InfraGridItem(icon: "bolt.fill", label: "Elektrik", available: infra.electricity)
+            InfraGridItem(icon: "drop.fill", label: "Su", available: infra.water)
+            InfraGridItem(icon: "flame.fill", label: "Doğalgaz", available: infra.naturalGas)
+            InfraGridItem(icon: "road.lanes", label: "Karayolu", available: infra.road)
+            InfraGridItem(icon: "cable.connector", label: "Fiber", available: infra.fiber)
+            InfraGridItem(icon: "bus.fill", label: "Toplu Taşıma", available: infra.publicTransport)
+            InfraGridItem(icon: "wifi", label: "İnternet", available: infra.internet)
         }
     }
 }
@@ -32,12 +41,14 @@ struct InfraGridItem: View {
             Text(label)
                 .font(.caption2)
                 .foregroundStyle(.secondary)
-            Circle()
-                .fill(available ? Color("SuccessGreen") : Color.secondary.opacity(0.3))
-                .frame(width: 8, height: 8)
+                .multilineTextAlignment(.center)
+            Text(available ? "Mevcut" : "Yok")
+                .font(.caption2.bold())
+                .foregroundStyle(available ? Color("SuccessGreen") : Color("DangerRed").opacity(0.8))
         }
         .padding(8)
         .frame(maxWidth: .infinity)
         .background(Color(.secondarySystemBackground).opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
+        .accessibilityLabel("\(label): \(available ? "mevcut" : "yok")")
     }
 }

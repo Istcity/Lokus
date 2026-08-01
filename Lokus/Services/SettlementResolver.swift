@@ -58,14 +58,16 @@ final class SettlementResolver: ObservableObject {
             }
         }
 
-        let village = RegionEstimator.estimateVillage(
+        let village = RegionEstimator.estimateVillageLocalized(
+            at: coordinate,
             settlementName: location.villageName,
             district: district,
             province: province,
             population: apiMatch?.population,
             dataSource: dataSource,
             apiSettlementName: apiMatch?.name,
-            isSettlementNeighborhood: isSettlementNeighborhood
+            isSettlementNeighborhood: isSettlementNeighborhood,
+            settlementApiId: apiMatch?.id
         )
 
         let villageWithOverride = ParcelZoningStore.shared.applyOverride(to: village, at: coordinate)
@@ -79,7 +81,8 @@ final class SettlementResolver: ObservableObject {
             provincePlate: province.plateNumber,
             dataSource: dataSource,
             officialPopulation: apiMatch?.population,
-            isNeighborhood: isSettlementNeighborhood
+            isNeighborhood: isSettlementNeighborhood,
+            settlementApiId: apiMatch?.id
         )
     }
 
@@ -134,30 +137,54 @@ final class SettlementResolver: ObservableObject {
     }
 
     private func fallbackSettlement(location: LocationResult) throws -> ResolvedSettlement {
-        guard let province = try adminStore.province(matching: location.provinceName),
-              let district = province.districts.first else {
+        guard let province = try adminStore.province(matching: location.provinceName) else {
             throw LokusError.regionDataNotFound
         }
 
-        let isNeighborhood = inferSettlementType(from: location.villageName, district: district)
-        let village = RegionEstimator.estimateVillage(
-            settlementName: location.villageName,
+        let district: DistrictIndex
+        let settlementName: String
+
+        if let parentName = GeoUtils.parentDistrict(forMislabeledNeighborhood: location.districtName),
+           let match = try adminStore.district(provinceName: province.name, districtName: parentName) {
+            district = match.1
+            settlementName = location.districtName
+        } else if let nearest = DistrictCenterReferenceStore.nearest(
+            to: location.coordinate,
+            limit: 5,
+            maxRadiusKm: 40
+        ).first(where: { $0.key.hasPrefix("\(GeoUtils.normalize(province.name))|") }),
+        let match = adminStore.district(fromCenterKey: nearest.key) {
+            district = match.1
+            settlementName = location.villageName
+        } else if let fallback = province.districts.first {
+            district = fallback
+            settlementName = location.villageName
+        } else {
+            throw LokusError.regionDataNotFound
+        }
+
+        let isNeighborhood = inferSettlementType(from: settlementName, district: district)
+        let village = RegionEstimator.estimateVillageLocalized(
+            at: location.coordinate,
+            settlementName: settlementName,
             district: district,
             province: province,
             dataSource: .estimated,
-            isSettlementNeighborhood: isNeighborhood
+            isSettlementNeighborhood: isNeighborhood,
+            settlementApiId: nil
         )
 
         return ResolvedSettlement(
             village: village,
             provinceName: province.name,
             districtName: district.name,
-            settlementName: location.villageName,
+            settlementName: settlementName,
             districtId: district.apiId,
             provincePlate: province.plateNumber,
             dataSource: .estimated,
             officialPopulation: nil,
-            isNeighborhood: isNeighborhood
+            isNeighborhood: isNeighborhood,
+            settlementApiId: nil
         )
     }
 }
