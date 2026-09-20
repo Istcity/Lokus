@@ -28,6 +28,7 @@ struct GeoLayerFeature: Identifiable, Equatable {
         case .infrastructure: Color.green
         case .faultLines: Color("DangerRed")
         case .highVoltageLines: .yellow
+        case .waterBasins: .cyan
         case .rentalYield: Color("SuccessGreen")
         }
     }
@@ -39,6 +40,7 @@ struct GeoLayerFeature: Identifiable, Equatable {
         case .infrastructure: strokeColor.opacity(0)
         case .faultLines: strokeColor.opacity(0.1)
         case .highVoltageLines: strokeColor.opacity(0.15)
+        case .waterBasins: Color.cyan.opacity(0.25)
         case .rentalYield: strokeColor.opacity(0.2)
         }
     }
@@ -50,6 +52,7 @@ struct GeoLayerFeature: Identifiable, Equatable {
         case .infrastructure: 4
         case .faultLines: 3
         case .highVoltageLines: 2.5
+        case .waterBasins: 2.5
         case .rentalYield: 2
         }
     }
@@ -143,6 +146,8 @@ enum GeoLayerParser {
         case .faultLines:
             return layer.title
         case .highVoltageLines:
+            return props["name"] as? String ?? layer.title
+        case .waterBasins:
             return props["name"] as? String ?? layer.title
         case .rentalYield:
             if let yield = props["yieldPercent"] as? Double {

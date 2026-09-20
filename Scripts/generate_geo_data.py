@@ -153,20 +153,24 @@ def coast_features():
         (38.05, 27.25), (37.85, 27.30), (37.65, 27.35), (37.45, 27.40),
         (37.25, 27.45), (37.05, 27.50), (36.85, 27.55), (36.65, 27.65),
         (36.45, 27.80), (36.25, 28.00), (36.05, 28.25), (35.85, 28.55),
-        (36.20, 29.00), (36.40, 29.40), (36.55, 29.80), (36.70, 30.20),
-        (36.85, 30.55), (36.88, 30.70),
+        (36.20, 29.00), (36.40, 29.40), (36.55, 29.80), (36.65, 30.05),
     ]
     for name, lat, lng in interpolate_path(aegean_path, 20, "Ege Kıyısı"):
         features.append(feat(name, "coast", lat, lng, 2.5, "aegean", "Ege"))
 
-    # Akdeniz
+    # Akdeniz — Antalya → Mersin → Adana → İskenderun → Samandağ
     med_path = [
         (36.88, 30.70), (36.75, 31.10), (36.60, 31.50), (36.45, 31.90),
         (36.30, 32.30), (36.15, 32.70), (36.00, 33.10), (36.05, 33.50),
         (36.15, 33.90), (36.25, 34.30), (36.35, 34.70), (36.45, 35.10),
-        (36.35, 35.50), (36.20, 35.90), (36.08, 36.17),
+        (36.55, 35.35), (36.70, 35.45), (36.80, 35.55), (36.85, 35.70),
+        (36.88, 35.90), (36.85, 36.05), (36.72, 36.15), (36.60, 36.20),
+        (36.50, 36.15), (36.40, 36.10), (36.30, 36.05), (36.20, 36.00),
+        (36.12, 35.95), (36.08, 36.17), (36.15, 36.25), (36.25, 36.35),
+        (36.40, 36.45), (36.55, 36.55), (36.70, 36.65), (36.85, 36.75),
+        (36.95, 36.85), (37.05, 36.95),
     ]
-    for name, lat, lng in interpolate_path(med_path, 20, "Akdeniz Kıyısı"):
+    for name, lat, lng in interpolate_path(med_path, 14, "Akdeniz Kıyısı"):
         features.append(feat(name, "coast", lat, lng, 2.5, "mediterranean", "Akdeniz"))
 
     # Önemli isimli kıyılar
@@ -176,12 +180,18 @@ def coast_features():
         ("Silivri Sahili", 41.07, 28.25, "marmara"),
         ("Büyükçekmece Sahili", 41.02, 28.58, "marmara"),
         ("Kadıköy Sahili", 40.983, 29.028, "marmara"),
+        ("Maltepe Sahili", 40.935, 29.130, "marmara"),
+        ("Kartal Sahili", 40.888, 29.185, "marmara"),
         ("Tekirdağ Sahili", 40.98, 27.51, "marmara"),
         ("Bandırma Sahili", 40.35, 27.97, "marmara"),
         ("Çeşme Sahili", 38.32, 26.30, "aegean"),
         ("Bodrum Sahili", 37.03, 27.43, "aegean"),
         ("Antalya Sahili", 36.88, 30.70, "mediterranean"),
         ("Mersin Sahili", 36.80, 34.63, "mediterranean"),
+        ("Karataş Sahili", 36.57, 35.38, "mediterranean"),
+        ("Yumurtalık Sahili", 36.77, 35.79, "mediterranean"),
+        ("İskenderun Sahili", 36.58, 36.17, "mediterranean"),
+        ("Samandağ Sahili", 36.08, 35.95, "mediterranean"),
         ("Trabzon Sahili", 41.00, 39.72, "black_sea"),
         ("Sinop Sahili", 42.03, 35.15, "black_sea"),
     ]
@@ -219,8 +229,9 @@ def river_features():
         ("Meriç Nehri", 41.0, 26.5, 3), ("Çoruh Nehri", 41.02, 41.72, 4),
         ("Aras Nehri", 40.50, 43.65, 4), ("Asi Nehri", 36.20, 36.15, 3),
         ("Manavgat Nehri", 36.78, 31.44, 3), ("Seyhan Nehri", 36.99, 35.32, 3),
-        ("Ceyhan Nehri", 37.03, 35.82, 3), ("Susurluk Çayı", 39.90, 28.15, 2),
-        ("Nilüfer Çayı", 40.20, 28.95, 2), ("Melendiz Çayı", 38.35, 34.72, 2),
+        ("Ceyhan Nehri", 37.03, 35.82, 3), ("Ceyhan (Osmaniye)", 37.10, 36.10, 3),
+        ("Aksu Çayı (Osmaniye)", 37.05, 36.28, 2),
+        ("Susurluk Çayı", 39.90, 28.15, 2), ("Nilüfer Çayı", 40.20, 28.95, 2), ("Melendiz Çayı", 38.35, 34.72, 2),
         ("Tigris-Euphrates Birleşimi", 37.05, 39.05, 4),
     ]
     return [feat(n, "river", la, ln, r) for n, la, ln, r in rivers]
@@ -256,6 +267,7 @@ def mountain_features():
         ("Çatalca Yüksekleri", 41.25, 28.55, 10), ("Süphan Dağı", 38.92, 42.83, 18),
         ("Nemrut Dağı", 38.65, 42.23, 12), ("Beydağları", 36.55, 30.45, 15),
         ("Geyik Dağları", 37.05, 31.55, 12), ("Aladağlar", 37.55, 35.05, 20),
+        ("Nur (Amanos) Dağları", 36.85, 36.35, 25), ("Gavur Dağları", 37.15, 36.55, 18),
         ("Mercan Dağları", 39.65, 41.25, 18), ("Kartepe", 40.68, 30.08, 8),
         ("Sarıkamış", 40.33, 42.58, 15), ("Cilo Dağları", 37.45, 44.08, 20),
     ]
@@ -285,9 +297,9 @@ def generate_turkey_geography():
     features.extend(mountain_features())
     features.extend(forest_features())
     return {
-        "version": "3.0",
+        "version": "3.1",
         "source": "Lokus static geographic reference — Turkey",
-        "lastUpdated": "2026-06",
+        "lastUpdated": "2026-08",
         "featureCount": len(features),
         "features": features,
     }

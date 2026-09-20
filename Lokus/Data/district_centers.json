@@ -1,0 +1,4871 @@
+{
+  "version": "2026.06",
+  "source": "administrative_index+overrides",
+  "centers": {
+    "adana|aladag": {
+      "lat": 36.97272,
+      "lng": 35.3564,
+      "label": "Aladağ merkezi"
+    },
+    "adana|ceyhan": {
+      "lat": 37.04592,
+      "lng": 35.2579,
+      "label": "Ceyhan merkezi"
+    },
+    "adana|feke": {
+      "lat": 36.90664,
+      "lng": 35.2783,
+      "label": "Feke merkezi"
+    },
+    "adana|karaisali": {
+      "lat": 36.9932,
+      "lng": 35.47709,
+      "label": "Karaisalı merkezi"
+    },
+    "adana|karatas": {
+      "lat": 37.00837,
+      "lng": 35.51304,
+      "label": "Karataş merkezi"
+    },
+    "adana|kozan": {
+      "lat": 37.02877,
+      "lng": 35.35464,
+      "label": "Kozan merkezi"
+    },
+    "adana|pozanti": {
+      "lat": 37.045,
+      "lng": 35.25695,
+      "label": "Pozantı merkezi"
+    },
+    "adana|saimbeyli": {
+      "lat": 37.05299,
+      "lng": 35.21953,
+      "label": "Saimbeyli merkezi"
+    },
+    "adana|saricam": {
+      "lat": 36.89756,
+      "lng": 35.22526,
+      "label": "Sarıçam merkezi"
+    },
+    "adana|seyhan": {
+      "lat": 37.06508,
+      "lng": 35.4967,
+      "label": "Seyhan merkezi"
+    },
+    "adana|tufanbeyli": {
+      "lat": 36.96318,
+      "lng": 35.30254,
+      "label": "Tufanbeyli merkezi"
+    },
+    "adana|yumurtalik": {
+      "lat": 36.93605,
+      "lng": 35.35547,
+      "label": "Yumurtalık merkezi"
+    },
+    "adana|yuregir": {
+      "lat": 36.9212,
+      "lng": 35.39518,
+      "label": "Yüreğir merkezi"
+    },
+    "adana|cukurova": {
+      "lat": 36.89618,
+      "lng": 35.22742,
+      "label": "Çukurova merkezi"
+    },
+    "adana|imamoglu": {
+      "lat": 37.01672,
+      "lng": 35.51225,
+      "label": "İmamoğlu merkezi"
+    },
+    "adiyaman|besni": {
+      "lat": 37.80393,
+      "lng": 38.26862,
+      "label": "Besni merkezi"
+    },
+    "adiyaman|gerger": {
+      "lat": 37.6949,
+      "lng": 38.2742,
+      "label": "Gerger merkezi"
+    },
+    "adiyaman|golbasi": {
+      "lat": 37.66504,
+      "lng": 38.28697,
+      "label": "Gölbaşı merkezi"
+    },
+    "adiyaman|kahta": {
+      "lat": 37.73115,
+      "lng": 38.42928,
+      "label": "Kahta merkezi"
+    },
+    "adiyaman|merkez": {
+      "lat": 37.83242,
+      "lng": 38.45261,
+      "label": "Merkez merkezi"
+    },
+    "adiyaman|samsat": {
+      "lat": 37.78358,
+      "lng": 38.23622,
+      "label": "Samsat merkezi"
+    },
+    "adiyaman|sincik": {
+      "lat": 37.7587,
+      "lng": 38.19492,
+      "label": "Sincik merkezi"
+    },
+    "adiyaman|tut": {
+      "lat": 37.74916,
+      "lng": 38.16008,
+      "label": "Tut merkezi"
+    },
+    "adiyaman|celikhan": {
+      "lat": 37.79625,
+      "lng": 38.12723,
+      "label": "Çelikhan merkezi"
+    },
+    "afyonkarahisar|bayat": {
+      "lat": 38.73254,
+      "lng": 30.59947,
+      "label": "Bayat merkezi"
+    },
+    "afyonkarahisar|basmakci": {
+      "lat": 38.71676,
+      "lng": 30.63017,
+      "label": "Başmakçı merkezi"
+    },
+    "afyonkarahisar|bolvadin": {
+      "lat": 38.8373,
+      "lng": 30.4967,
+      "label": "Bolvadin merkezi"
+    },
+    "afyonkarahisar|dazkiri": {
+      "lat": 38.73486,
+      "lng": 30.40186,
+      "label": "Dazkırı merkezi"
+    },
+    "afyonkarahisar|dinar": {
+      "lat": 38.69336,
+      "lng": 30.37745,
+      "label": "Dinar merkezi"
+    },
+    "afyonkarahisar|emirdag": {
+      "lat": 38.72193,
+      "lng": 30.52336,
+      "label": "Emirdağ merkezi"
+    },
+    "afyonkarahisar|evciler": {
+      "lat": 38.80941,
+      "lng": 30.51095,
+      "label": "Evciler merkezi"
+    },
+    "afyonkarahisar|hocalar": {
+      "lat": 38.80948,
+      "lng": 30.45962,
+      "label": "Hocalar merkezi"
+    },
+    "afyonkarahisar|kiziloren": {
+      "lat": 38.79302,
+      "lng": 30.4092,
+      "label": "Kızılören merkezi"
+    },
+    "afyonkarahisar|merkez": {
+      "lat": 38.82582,
+      "lng": 30.72623,
+      "label": "Merkez merkezi"
+    },
+    "afyonkarahisar|sandikli": {
+      "lat": 38.76823,
+      "lng": 30.51356,
+      "label": "Sandıklı merkezi"
+    },
+    "afyonkarahisar|sinanpasa": {
+      "lat": 38.74338,
+      "lng": 30.47316,
+      "label": "Sinanpaşa merkezi"
+    },
+    "afyonkarahisar|sultandagi": {
+      "lat": 38.71814,
+      "lng": 30.44324,
+      "label": "Sultandağı merkezi"
+    },
+    "afyonkarahisar|cay": {
+      "lat": 38.79729,
+      "lng": 30.41106,
+      "label": "Çay merkezi"
+    },
+    "afyonkarahisar|cobanlar": {
+      "lat": 38.9045,
+      "lng": 30.50378,
+      "label": "Çobanlar merkezi"
+    },
+    "afyonkarahisar|ihsaniye": {
+      "lat": 38.72719,
+      "lng": 30.59553,
+      "label": "İhsaniye merkezi"
+    },
+    "afyonkarahisar|iscehisar": {
+      "lat": 38.76165,
+      "lng": 30.63967,
+      "label": "İscehisar merkezi"
+    },
+    "afyonkarahisar|suhut": {
+      "lat": 38.68123,
+      "lng": 30.47038,
+      "label": "Şuhut merkezi"
+    },
+    "agri|diyadin": {
+      "lat": 39.70347,
+      "lng": 43.00612,
+      "label": "Diyadin merkezi"
+    },
+    "agri|dogubayazit": {
+      "lat": 39.68732,
+      "lng": 42.97546,
+      "label": "Doğubayazıt merkezi"
+    },
+    "agri|eleskirt": {
+      "lat": 39.65349,
+      "lng": 42.95973,
+      "label": "Eleşkirt merkezi"
+    },
+    "agri|hamur": {
+      "lat": 39.6054,
+      "lng": 43.12593,
+      "label": "Hamur merkezi"
+    },
+    "agri|merkez": {
+      "lat": 39.80151,
+      "lng": 43.21488,
+      "label": "Merkez merkezi"
+    },
+    "agri|patnos": {
+      "lat": 39.75062,
+      "lng": 43.02075,
+      "label": "Patnos merkezi"
+    },
+    "agri|taslicay": {
+      "lat": 39.66791,
+      "lng": 42.99301,
+      "label": "Taşlıçay merkezi"
+    },
+    "agri|tutak": {
+      "lat": 39.62455,
+      "lng": 43.01123,
+      "label": "Tutak merkezi"
+    },
+    "amasya|goynucek": {
+      "lat": 40.61093,
+      "lng": 35.8461,
+      "label": "Göynücek merkezi"
+    },
+    "amasya|gumushacikoy": {
+      "lat": 40.58333,
+      "lng": 35.86126,
+      "label": "Gümüşhacıköy merkezi"
+    },
+    "amasya|hamamozu": {
+      "lat": 40.71681,
+      "lng": 35.74612,
+      "label": "Hamamözü merkezi"
+    },
+    "amasya|merkez": {
+      "lat": 40.75507,
+      "lng": 35.92699,
+      "label": "Merkez merkezi"
+    },
+    "amasya|merzifon": {
+      "lat": 40.80902,
+      "lng": 35.85537,
+      "label": "Merzifon merkezi"
+    },
+    "amasya|suluova": {
+      "lat": 40.63557,
+      "lng": 35.79049,
+      "label": "Suluova merkezi"
+    },
+    "amasya|tasova": {
+      "lat": 40.59788,
+      "lng": 35.77909,
+      "label": "Taşova merkezi"
+    },
+    "ankara|akyurt": {
+      "lat": 39.97144,
+      "lng": 32.87453,
+      "label": "Akyurt merkezi"
+    },
+    "ankara|altindag": {
+      "lat": 39.98702,
+      "lng": 32.91369,
+      "label": "Altındağ merkezi"
+    },
+    "ankara|ayas": {
+      "lat": 40.03084,
+      "lng": 32.88669,
+      "label": "Ayaş merkezi"
+    },
+    "ankara|bala": {
+      "lat": 40.06322,
+      "lng": 32.86786,
+      "label": "Bala merkezi"
+    },
+    "ankara|beypazari": {
+      "lat": 40.08641,
+      "lng": 32.80356,
+      "label": "Beypazarı merkezi"
+    },
+    "ankara|elmadag": {
+      "lat": 39.90663,
+      "lng": 32.82403,
+      "label": "Elmadağ merkezi"
+    },
+    "ankara|etimesgut": {
+      "lat": 39.99276,
+      "lng": 32.81519,
+      "label": "Etimesgut merkezi"
+    },
+    "ankara|evren": {
+      "lat": 40.0163,
+      "lng": 32.7926,
+      "label": "Evren merkezi"
+    },
+    "ankara|golbasi": {
+      "lat": 39.82563,
+      "lng": 32.94693,
+      "label": "Gölbaşı merkezi"
+    },
+    "ankara|gudul": {
+      "lat": 39.77885,
+      "lng": 32.90939,
+      "label": "Güdül merkezi"
+    },
+    "ankara|haymana": {
+      "lat": 39.90145,
+      "lng": 32.88859,
+      "label": "Haymana merkezi"
+    },
+    "ankara|kahramankazan": {
+      "lat": 39.95152,
+      "lng": 32.94084,
+      "label": "Kahramankazan merkezi"
+    },
+    "ankara|kalecik": {
+      "lat": 39.9109,
+      "lng": 32.97662,
+      "label": "Kalecik merkezi"
+    },
+    "ankara|kecioren": {
+      "lat": 39.82691,
+      "lng": 32.94918,
+      "label": "Keçiören merkezi"
+    },
+    "ankara|kizilcahamam": {
+      "lat": 40.02054,
+      "lng": 33.02072,
+      "label": "Kızılcahamam merkezi"
+    },
+    "ankara|mamak": {
+      "lat": 39.90104,
+      "lng": 32.88791,
+      "label": "Mamak merkezi"
+    },
+    "ankara|nallihan": {
+      "lat": 40.00254,
+      "lng": 32.84656,
+      "label": "Nallıhan merkezi"
+    },
+    "ankara|polatli": {
+      "lat": 40.00031,
+      "lng": 32.77052,
+      "label": "Polatlı merkezi"
+    },
+    "ankara|pursaklar": {
+      "lat": 39.82823,
+      "lng": 32.76801,
+      "label": "Pursaklar merkezi"
+    },
+    "ankara|sincan": {
+      "lat": 39.80562,
+      "lng": 32.97525,
+      "label": "Sincan merkezi"
+    },
+    "ankara|yenimahalle": {
+      "lat": 39.89443,
+      "lng": 32.8705,
+      "label": "Yenimahalle merkezi"
+    },
+    "ankara|camlidere": {
+      "lat": 39.97152,
+      "lng": 32.78925,
+      "label": "Çamlıdere merkezi"
+    },
+    "ankara|cankaya": {
+      "lat": 39.9208,
+      "lng": 32.8541,
+      "label": "Çankaya merkezi"
+    },
+    "ankara|cubuk": {
+      "lat": 39.9334,
+      "lng": 32.7037,
+      "label": "Çubuk merkezi"
+    },
+    "ankara|sereflikochisar": {
+      "lat": 39.83489,
+      "lng": 32.7084,
+      "label": "Şereflikoçhisar merkezi"
+    },
+    "antalya|akseki": {
+      "lat": 36.92314,
+      "lng": 30.74953,
+      "label": "Akseki merkezi"
+    },
+    "antalya|aksu": {
+      "lat": 36.83956,
+      "lng": 30.66512,
+      "label": "Aksu merkezi"
+    },
+    "antalya|alanya": {
+      "lat": 36.96883,
+      "lng": 30.79666,
+      "label": "Alanya merkezi"
+    },
+    "antalya|demre": {
+      "lat": 36.92171,
+      "lng": 30.86643,
+      "label": "Demre merkezi"
+    },
+    "antalya|dosemealti": {
+      "lat": 36.76425,
+      "lng": 30.60593,
+      "label": "Döşemealtı merkezi"
+    },
+    "antalya|elmali": {
+      "lat": 36.86962,
+      "lng": 30.6782,
+      "label": "Elmalı merkezi"
+    },
+    "antalya|finike": {
+      "lat": 36.82996,
+      "lng": 30.68874,
+      "label": "Finike merkezi"
+    },
+    "antalya|gazipasa": {
+      "lat": 36.79946,
+      "lng": 30.68631,
+      "label": "Gazipaşa merkezi"
+    },
+    "antalya|gundogmus": {
+      "lat": 36.77474,
+      "lng": 30.76666,
+      "label": "Gündoğmuş merkezi"
+    },
+    "antalya|kas": {
+      "lat": 36.92743,
+      "lng": 30.90177,
+      "label": "Kaş merkezi"
+    },
+    "antalya|kemer": {
+      "lat": 36.91123,
+      "lng": 30.66849,
+      "label": "Kemer merkezi"
+    },
+    "antalya|kepez": {
+      "lat": 36.83819,
+      "lng": 30.66755,
+      "label": "Kepez merkezi"
+    },
+    "antalya|konyaalti": {
+      "lat": 36.8121,
+      "lng": 30.64971,
+      "label": "Konyaaltı merkezi"
+    },
+    "antalya|korkuteli": {
+      "lat": 36.98556,
+      "lng": 30.82739,
+      "label": "Korkuteli merkezi"
+    },
+    "antalya|kumluca": {
+      "lat": 37.02298,
+      "lng": 30.83151,
+      "label": "Kumluca merkezi"
+    },
+    "antalya|manavgat": {
+      "lat": 36.93494,
+      "lng": 30.72813,
+      "label": "Manavgat merkezi"
+    },
+    "antalya|muratpasa": {
+      "lat": 36.8874,
+      "lng": 30.707,
+      "label": "Muratpaşa merkezi"
+    },
+    "antalya|serik": {
+      "lat": 36.90388,
+      "lng": 30.59359,
+      "label": "Serik merkezi"
+    },
+    "antalya|ibradi": {
+      "lat": 36.9696,
+      "lng": 30.58397,
+      "label": "İbradı merkezi"
+    },
+    "artvin|ardanuc": {
+      "lat": 41.21905,
+      "lng": 41.83859,
+      "label": "Ardanuç merkezi"
+    },
+    "artvin|arhavi": {
+      "lat": 41.24724,
+      "lng": 41.85112,
+      "label": "Arhavi merkezi"
+    },
+    "artvin|borcka": {
+      "lat": 41.2676,
+      "lng": 41.75471,
+      "label": "Borçka merkezi"
+    },
+    "artvin|hopa": {
+      "lat": 41.09088,
+      "lng": 41.92861,
+      "label": "Hopa merkezi"
+    },
+    "artvin|kemalpasa": {
+      "lat": 41.05174,
+      "lng": 41.92843,
+      "label": "Kemalpaşa merkezi"
+    },
+    "artvin|merkez": {
+      "lat": 41.22084,
+      "lng": 41.83313,
+      "label": "Merkez merkezi"
+    },
+    "artvin|murgul": {
+      "lat": 41.21566,
+      "lng": 41.89247,
+      "label": "Murgul merkezi"
+    },
+    "artvin|yusufeli": {
+      "lat": 41.09292,
+      "lng": 41.8709,
+      "label": "Yusufeli merkezi"
+    },
+    "artvin|savsat": {
+      "lat": 41.112,
+      "lng": 41.68747,
+      "label": "Şavşat merkezi"
+    },
+    "aydin|bozdogan": {
+      "lat": 37.88836,
+      "lng": 27.81339,
+      "label": "Bozdoğan merkezi"
+    },
+    "aydin|buharkent": {
+      "lat": 37.83321,
+      "lng": 27.92102,
+      "label": "Buharkent merkezi"
+    },
+    "aydin|didim": {
+      "lat": 37.8218,
+      "lng": 27.72884,
+      "label": "Didim merkezi"
+    },
+    "aydin|efeler": {
+      "lat": 37.72671,
+      "lng": 27.85791,
+      "label": "Efeler merkezi"
+    },
+    "aydin|germencik": {
+      "lat": 37.6961,
+      "lng": 27.8349,
+      "label": "Germencik merkezi"
+    },
+    "aydin|karacasu": {
+      "lat": 37.85251,
+      "lng": 27.88942,
+      "label": "Karacasu merkezi"
+    },
+    "aydin|karpuzlu": {
+      "lat": 37.88335,
+      "lng": 27.76428,
+      "label": "Karpuzlu merkezi"
+    },
+    "aydin|kocarli": {
+      "lat": 37.91893,
+      "lng": 27.93486,
+      "label": "Koçarlı merkezi"
+    },
+    "aydin|kuyucak": {
+      "lat": 37.96625,
+      "lng": 27.92427,
+      "label": "Kuyucak merkezi"
+    },
+    "aydin|kusadasi": {
+      "lat": 37.99019,
+      "lng": 27.94617,
+      "label": "Kuşadası merkezi"
+    },
+    "aydin|kosk": {
+      "lat": 37.86432,
+      "lng": 27.79465,
+      "label": "Köşk merkezi"
+    },
+    "aydin|nazilli": {
+      "lat": 37.92447,
+      "lng": 27.82414,
+      "label": "Nazilli merkezi"
+    },
+    "aydin|sultanhisar": {
+      "lat": 37.8218,
+      "lng": 27.72884,
+      "label": "Sultanhisar merkezi"
+    },
+    "aydin|soke": {
+      "lat": 37.81799,
+      "lng": 27.69242,
+      "label": "Söke merkezi"
+    },
+    "aydin|yenipazar": {
+      "lat": 37.70075,
+      "lng": 27.88805,
+      "label": "Yenipazar merkezi"
+    },
+    "aydin|cine": {
+      "lat": 37.85879,
+      "lng": 27.79372,
+      "label": "Çine merkezi"
+    },
+    "aydin|incirliova": {
+      "lat": 37.86453,
+      "lng": 27.92497,
+      "label": "İncirliova merkezi"
+    },
+    "balikesir|altieylul": {
+      "lat": 39.6087,
+      "lng": 27.88845,
+      "label": "Altıeylül merkezi"
+    },
+    "balikesir|ayvalik": {
+      "lat": 39.71754,
+      "lng": 27.89574,
+      "label": "Ayvalık merkezi"
+    },
+    "balikesir|balya": {
+      "lat": 39.74838,
+      "lng": 27.88469,
+      "label": "Balya merkezi"
+    },
+    "balikesir|bandirma": {
+      "lat": 39.77838,
+      "lng": 27.87988,
+      "label": "Bandırma merkezi"
+    },
+    "balikesir|bigadic": {
+      "lat": 39.79777,
+      "lng": 27.81379,
+      "label": "Bigadiç merkezi"
+    },
+    "balikesir|burhaniye": {
+      "lat": 39.67619,
+      "lng": 27.84807,
+      "label": "Burhaniye merkezi"
+    },
+    "balikesir|dursunbey": {
+      "lat": 39.61235,
+      "lng": 27.8106,
+      "label": "Dursunbey merkezi"
+    },
+    "balikesir|edremit": {
+      "lat": 39.59248,
+      "lng": 27.78312,
+      "label": "Edremit merkezi"
+    },
+    "balikesir|erdek": {
+      "lat": 39.54881,
+      "lng": 27.78233,
+      "label": "Erdek merkezi"
+    },
+    "balikesir|gomec": {
+      "lat": 39.77448,
+      "lng": 27.76439,
+      "label": "Gömeç merkezi"
+    },
+    "balikesir|gonen": {
+      "lat": 39.60901,
+      "lng": 27.89094,
+      "label": "Gönen merkezi"
+    },
+    "balikesir|havran": {
+      "lat": 39.59037,
+      "lng": 27.92957,
+      "label": "Havran merkezi"
+    },
+    "balikesir|karesi": {
+      "lat": 39.54937,
+      "lng": 27.8993,
+      "label": "Karesi merkezi"
+    },
+    "balikesir|kepsut": {
+      "lat": 39.6971,
+      "lng": 28.02724,
+      "label": "Kepsut merkezi"
+    },
+    "balikesir|manyas": {
+      "lat": 39.8022,
+      "lng": 27.93552,
+      "label": "Manyas merkezi"
+    },
+    "balikesir|marmara": {
+      "lat": 39.66467,
+      "lng": 27.92645,
+      "label": "Marmara merkezi"
+    },
+    "balikesir|savastepe": {
+      "lat": 39.66295,
+      "lng": 27.80044,
+      "label": "Savaştepe merkezi"
+    },
+    "balikesir|susurluk": {
+      "lat": 39.60773,
+      "lng": 27.77297,
+      "label": "Susurluk merkezi"
+    },
+    "balikesir|sindirgi": {
+      "lat": 39.65067,
+      "lng": 27.72662,
+      "label": "Sındırgı merkezi"
+    },
+    "balikesir|ivrindi": {
+      "lat": 39.58846,
+      "lng": 28.06062,
+      "label": "İvrindi merkezi"
+    },
+    "bilecik|bozuyuk": {
+      "lat": 40.18074,
+      "lng": 29.95225,
+      "label": "Bozüyük merkezi"
+    },
+    "bilecik|golpazari": {
+      "lat": 40.08096,
+      "lng": 29.99624,
+      "label": "Gölpazarı merkezi"
+    },
+    "bilecik|merkez": {
+      "lat": 40.24282,
+      "lng": 29.93815,
+      "label": "Merkez merkezi"
+    },
+    "bilecik|osmaneli": {
+      "lat": 40.2638,
+      "lng": 29.90747,
+      "label": "Osmaneli merkezi"
+    },
+    "bilecik|pazaryeri": {
+      "lat": 40.27085,
+      "lng": 29.85714,
+      "label": "Pazaryeri merkezi"
+    },
+    "bilecik|sogut": {
+      "lat": 40.13907,
+      "lng": 29.93696,
+      "label": "Söğüt merkezi"
+    },
+    "bilecik|yenipazar": {
+      "lat": 40.20881,
+      "lng": 30.02885,
+      "label": "Yenipazar merkezi"
+    },
+    "bilecik|inhisar": {
+      "lat": 40.20309,
+      "lng": 29.88133,
+      "label": "İnhisar merkezi"
+    },
+    "bingol|adakli": {
+      "lat": 38.85466,
+      "lng": 40.52915,
+      "label": "Adaklı merkezi"
+    },
+    "bingol|genc": {
+      "lat": 38.81568,
+      "lng": 40.48952,
+      "label": "Genç merkezi"
+    },
+    "bingol|karliova": {
+      "lat": 38.89575,
+      "lng": 40.61764,
+      "label": "Karlıova merkezi"
+    },
+    "bingol|kigi": {
+      "lat": 38.95986,
+      "lng": 40.62609,
+      "label": "Kiğı merkezi"
+    },
+    "bingol|merkez": {
+      "lat": 39.03258,
+      "lng": 40.42328,
+      "label": "Merkez merkezi"
+    },
+    "bingol|solhan": {
+      "lat": 38.8763,
+      "lng": 40.45153,
+      "label": "Solhan merkezi"
+    },
+    "bingol|yayladere": {
+      "lat": 38.94264,
+      "lng": 40.54648,
+      "label": "Yayladere merkezi"
+    },
+    "bingol|yedisu": {
+      "lat": 38.85774,
+      "lng": 40.38295,
+      "label": "Yedisu merkezi"
+    },
+    "bitlis|adilcevaz": {
+      "lat": 38.41813,
+      "lng": 42.15264,
+      "label": "Adilcevaz merkezi"
+    },
+    "bitlis|ahlat": {
+      "lat": 38.43769,
+      "lng": 42.18074,
+      "label": "Ahlat merkezi"
+    },
+    "bitlis|guroymak": {
+      "lat": 38.39711,
+      "lng": 42.22943,
+      "label": "Güroymak merkezi"
+    },
+    "bitlis|hizan": {
+      "lat": 38.30709,
+      "lng": 42.21787,
+      "label": "Hizan merkezi"
+    },
+    "bitlis|merkez": {
+      "lat": 38.54441,
+      "lng": 42.02533,
+      "label": "Merkez merkezi"
+    },
+    "bitlis|mutki": {
+      "lat": 38.4403,
+      "lng": 42.10365,
+      "label": "Mutki merkezi"
+    },
+    "bitlis|tatvan": {
+      "lat": 38.34777,
+      "lng": 42.05439,
+      "label": "Tatvan merkezi"
+    },
+    "bolu|dortdivan": {
+      "lat": 40.77545,
+      "lng": 31.58706,
+      "label": "Dörtdivan merkezi"
+    },
+    "bolu|gerede": {
+      "lat": 40.66967,
+      "lng": 31.60224,
+      "label": "Gerede merkezi"
+    },
+    "bolu|goynuk": {
+      "lat": 40.64247,
+      "lng": 31.63713,
+      "label": "Göynük merkezi"
+    },
+    "bolu|kibriscik": {
+      "lat": 40.79649,
+      "lng": 31.74831,
+      "label": "Kıbrıscık merkezi"
+    },
+    "bolu|mengen": {
+      "lat": 40.89794,
+      "lng": 31.63482,
+      "label": "Mengen merkezi"
+    },
+    "bolu|merkez": {
+      "lat": 40.77448,
+      "lng": 31.58483,
+      "label": "Merkez merkezi"
+    },
+    "bolu|mudurnu": {
+      "lat": 40.80949,
+      "lng": 31.60663,
+      "label": "Mudurnu merkezi"
+    },
+    "bolu|seben": {
+      "lat": 40.75686,
+      "lng": 31.48992,
+      "label": "Seben merkezi"
+    },
+    "bolu|yenicaga": {
+      "lat": 40.70149,
+      "lng": 31.45892,
+      "label": "Yeniçağa merkezi"
+    },
+    "burdur|altinyayla": {
+      "lat": 37.75875,
+      "lng": 30.30403,
+      "label": "Altınyayla merkezi"
+    },
+    "burdur|aglasun": {
+      "lat": 37.75424,
+      "lng": 30.36427,
+      "label": "Ağlasun merkezi"
+    },
+    "burdur|bucak": {
+      "lat": 37.79577,
+      "lng": 30.21207,
+      "label": "Bucak merkezi"
+    },
+    "burdur|golhisar": {
+      "lat": 37.59127,
+      "lng": 30.30981,
+      "label": "Gölhisar merkezi"
+    },
+    "burdur|karamanli": {
+      "lat": 37.75629,
+      "lng": 30.47788,
+      "label": "Karamanlı merkezi"
+    },
+    "burdur|kemer": {
+      "lat": 37.73133,
+      "lng": 30.33694,
+      "label": "Kemer merkezi"
+    },
+    "burdur|merkez": {
+      "lat": 37.7698,
+      "lng": 30.2314,
+      "label": "Merkez merkezi"
+    },
+    "burdur|tefenni": {
+      "lat": 37.6415,
+      "lng": 30.21692,
+      "label": "Tefenni merkezi"
+    },
+    "burdur|yesilova": {
+      "lat": 37.59666,
+      "lng": 30.33901,
+      "label": "Yeşilova merkezi"
+    },
+    "burdur|cavdir": {
+      "lat": 37.87833,
+      "lng": 30.26076,
+      "label": "Çavdır merkezi"
+    },
+    "burdur|celtikci": {
+      "lat": 37.75927,
+      "lng": 30.28,
+      "label": "Çeltikçi merkezi"
+    },
+    "bursa|buyukorhan": {
+      "lat": 40.17681,
+      "lng": 29.1069,
+      "label": "Büyükorhan merkezi"
+    },
+    "bursa|gemlik": {
+      "lat": 40.11902,
+      "lng": 29.05076,
+      "label": "Gemlik merkezi"
+    },
+    "bursa|gursu": {
+      "lat": 40.25921,
+      "lng": 28.97615,
+      "label": "Gürsu merkezi"
+    },
+    "bursa|harmancik": {
+      "lat": 40.18623,
+      "lng": 29.21698,
+      "label": "Harmancık merkezi"
+    },
+    "bursa|karacabey": {
+      "lat": 40.17178,
+      "lng": 29.25195,
+      "label": "Karacabey merkezi"
+    },
+    "bursa|keles": {
+      "lat": 40.20019,
+      "lng": 29.1069,
+      "label": "Keles merkezi"
+    },
+    "bursa|kestel": {
+      "lat": 40.21244,
+      "lng": 28.98207,
+      "label": "Kestel merkezi"
+    },
+    "bursa|mudanya": {
+      "lat": 40.2885,
+      "lng": 29.061,
+      "label": "Mudanya merkezi"
+    },
+    "bursa|mustafakemalpasa": {
+      "lat": 40.31801,
+      "lng": 29.0474,
+      "label": "Mustafakemalpaşa merkezi"
+    },
+    "bursa|nilufer": {
+      "lat": 40.214,
+      "lng": 28.9857,
+      "label": "Nilüfer merkezi"
+    },
+    "bursa|orhaneli": {
+      "lat": 40.22532,
+      "lng": 29.04224,
+      "label": "Orhaneli merkezi"
+    },
+    "bursa|orhangazi": {
+      "lat": 40.25245,
+      "lng": 29.02683,
+      "label": "Orhangazi merkezi"
+    },
+    "bursa|osmangazi": {
+      "lat": 40.24149,
+      "lng": 29.16277,
+      "label": "Osmangazi merkezi"
+    },
+    "bursa|yenisehir": {
+      "lat": 40.06293,
+      "lng": 29.10138,
+      "label": "Yenişehir merkezi"
+    },
+    "bursa|yildirim": {
+      "lat": 40.32565,
+      "lng": 29.15989,
+      "label": "Yıldırım merkezi"
+    },
+    "bursa|inegol": {
+      "lat": 40.16911,
+      "lng": 29.10298,
+      "label": "İnegöl merkezi"
+    },
+    "bursa|iznik": {
+      "lat": 40.16456,
+      "lng": 29.13993,
+      "label": "İznik merkezi"
+    },
+    "canakkale|ayvacik": {
+      "lat": 40.19469,
+      "lng": 26.42254,
+      "label": "Ayvacık merkezi"
+    },
+    "canakkale|bayramic": {
+      "lat": 40.22424,
+      "lng": 26.39961,
+      "label": "Bayramiç merkezi"
+    },
+    "canakkale|biga": {
+      "lat": 40.24927,
+      "lng": 26.37316,
+      "label": "Biga merkezi"
+    },
+    "canakkale|bozcaada": {
+      "lat": 40.26179,
+      "lng": 26.32472,
+      "label": "Bozcaada merkezi"
+    },
+    "canakkale|eceabat": {
+      "lat": 40.06816,
+      "lng": 26.25318,
+      "label": "Eceabat merkezi"
+    },
+    "canakkale|ezine": {
+      "lat": 40.11876,
+      "lng": 26.39468,
+      "label": "Ezine merkezi"
+    },
+    "canakkale|gelibolu": {
+      "lat": 40.08636,
+      "lng": 26.39961,
+      "label": "Gelibolu merkezi"
+    },
+    "canakkale|gokceada": {
+      "lat": 40.10231,
+      "lng": 26.51597,
+      "label": "Gökçeada merkezi"
+    },
+    "canakkale|lapseki": {
+      "lat": 40.27113,
+      "lng": 26.48502,
+      "label": "Lapseki merkezi"
+    },
+    "canakkale|merkez": {
+      "lat": 40.2353,
+      "lng": 26.24792,
+      "label": "Merkez merkezi"
+    },
+    "canakkale|yenice": {
+      "lat": 40.11617,
+      "lng": 26.42418,
+      "label": "Yenice merkezi"
+    },
+    "canakkale|can": {
+      "lat": 40.19135,
+      "lng": 26.3422,
+      "label": "Çan merkezi"
+    },
+    "cankiri|atkaracalar": {
+      "lat": 40.57836,
+      "lng": 33.65272,
+      "label": "Atkaracalar merkezi"
+    },
+    "cankiri|bayramoren": {
+      "lat": 40.67103,
+      "lng": 33.62072,
+      "label": "Bayramören merkezi"
+    },
+    "cankiri|eldivan": {
+      "lat": 40.53702,
+      "lng": 33.52147,
+      "label": "Eldivan merkezi"
+    },
+    "cankiri|ilgaz": {
+      "lat": 40.51601,
+      "lng": 33.73113,
+      "label": "Ilgaz merkezi"
+    },
+    "cankiri|korgun": {
+      "lat": 40.64808,
+      "lng": 33.42979,
+      "label": "Korgun merkezi"
+    },
+    "cankiri|kursunlu": {
+      "lat": 40.63366,
+      "lng": 33.64161,
+      "label": "Kurşunlu merkezi"
+    },
+    "cankiri|kizilirmak": {
+      "lat": 40.62177,
+      "lng": 33.69373,
+      "label": "Kızılırmak merkezi"
+    },
+    "cankiri|merkez": {
+      "lat": 40.64825,
+      "lng": 33.50745,
+      "label": "Merkez merkezi"
+    },
+    "cankiri|orta": {
+      "lat": 40.71912,
+      "lng": 33.54747,
+      "label": "Orta merkezi"
+    },
+    "cankiri|yaprakli": {
+      "lat": 40.44286,
+      "lng": 33.64012,
+      "label": "Yapraklı merkezi"
+    },
+    "cankiri|cerkes": {
+      "lat": 40.60962,
+      "lng": 33.56645,
+      "label": "Çerkeş merkezi"
+    },
+    "cankiri|sabanozu": {
+      "lat": 40.56736,
+      "lng": 33.53993,
+      "label": "Şabanözü merkezi"
+    },
+    "corum|alaca": {
+      "lat": 40.57839,
+      "lng": 34.99013,
+      "label": "Alaca merkezi"
+    },
+    "corum|bayat": {
+      "lat": 40.62008,
+      "lng": 34.94536,
+      "label": "Bayat merkezi"
+    },
+    "corum|bogazkale": {
+      "lat": 40.51314,
+      "lng": 35.06686,
+      "label": "Boğazkale merkezi"
+    },
+    "corum|dodurga": {
+      "lat": 40.67197,
+      "lng": 34.89969,
+      "label": "Dodurga merkezi"
+    },
+    "corum|kargi": {
+      "lat": 40.56454,
+      "lng": 35.14687,
+      "label": "Kargı merkezi"
+    },
+    "corum|lacin": {
+      "lat": 40.55617,
+      "lng": 34.90807,
+      "label": "Laçin merkezi"
+    },
+    "corum|mecitozu": {
+      "lat": 40.61954,
+      "lng": 34.97019,
+      "label": "Mecitözü merkezi"
+    },
+    "corum|merkez": {
+      "lat": 40.55235,
+      "lng": 34.83562,
+      "label": "Merkez merkezi"
+    },
+    "corum|ortakoy": {
+      "lat": 40.66744,
+      "lng": 34.88721,
+      "label": "Ortaköy merkezi"
+    },
+    "corum|osmancik": {
+      "lat": 40.69187,
+      "lng": 34.86546,
+      "label": "Osmancık merkezi"
+    },
+    "corum|oguzlar": {
+      "lat": 40.55339,
+      "lng": 34.90772,
+      "label": "Oğuzlar merkezi"
+    },
+    "corum|sungurlu": {
+      "lat": 40.52438,
+      "lng": 34.87772,
+      "label": "Sungurlu merkezi"
+    },
+    "corum|ugurludag": {
+      "lat": 40.6272,
+      "lng": 35.03273,
+      "label": "Uğurludağ merkezi"
+    },
+    "corum|iskilip": {
+      "lat": 40.49361,
+      "lng": 35.09581,
+      "label": "İskilip merkezi"
+    },
+    "denizli|acipayam": {
+      "lat": 37.79148,
+      "lng": 29.1309,
+      "label": "Acıpayam merkezi"
+    },
+    "denizli|babadag": {
+      "lat": 37.74045,
+      "lng": 29.1584,
+      "label": "Babadağ merkezi"
+    },
+    "denizli|baklan": {
+      "lat": 37.87527,
+      "lng": 29.10517,
+      "label": "Baklan merkezi"
+    },
+    "denizli|bekilli": {
+      "lat": 37.71951,
+      "lng": 29.22661,
+      "label": "Bekilli merkezi"
+    },
+    "denizli|beyagac": {
+      "lat": 37.9364,
+      "lng": 29.0931,
+      "label": "Beyağaç merkezi"
+    },
+    "denizli|bozkurt": {
+      "lat": 37.81649,
+      "lng": 29.08724,
+      "label": "Bozkurt merkezi"
+    },
+    "denizli|buldan": {
+      "lat": 37.82685,
+      "lng": 29.02805,
+      "label": "Buldan merkezi"
+    },
+    "denizli|guney": {
+      "lat": 37.68314,
+      "lng": 29.1294,
+      "label": "Güney merkezi"
+    },
+    "denizli|honaz": {
+      "lat": 37.7833,
+      "lng": 29.24219,
+      "label": "Honaz merkezi"
+    },
+    "denizli|kale": {
+      "lat": 37.73779,
+      "lng": 29.2727,
+      "label": "Kale merkezi"
+    },
+    "denizli|merkezefendi": {
+      "lat": 37.73699,
+      "lng": 29.09391,
+      "label": "Merkezefendi merkezi"
+    },
+    "denizli|pamukkale": {
+      "lat": 37.84269,
+      "lng": 29.11375,
+      "label": "Pamukkale merkezi"
+    },
+    "denizli|saraykoy": {
+      "lat": 37.81557,
+      "lng": 28.97594,
+      "label": "Sarayköy merkezi"
+    },
+    "denizli|serinhisar": {
+      "lat": 37.86006,
+      "lng": 29.2059,
+      "label": "Serinhisar merkezi"
+    },
+    "denizli|tavas": {
+      "lat": 37.65393,
+      "lng": 28.96298,
+      "label": "Tavas merkezi"
+    },
+    "denizli|cal": {
+      "lat": 37.80001,
+      "lng": 29.04757,
+      "label": "Çal merkezi"
+    },
+    "denizli|cameli": {
+      "lat": 37.81564,
+      "lng": 29.01676,
+      "label": "Çameli merkezi"
+    },
+    "denizli|cardak": {
+      "lat": 37.8219,
+      "lng": 28.97948,
+      "label": "Çardak merkezi"
+    },
+    "denizli|civril": {
+      "lat": 37.7833,
+      "lng": 28.93061,
+      "label": "Çivril merkezi"
+    },
+    "diyarbakir|baglar": {
+      "lat": 37.87976,
+      "lng": 40.2066,
+      "label": "Bağlar merkezi"
+    },
+    "diyarbakir|bismil": {
+      "lat": 37.97784,
+      "lng": 40.1951,
+      "label": "Bismil merkezi"
+    },
+    "diyarbakir|dicle": {
+      "lat": 37.8835,
+      "lng": 40.11647,
+      "label": "Dicle merkezi"
+    },
+    "diyarbakir|ergani": {
+      "lat": 37.80791,
+      "lng": 40.14112,
+      "label": "Ergani merkezi"
+    },
+    "diyarbakir|egil": {
+      "lat": 37.88937,
+      "lng": 40.42024,
+      "label": "Eğil merkezi"
+    },
+    "diyarbakir|hani": {
+      "lat": 37.88011,
+      "lng": 40.25532,
+      "label": "Hani merkezi"
+    },
+    "diyarbakir|hazro": {
+      "lat": 37.86,
+      "lng": 40.28346,
+      "label": "Hazro merkezi"
+    },
+    "diyarbakir|kayapinar": {
+      "lat": 37.82694,
+      "lng": 40.17242,
+      "label": "Kayapınar merkezi"
+    },
+    "diyarbakir|kocakoy": {
+      "lat": 37.95457,
+      "lng": 40.08224,
+      "label": "Kocaköy merkezi"
+    },
+    "diyarbakir|kulp": {
+      "lat": 38.03697,
+      "lng": 40.35402,
+      "label": "Kulp merkezi"
+    },
+    "diyarbakir|lice": {
+      "lat": 37.95035,
+      "lng": 40.25164,
+      "label": "Lice merkezi"
+    },
+    "diyarbakir|silvan": {
+      "lat": 37.90952,
+      "lng": 40.1468,
+      "label": "Silvan merkezi"
+    },
+    "diyarbakir|sur": {
+      "lat": 37.82611,
+      "lng": 40.17426,
+      "label": "Sur merkezi"
+    },
+    "diyarbakir|yenisehir": {
+      "lat": 37.79857,
+      "lng": 40.15978,
+      "label": "Yenişehir merkezi"
+    },
+    "diyarbakir|cermik": {
+      "lat": 37.94493,
+      "lng": 40.04213,
+      "label": "Çermik merkezi"
+    },
+    "diyarbakir|cungus": {
+      "lat": 37.91231,
+      "lng": 40.18267,
+      "label": "Çüngüş merkezi"
+    },
+    "diyarbakir|cinar": {
+      "lat": 37.92293,
+      "lng": 40.14723,
+      "label": "Çınar merkezi"
+    },
+    "edirne|enez": {
+      "lat": 41.64785,
+      "lng": 26.52296,
+      "label": "Enez merkezi"
+    },
+    "edirne|havsa": {
+      "lat": 41.61976,
+      "lng": 26.60388,
+      "label": "Havsa merkezi"
+    },
+    "edirne|kesan": {
+      "lat": 41.71777,
+      "lng": 26.66533,
+      "label": "Keşan merkezi"
+    },
+    "edirne|lalapasa": {
+      "lat": 41.79188,
+      "lng": 26.62894,
+      "label": "Lalapaşa merkezi"
+    },
+    "edirne|meric": {
+      "lat": 41.83591,
+      "lng": 26.5791,
+      "label": "Meriç merkezi"
+    },
+    "edirne|merkez": {
+      "lat": 41.65416,
+      "lng": 26.51638,
+      "label": "Merkez merkezi"
+    },
+    "edirne|suloglu": {
+      "lat": 41.66736,
+      "lng": 26.47252,
+      "label": "Süloğlu merkezi"
+    },
+    "edirne|uzunkopru": {
+      "lat": 41.57748,
+      "lng": 26.54524,
+      "label": "Uzunköprü merkezi"
+    },
+    "edirne|ipsala": {
+      "lat": 41.61607,
+      "lng": 26.69344,
+      "label": "İpsala merkezi"
+    },
+    "elazig|alacakaya": {
+      "lat": 38.71925,
+      "lng": 39.24043,
+      "label": "Alacakaya merkezi"
+    },
+    "elazig|aricak": {
+      "lat": 38.6379,
+      "lng": 39.29259,
+      "label": "Arıcak merkezi"
+    },
+    "elazig|agin": {
+      "lat": 38.731,
+      "lng": 39.33032,
+      "label": "Ağın merkezi"
+    },
+    "elazig|baskil": {
+      "lat": 38.81082,
+      "lng": 39.21824,
+      "label": "Baskil merkezi"
+    },
+    "elazig|karakocan": {
+      "lat": 38.67542,
+      "lng": 39.41828,
+      "label": "Karakoçan merkezi"
+    },
+    "elazig|keban": {
+      "lat": 38.69135,
+      "lng": 39.27276,
+      "label": "Keban merkezi"
+    },
+    "elazig|kovancilar": {
+      "lat": 38.70494,
+      "lng": 39.30533,
+      "label": "Kovancılar merkezi"
+    },
+    "elazig|maden": {
+      "lat": 38.77235,
+      "lng": 39.27521,
+      "label": "Maden merkezi"
+    },
+    "elazig|merkez": {
+      "lat": 38.60096,
+      "lng": 39.10347,
+      "label": "Merkez merkezi"
+    },
+    "elazig|palu": {
+      "lat": 38.81044,
+      "lng": 39.11355,
+      "label": "Palu merkezi"
+    },
+    "elazig|sivrice": {
+      "lat": 38.67337,
+      "lng": 39.17928,
+      "label": "Sivrice merkezi"
+    },
+    "erzincan|kemah": {
+      "lat": 39.76302,
+      "lng": 39.54538,
+      "label": "Kemah merkezi"
+    },
+    "erzincan|kemaliye": {
+      "lat": 39.77394,
+      "lng": 39.57893,
+      "label": "Kemaliye merkezi"
+    },
+    "erzincan|merkez": {
+      "lat": 39.6652,
+      "lng": 39.43641,
+      "label": "Merkez merkezi"
+    },
+    "erzincan|otlukbeli": {
+      "lat": 39.7568,
+      "lng": 39.34421,
+      "label": "Otlukbeli merkezi"
+    },
+    "erzincan|refahiye": {
+      "lat": 39.84629,
+      "lng": 39.34666,
+      "label": "Refahiye merkezi"
+    },
+    "erzincan|tercan": {
+      "lat": 39.71723,
+      "lng": 39.47247,
+      "label": "Tercan merkezi"
+    },
+    "erzincan|cayirli": {
+      "lat": 39.77047,
+      "lng": 39.41967,
+      "label": "Çayırlı merkezi"
+    },
+    "erzincan|uzumlu": {
+      "lat": 39.82986,
+      "lng": 39.57222,
+      "label": "Üzümlü merkezi"
+    },
+    "erzincan|ilic": {
+      "lat": 39.6773,
+      "lng": 39.62933,
+      "label": "İliç merkezi"
+    },
+    "erzurum|aziziye": {
+      "lat": 39.92724,
+      "lng": 41.22858,
+      "label": "Aziziye merkezi"
+    },
+    "erzurum|askale": {
+      "lat": 39.97124,
+      "lng": 41.29246,
+      "label": "Aşkale merkezi"
+    },
+    "erzurum|horasan": {
+      "lat": 39.83483,
+      "lng": 41.35422,
+      "label": "Horasan merkezi"
+    },
+    "erzurum|hinis": {
+      "lat": 39.80769,
+      "lng": 41.37228,
+      "label": "Hınıs merkezi"
+    },
+    "erzurum|karayazi": {
+      "lat": 39.91546,
+      "lng": 41.45943,
+      "label": "Karayazı merkezi"
+    },
+    "erzurum|karacoban": {
+      "lat": 39.91262,
+      "lng": 41.31485,
+      "label": "Karaçoban merkezi"
+    },
+    "erzurum|koprukoy": {
+      "lat": 39.92005,
+      "lng": 41.18605,
+      "label": "Köprüköy merkezi"
+    },
+    "erzurum|narman": {
+      "lat": 40.00278,
+      "lng": 41.24706,
+      "label": "Narman merkezi"
+    },
+    "erzurum|oltu": {
+      "lat": 40.02646,
+      "lng": 41.21454,
+      "label": "Oltu merkezi"
+    },
+    "erzurum|olur": {
+      "lat": 40.05367,
+      "lng": 41.19909,
+      "label": "Olur merkezi"
+    },
+    "erzurum|palandoken": {
+      "lat": 39.86835,
+      "lng": 41.24686,
+      "label": "Palandöken merkezi"
+    },
+    "erzurum|pasinler": {
+      "lat": 39.9602,
+      "lng": 41.21735,
+      "label": "Pasinler merkezi"
+    },
+    "erzurum|pazaryolu": {
+      "lat": 39.99493,
+      "lng": 41.31861,
+      "label": "Pazaryolu merkezi"
+    },
+    "erzurum|tekman": {
+      "lat": 39.79913,
+      "lng": 41.17621,
+      "label": "Tekman merkezi"
+    },
+    "erzurum|tortum": {
+      "lat": 39.76174,
+      "lng": 41.18073,
+      "label": "Tortum merkezi"
+    },
+    "erzurum|uzundere": {
+      "lat": 39.93539,
+      "lng": 41.29811,
+      "label": "Uzundere merkezi"
+    },
+    "erzurum|yakutiye": {
+      "lat": 39.84086,
+      "lng": 41.2324,
+      "label": "Yakutiye merkezi"
+    },
+    "erzurum|cat": {
+      "lat": 39.94656,
+      "lng": 41.15914,
+      "label": "Çat merkezi"
+    },
+    "erzurum|ispir": {
+      "lat": 39.85142,
+      "lng": 41.41041,
+      "label": "İspir merkezi"
+    },
+    "erzurum|senkaya": {
+      "lat": 39.80801,
+      "lng": 41.11456,
+      "label": "Şenkaya merkezi"
+    },
+    "eskisehir|alpu": {
+      "lat": 39.75046,
+      "lng": 30.55683,
+      "label": "Alpu merkezi"
+    },
+    "eskisehir|beylikova": {
+      "lat": 39.74935,
+      "lng": 30.59792,
+      "label": "Beylikova merkezi"
+    },
+    "eskisehir|gunyuzu": {
+      "lat": 39.84863,
+      "lng": 30.43724,
+      "label": "Günyüzü merkezi"
+    },
+    "eskisehir|han": {
+      "lat": 39.86199,
+      "lng": 30.40287,
+      "label": "Han merkezi"
+    },
+    "eskisehir|mahmudiye": {
+      "lat": 39.92505,
+      "lng": 30.59252,
+      "label": "Mahmudiye merkezi"
+    },
+    "eskisehir|mihalgazi": {
+      "lat": 39.78157,
+      "lng": 30.47296,
+      "label": "Mihalgazi merkezi"
+    },
+    "eskisehir|mihaliccik": {
+      "lat": 39.8466,
+      "lng": 30.525,
+      "label": "Mihalıççık merkezi"
+    },
+    "eskisehir|odunpazari": {
+      "lat": 39.68535,
+      "lng": 30.47179,
+      "label": "Odunpazarı merkezi"
+    },
+    "eskisehir|saricakaya": {
+      "lat": 39.82329,
+      "lng": 30.37496,
+      "label": "Sarıcakaya merkezi"
+    },
+    "eskisehir|seyitgazi": {
+      "lat": 39.78228,
+      "lng": 30.32872,
+      "label": "Seyitgazi merkezi"
+    },
+    "eskisehir|sivrihisar": {
+      "lat": 39.76838,
+      "lng": 30.47365,
+      "label": "Sivrihisar merkezi"
+    },
+    "eskisehir|tepebasi": {
+      "lat": 39.71226,
+      "lng": 30.48778,
+      "label": "Tepebaşı merkezi"
+    },
+    "eskisehir|cifteler": {
+      "lat": 39.78542,
+      "lng": 30.40106,
+      "label": "Çifteler merkezi"
+    },
+    "eskisehir|inonu": {
+      "lat": 39.79479,
+      "lng": 30.67508,
+      "label": "İnönü merkezi"
+    },
+    "gaziantep|araban": {
+      "lat": 37.10049,
+      "lng": 37.40802,
+      "label": "Araban merkezi"
+    },
+    "gaziantep|karkamis": {
+      "lat": 37.09467,
+      "lng": 37.30656,
+      "label": "Karkamış merkezi"
+    },
+    "gaziantep|nizip": {
+      "lat": 37.16233,
+      "lng": 37.35022,
+      "label": "Nizip merkezi"
+    },
+    "gaziantep|nurdagi": {
+      "lat": 37.07979,
+      "lng": 37.22815,
+      "label": "Nurdağı merkezi"
+    },
+    "gaziantep|oguzeli": {
+      "lat": 37.21748,
+      "lng": 37.32079,
+      "label": "Oğuzeli merkezi"
+    },
+    "gaziantep|yavuzeli": {
+      "lat": 37.02681,
+      "lng": 37.39164,
+      "label": "Yavuzeli merkezi"
+    },
+    "gaziantep|islahiye": {
+      "lat": 37.03662,
+      "lng": 37.45943,
+      "label": "İslahiye merkezi"
+    },
+    "gaziantep|sahinbey": {
+      "lat": 37.13181,
+      "lng": 37.47387,
+      "label": "Şahinbey merkezi"
+    },
+    "gaziantep|sehitkamil": {
+      "lat": 37.15651,
+      "lng": 37.49552,
+      "label": "Şehitkamil merkezi"
+    },
+    "giresun|alucra": {
+      "lat": 40.94475,
+      "lng": 38.41839,
+      "label": "Alucra merkezi"
+    },
+    "giresun|bulancak": {
+      "lat": 40.96482,
+      "lng": 38.33329,
+      "label": "Bulancak merkezi"
+    },
+    "giresun|dereli": {
+      "lat": 40.89201,
+      "lng": 38.27212,
+      "label": "Dereli merkezi"
+    },
+    "giresun|dogankent": {
+      "lat": 41.03333,
+      "lng": 38.33106,
+      "label": "Doğankent merkezi"
+    },
+    "giresun|espiye": {
+      "lat": 40.77424,
+      "lng": 38.2935,
+      "label": "Espiye merkezi"
+    },
+    "giresun|eynesil": {
+      "lat": 40.87685,
+      "lng": 38.36846,
+      "label": "Eynesil merkezi"
+    },
+    "giresun|gorele": {
+      "lat": 40.84409,
+      "lng": 38.40553,
+      "label": "Görele merkezi"
+    },
+    "giresun|guce": {
+      "lat": 40.9894,
+      "lng": 38.31237,
+      "label": "Güce merkezi"
+    },
+    "giresun|kesap": {
+      "lat": 40.96774,
+      "lng": 38.53088,
+      "label": "Keşap merkezi"
+    },
+    "giresun|merkez": {
+      "lat": 40.7529,
+      "lng": 38.3962,
+      "label": "Merkez merkezi"
+    },
+    "giresun|piraziz": {
+      "lat": 40.93687,
+      "lng": 38.42783,
+      "label": "Piraziz merkezi"
+    },
+    "giresun|tirebolu": {
+      "lat": 40.85344,
+      "lng": 38.34499,
+      "label": "Tirebolu merkezi"
+    },
+    "giresun|yaglidere": {
+      "lat": 40.9937,
+      "lng": 38.46003,
+      "label": "Yağlıdere merkezi"
+    },
+    "giresun|camoluk": {
+      "lat": 41.04262,
+      "lng": 38.38134,
+      "label": "Çamoluk merkezi"
+    },
+    "giresun|canakci": {
+      "lat": 41.07241,
+      "lng": 38.37611,
+      "label": "Çanakçı merkezi"
+    },
+    "giresun|sebinkarahisar": {
+      "lat": 40.89043,
+      "lng": 38.34971,
+      "label": "Şebinkarahisar merkezi"
+    },
+    "gumushane|kelkit": {
+      "lat": 40.47266,
+      "lng": 39.52705,
+      "label": "Kelkit merkezi"
+    },
+    "gumushane|kose": {
+      "lat": 40.48652,
+      "lng": 39.55928,
+      "label": "Köse merkezi"
+    },
+    "gumushane|kurtun": {
+      "lat": 40.47594,
+      "lng": 39.36288,
+      "label": "Kürtün merkezi"
+    },
+    "gumushane|merkez": {
+      "lat": 40.33738,
+      "lng": 39.53219,
+      "label": "Merkez merkezi"
+    },
+    "gumushane|torul": {
+      "lat": 40.31649,
+      "lng": 39.39723,
+      "label": "Torul merkezi"
+    },
+    "gumushane|siran": {
+      "lat": 40.43459,
+      "lng": 39.44463,
+      "label": "Şiran merkezi"
+    },
+    "hakkari|derecik": {
+      "lat": 37.54245,
+      "lng": 43.76969,
+      "label": "Derecik merkezi"
+    },
+    "hakkari|merkez": {
+      "lat": 37.51203,
+      "lng": 43.77894,
+      "label": "Merkez merkezi"
+    },
+    "hakkari|yuksekova": {
+      "lat": 37.4853,
+      "lng": 43.79528,
+      "label": "Yüksekova merkezi"
+    },
+    "hakkari|cukurca": {
+      "lat": 37.57213,
+      "lng": 43.58482,
+      "label": "Çukurca merkezi"
+    },
+    "hakkari|semdinli": {
+      "lat": 37.48035,
+      "lng": 43.58547,
+      "label": "Şemdinli merkezi"
+    },
+    "hatay|altinozu": {
+      "lat": 36.43289,
+      "lng": 36.38001,
+      "label": "Altınözü merkezi"
+    },
+    "hatay|antakya": {
+      "lat": 36.33286,
+      "lng": 36.36439,
+      "label": "Antakya merkezi"
+    },
+    "hatay|arsuz": {
+      "lat": 36.30364,
+      "lng": 36.3727,
+      "label": "Arsuz merkezi"
+    },
+    "hatay|belen": {
+      "lat": 36.53162,
+      "lng": 36.35796,
+      "label": "Belen merkezi"
+    },
+    "hatay|defne": {
+      "lat": 36.2453,
+      "lng": 36.38972,
+      "label": "Defne merkezi"
+    },
+    "hatay|dortyol": {
+      "lat": 36.38241,
+      "lng": 36.30782,
+      "label": "Dörtyol merkezi"
+    },
+    "hatay|erzin": {
+      "lat": 36.39206,
+      "lng": 36.43298,
+      "label": "Erzin merkezi"
+    },
+    "hatay|hassa": {
+      "lat": 36.317,
+      "lng": 36.41339,
+      "label": "Hassa merkezi"
+    },
+    "hatay|kumlu": {
+      "lat": 36.42437,
+      "lng": 36.19617,
+      "label": "Kumlu merkezi"
+    },
+    "hatay|kirikhan": {
+      "lat": 36.47692,
+      "lng": 36.51933,
+      "label": "Kırıkhan merkezi"
+    },
+    "hatay|payas": {
+      "lat": 36.36283,
+      "lng": 36.3606,
+      "label": "Payas merkezi"
+    },
+    "hatay|reyhanli": {
+      "lat": 36.44195,
+      "lng": 36.28099,
+      "label": "Reyhanlı merkezi"
+    },
+    "hatay|samandag": {
+      "lat": 36.45028,
+      "lng": 36.24485,
+      "label": "Samandağ merkezi"
+    },
+    "hatay|yayladagi": {
+      "lat": 36.27419,
+      "lng": 36.37957,
+      "label": "Yayladağı merkezi"
+    },
+    "hatay|iskenderun": {
+      "lat": 36.32916,
+      "lng": 36.52087,
+      "label": "İskenderun merkezi"
+    },
+    "isparta|aksu": {
+      "lat": 37.73652,
+      "lng": 30.59054,
+      "label": "Aksu merkezi"
+    },
+    "isparta|atabey": {
+      "lat": 37.83209,
+      "lng": 30.57975,
+      "label": "Atabey merkezi"
+    },
+    "isparta|egirdir": {
+      "lat": 37.70462,
+      "lng": 30.46076,
+      "label": "Eğirdir merkezi"
+    },
+    "isparta|gelendost": {
+      "lat": 37.6364,
+      "lng": 30.5322,
+      "label": "Gelendost merkezi"
+    },
+    "isparta|gonen": {
+      "lat": 37.88914,
+      "lng": 30.43577,
+      "label": "Gönen merkezi"
+    },
+    "isparta|keciborlu": {
+      "lat": 37.77583,
+      "lng": 30.60274,
+      "label": "Keçiborlu merkezi"
+    },
+    "isparta|merkez": {
+      "lat": 37.72075,
+      "lng": 30.62188,
+      "label": "Merkez merkezi"
+    },
+    "isparta|senirkent": {
+      "lat": 37.77352,
+      "lng": 30.43706,
+      "label": "Senirkent merkezi"
+    },
+    "isparta|sutculer": {
+      "lat": 37.70377,
+      "lng": 30.41886,
+      "label": "Sütçüler merkezi"
+    },
+    "isparta|uluborlu": {
+      "lat": 37.60774,
+      "lng": 30.51996,
+      "label": "Uluborlu merkezi"
+    },
+    "isparta|yalvac": {
+      "lat": 37.7251,
+      "lng": 30.56245,
+      "label": "Yalvaç merkezi"
+    },
+    "isparta|yenisarbademli": {
+      "lat": 37.73971,
+      "lng": 30.47818,
+      "label": "Yenişarbademli merkezi"
+    },
+    "isparta|sarkikaraagac": {
+      "lat": 37.7133,
+      "lng": 30.45374,
+      "label": "Şarkikaraağaç merkezi"
+    },
+    "mersin|akdeniz": {
+      "lat": 36.77232,
+      "lng": 34.63648,
+      "label": "Akdeniz merkezi"
+    },
+    "mersin|anamur": {
+      "lat": 36.86944,
+      "lng": 34.68968,
+      "label": "Anamur merkezi"
+    },
+    "mersin|aydincik": {
+      "lat": 36.75618,
+      "lng": 34.74098,
+      "label": "Aydıncık merkezi"
+    },
+    "mersin|bozyazi": {
+      "lat": 36.76551,
+      "lng": 34.78714,
+      "label": "Bozyazı merkezi"
+    },
+    "mersin|erdemli": {
+      "lat": 36.68776,
+      "lng": 34.52067,
+      "label": "Erdemli merkezi"
+    },
+    "mersin|gulnar": {
+      "lat": 36.77365,
+      "lng": 34.65473,
+      "label": "Gülnar merkezi"
+    },
+    "mersin|mezitli": {
+      "lat": 36.74237,
+      "lng": 34.63418,
+      "label": "Mezitli merkezi"
+    },
+    "mersin|mut": {
+      "lat": 36.91155,
+      "lng": 34.62896,
+      "label": "Mut merkezi"
+    },
+    "mersin|silifke": {
+      "lat": 36.80983,
+      "lng": 34.48552,
+      "label": "Silifke merkezi"
+    },
+    "mersin|tarsus": {
+      "lat": 36.69896,
+      "lng": 34.50574,
+      "label": "Tarsus merkezi"
+    },
+    "mersin|toroslar": {
+      "lat": 36.7722,
+      "lng": 34.63815,
+      "label": "Toroslar merkezi"
+    },
+    "mersin|yenisehir": {
+      "lat": 36.7422,
+      "lng": 34.6371,
+      "label": "Yenişehir merkezi"
+    },
+    "mersin|camliyayla": {
+      "lat": 36.91204,
+      "lng": 34.63731,
+      "label": "Çamlıyayla merkezi"
+    },
+    "istanbul|adalar": {
+      "lat": 41.02383,
+      "lng": 29.02258,
+      "label": "Adalar merkezi"
+    },
+    "istanbul|arnavutkoy": {
+      "lat": 41.1867,
+      "lng": 28.7422,
+      "label": "Arnavutköy merkezi"
+    },
+    "istanbul|atasehir": {
+      "lat": 40.91484,
+      "lng": 28.9354,
+      "label": "Ataşehir merkezi"
+    },
+    "istanbul|avcilar": {
+      "lat": 40.9574,
+      "lng": 28.8348,
+      "label": "Avcılar merkezi"
+    },
+    "istanbul|bahcelievler": {
+      "lat": 40.94058,
+      "lng": 28.80439,
+      "label": "Bahçelievler merkezi"
+    },
+    "istanbul|bakirkoy": {
+      "lat": 41.0481,
+      "lng": 28.98175,
+      "label": "Bakırköy merkezi"
+    },
+    "istanbul|bayrampasa": {
+      "lat": 41.07803,
+      "lng": 28.98426,
+      "label": "Bayrampaşa merkezi"
+    },
+    "istanbul|bagcilar": {
+      "lat": 40.96753,
+      "lng": 28.86877,
+      "label": "Bağcılar merkezi"
+    },
+    "istanbul|basaksehir": {
+      "lat": 40.88604,
+      "lng": 28.92504,
+      "label": "Başakşehir merkezi"
+    },
+    "istanbul|beykoz": {
+      "lat": 41.16275,
+      "lng": 28.92871,
+      "label": "Beykoz merkezi"
+    },
+    "istanbul|beylikduzu": {
+      "lat": 40.97038,
+      "lng": 28.96277,
+      "label": "Beylikdüzü merkezi"
+    },
+    "istanbul|beyoglu": {
+      "lat": 41.07549,
+      "lng": 28.95525,
+      "label": "Beyoğlu merkezi"
+    },
+    "istanbul|besiktas": {
+      "lat": 41.0422,
+      "lng": 29.0067,
+      "label": "Beşiktaş merkezi"
+    },
+    "istanbul|buyukcekmece": {
+      "lat": 41.0212,
+      "lng": 28.585,
+      "label": "Büyükçekmece merkezi"
+    },
+    "istanbul|esenler": {
+      "lat": 40.91415,
+      "lng": 28.82307,
+      "label": "Esenler merkezi"
+    },
+    "istanbul|esenyurt": {
+      "lat": 40.96995,
+      "lng": 28.96437,
+      "label": "Esenyurt merkezi"
+    },
+    "istanbul|eyupsultan": {
+      "lat": 40.94476,
+      "lng": 28.9429,
+      "label": "Eyüpsultan merkezi"
+    },
+    "istanbul|fatih": {
+      "lat": 40.91615,
+      "lng": 28.93151,
+      "label": "Fatih merkezi"
+    },
+    "istanbul|gaziosmanpasa": {
+      "lat": 40.88206,
+      "lng": 28.94066,
+      "label": "Gaziosmanpaşa merkezi"
+    },
+    "istanbul|gungoren": {
+      "lat": 40.9282,
+      "lng": 28.81212,
+      "label": "Güngören merkezi"
+    },
+    "istanbul|kadikoy": {
+      "lat": 40.9927,
+      "lng": 29.0277,
+      "label": "Kadıköy merkezi"
+    },
+    "istanbul|kartal": {
+      "lat": 41.01915,
+      "lng": 29.06137,
+      "label": "Kartal merkezi"
+    },
+    "istanbul|kagithane": {
+      "lat": 41.02556,
+      "lng": 29.09658,
+      "label": "Kağıthane merkezi"
+    },
+    "istanbul|kucukcekmece": {
+      "lat": 41.0027,
+      "lng": 28.7784,
+      "label": "Küçükçekmece merkezi"
+    },
+    "istanbul|maltepe": {
+      "lat": 40.92341,
+      "lng": 28.81557,
+      "label": "Maltepe merkezi"
+    },
+    "istanbul|pendik": {
+      "lat": 41.03114,
+      "lng": 29.01772,
+      "label": "Pendik merkezi"
+    },
+    "istanbul|sancaktepe": {
+      "lat": 40.94091,
+      "lng": 28.95525,
+      "label": "Sancaktepe merkezi"
+    },
+    "istanbul|sariyer": {
+      "lat": 41.03576,
+      "lng": 28.86305,
+      "label": "Sarıyer merkezi"
+    },
+    "istanbul|silivri": {
+      "lat": 41.0733,
+      "lng": 28.2467,
+      "label": "Silivri merkezi"
+    },
+    "istanbul|sultanbeyli": {
+      "lat": 40.91873,
+      "lng": 28.81922,
+      "label": "Sultanbeyli merkezi"
+    },
+    "istanbul|sultangazi": {
+      "lat": 40.96956,
+      "lng": 28.96598,
+      "label": "Sultangazi merkezi"
+    },
+    "istanbul|tuzla": {
+      "lat": 40.96805,
+      "lng": 28.90959,
+      "label": "Tuzla merkezi"
+    },
+    "istanbul|zeytinburnu": {
+      "lat": 40.92074,
+      "lng": 29.03658,
+      "label": "Zeytinburnu merkezi"
+    },
+    "istanbul|catalca": {
+      "lat": 41.1425,
+      "lng": 28.4614,
+      "label": "Çatalca merkezi"
+    },
+    "istanbul|cekmekoy": {
+      "lat": 40.85603,
+      "lng": 28.91907,
+      "label": "Çekmeköy merkezi"
+    },
+    "istanbul|umraniye": {
+      "lat": 41.03972,
+      "lng": 29.00795,
+      "label": "Ümraniye merkezi"
+    },
+    "istanbul|uskudar": {
+      "lat": 41.0224,
+      "lng": 29.0153,
+      "label": "Üsküdar merkezi"
+    },
+    "istanbul|sile": {
+      "lat": 40.94527,
+      "lng": 28.88514,
+      "label": "Şile merkezi"
+    },
+    "istanbul|sisli": {
+      "lat": 40.91954,
+      "lng": 28.86431,
+      "label": "Şişli merkezi"
+    },
+    "izmir|aliaga": {
+      "lat": 38.45343,
+      "lng": 27.17492,
+      "label": "Aliağa merkezi"
+    },
+    "izmir|balcova": {
+      "lat": 38.39301,
+      "lng": 27.0673,
+      "label": "Balçova merkezi"
+    },
+    "izmir|bayrakli": {
+      "lat": 38.32667,
+      "lng": 27.11377,
+      "label": "Bayraklı merkezi"
+    },
+    "izmir|bayindir": {
+      "lat": 38.55243,
+      "lng": 27.12109,
+      "label": "Bayındır merkezi"
+    },
+    "izmir|bergama": {
+      "lat": 38.58076,
+      "lng": 27.10616,
+      "label": "Bergama merkezi"
+    },
+    "izmir|beydag": {
+      "lat": 38.40743,
+      "lng": 27.18665,
+      "label": "Beydağ merkezi"
+    },
+    "izmir|bornova": {
+      "lat": 38.48241,
+      "lng": 27.09705,
+      "label": "Bornova merkezi"
+    },
+    "izmir|buca": {
+      "lat": 38.3895,
+      "lng": 27.25556,
+      "label": "Buca merkezi"
+    },
+    "izmir|dikili": {
+      "lat": 38.37924,
+      "lng": 26.99621,
+      "label": "Dikili merkezi"
+    },
+    "izmir|foca": {
+      "lat": 38.2699,
+      "lng": 27.08988,
+      "label": "Foça merkezi"
+    },
+    "izmir|gaziemir": {
+      "lat": 38.40431,
+      "lng": 27.10082,
+      "label": "Gaziemir merkezi"
+    },
+    "izmir|guzelbahce": {
+      "lat": 38.3806,
+      "lng": 27.07661,
+      "label": "Güzelbahçe merkezi"
+    },
+    "izmir|karabaglar": {
+      "lat": 38.32626,
+      "lng": 27.11581,
+      "label": "Karabağlar merkezi"
+    },
+    "izmir|karaburun": {
+      "lat": 38.40561,
+      "lng": 27.29728,
+      "label": "Karaburun merkezi"
+    },
+    "izmir|karsiyaka": {
+      "lat": 38.4618,
+      "lng": 27.1181,
+      "label": "Karşıyaka merkezi"
+    },
+    "izmir|kemalpasa": {
+      "lat": 38.43803,
+      "lng": 27.18761,
+      "label": "Kemalpaşa merkezi"
+    },
+    "izmir|kiraz": {
+      "lat": 38.46583,
+      "lng": 27.20989,
+      "label": "Kiraz merkezi"
+    },
+    "izmir|konak": {
+      "lat": 38.4189,
+      "lng": 27.1287,
+      "label": "Konak merkezi"
+    },
+    "izmir|kinik": {
+      "lat": 38.48272,
+      "lng": 27.2818,
+      "label": "Kınık merkezi"
+    },
+    "izmir|menderes": {
+      "lat": 38.49384,
+      "lng": 27.31537,
+      "label": "Menderes merkezi"
+    },
+    "izmir|menemen": {
+      "lat": 38.46321,
+      "lng": 27.15031,
+      "label": "Menemen merkezi"
+    },
+    "izmir|narlidere": {
+      "lat": 38.38558,
+      "lng": 27.07235,
+      "label": "Narlıdere merkezi"
+    },
+    "izmir|seferihisar": {
+      "lat": 38.43934,
+      "lng": 27.02428,
+      "label": "Seferihisar merkezi"
+    },
+    "izmir|selcuk": {
+      "lat": 38.44179,
+      "lng": 26.98832,
+      "label": "Selçuk merkezi"
+    },
+    "izmir|tire": {
+      "lat": 38.28951,
+      "lng": 27.03823,
+      "label": "Tire merkezi"
+    },
+    "izmir|torbali": {
+      "lat": 38.38838,
+      "lng": 27.12027,
+      "label": "Torbalı merkezi"
+    },
+    "izmir|urla": {
+      "lat": 38.35422,
+      "lng": 27.13256,
+      "label": "Urla merkezi"
+    },
+    "izmir|cesme": {
+      "lat": 38.43934,
+      "lng": 27.02428,
+      "label": "Çeşme merkezi"
+    },
+    "izmir|cigli": {
+      "lat": 38.36468,
+      "lng": 27.0038,
+      "label": "Çiğli merkezi"
+    },
+    "izmir|odemis": {
+      "lat": 38.55789,
+      "lng": 27.03823,
+      "label": "Ödemiş merkezi"
+    },
+    "kars|akyaka": {
+      "lat": 40.57351,
+      "lng": 43.13203,
+      "label": "Akyaka merkezi"
+    },
+    "kars|arpacay": {
+      "lat": 40.66665,
+      "lng": 43.1276,
+      "label": "Arpaçay merkezi"
+    },
+    "kars|digor": {
+      "lat": 40.56874,
+      "lng": 42.98404,
+      "label": "Digor merkezi"
+    },
+    "kars|kagizman": {
+      "lat": 40.56547,
+      "lng": 43.24746,
+      "label": "Kağızman merkezi"
+    },
+    "kars|merkez": {
+      "lat": 40.6208,
+      "lng": 43.28807,
+      "label": "Merkez merkezi"
+    },
+    "kars|sarikamis": {
+      "lat": 40.61432,
+      "lng": 43.05212,
+      "label": "Sarıkamış merkezi"
+    },
+    "kars|selim": {
+      "lat": 40.60862,
+      "lng": 43.01396,
+      "label": "Selim merkezi"
+    },
+    "kars|susuz": {
+      "lat": 40.55904,
+      "lng": 42.98874,
+      "label": "Susuz merkezi"
+    },
+    "kastamonu|abana": {
+      "lat": 41.40303,
+      "lng": 33.82751,
+      "label": "Abana merkezi"
+    },
+    "kastamonu|arac": {
+      "lat": 41.44932,
+      "lng": 33.8247,
+      "label": "Araç merkezi"
+    },
+    "kastamonu|azdavay": {
+      "lat": 41.48773,
+      "lng": 33.7994,
+      "label": "Azdavay merkezi"
+    },
+    "kastamonu|agli": {
+      "lat": 41.50837,
+      "lng": 33.84365,
+      "label": "Ağlı merkezi"
+    },
+    "kastamonu|bozkurt": {
+      "lat": 41.51478,
+      "lng": 33.66449,
+      "label": "Bozkurt merkezi"
+    },
+    "kastamonu|cide": {
+      "lat": 41.41387,
+      "lng": 33.7454,
+      "label": "Cide merkezi"
+    },
+    "kastamonu|daday": {
+      "lat": 41.38382,
+      "lng": 33.6989,
+      "label": "Daday merkezi"
+    },
+    "kastamonu|devrekani": {
+      "lat": 41.35946,
+      "lng": 33.66794,
+      "label": "Devrekani merkezi"
+    },
+    "kastamonu|doganyurt": {
+      "lat": 41.50652,
+      "lng": 33.71677,
+      "label": "Doğanyurt merkezi"
+    },
+    "kastamonu|hanonu": {
+      "lat": 41.49155,
+      "lng": 33.63562,
+      "label": "Hanönü merkezi"
+    },
+    "kastamonu|kure": {
+      "lat": 41.42299,
+      "lng": 33.80742,
+      "label": "Küre merkezi"
+    },
+    "kastamonu|merkez": {
+      "lat": 41.40086,
+      "lng": 33.86542,
+      "label": "Merkez merkezi"
+    },
+    "kastamonu|pinarbasi": {
+      "lat": 41.44748,
+      "lng": 33.87978,
+      "label": "Pınarbaşı merkezi"
+    },
+    "kastamonu|seydiler": {
+      "lat": 41.37963,
+      "lng": 33.62708,
+      "label": "Seydiler merkezi"
+    },
+    "kastamonu|taskopru": {
+      "lat": 41.27361,
+      "lng": 33.64933,
+      "label": "Taşköprü merkezi"
+    },
+    "kastamonu|tosya": {
+      "lat": 41.35245,
+      "lng": 33.76241,
+      "label": "Tosya merkezi"
+    },
+    "kastamonu|catalzeytin": {
+      "lat": 41.41492,
+      "lng": 33.70482,
+      "label": "Çatalzeytin merkezi"
+    },
+    "kastamonu|ihsangazi": {
+      "lat": 41.39742,
+      "lng": 33.90224,
+      "label": "İhsangazi merkezi"
+    },
+    "kastamonu|inebolu": {
+      "lat": 41.3237,
+      "lng": 33.9178,
+      "label": "İnebolu merkezi"
+    },
+    "kastamonu|senpazar": {
+      "lat": 41.50184,
+      "lng": 33.91846,
+      "label": "Şenpazar merkezi"
+    },
+    "kayseri|akkisla": {
+      "lat": 38.70147,
+      "lng": 35.51082,
+      "label": "Akkışla merkezi"
+    },
+    "kayseri|bunyan": {
+      "lat": 38.77804,
+      "lng": 35.41628,
+      "label": "Bünyan merkezi"
+    },
+    "kayseri|develi": {
+      "lat": 38.70532,
+      "lng": 35.36279,
+      "label": "Develi merkezi"
+    },
+    "kayseri|felahiye": {
+      "lat": 38.60904,
+      "lng": 35.42534,
+      "label": "Felahiye merkezi"
+    },
+    "kayseri|hacilar": {
+      "lat": 38.84235,
+      "lng": 35.34059,
+      "label": "Hacılar merkezi"
+    },
+    "kayseri|kocasinan": {
+      "lat": 38.76684,
+      "lng": 35.50049,
+      "label": "Kocasinan merkezi"
+    },
+    "kayseri|melikgazi": {
+      "lat": 38.79412,
+      "lng": 35.51552,
+      "label": "Melikgazi merkezi"
+    },
+    "kayseri|pinarbasi": {
+      "lat": 38.80067,
+      "lng": 35.39238,
+      "label": "Pınarbaşı merkezi"
+    },
+    "kayseri|sarioglan": {
+      "lat": 38.76921,
+      "lng": 35.32952,
+      "label": "Sarıoğlan merkezi"
+    },
+    "kayseri|sariz": {
+      "lat": 38.77261,
+      "lng": 35.29324,
+      "label": "Sarız merkezi"
+    },
+    "kayseri|talas": {
+      "lat": 38.75997,
+      "lng": 35.51204,
+      "label": "Talas merkezi"
+    },
+    "kayseri|tomarza": {
+      "lat": 38.67058,
+      "lng": 35.4367,
+      "label": "Tomarza merkezi"
+    },
+    "kayseri|yahyali": {
+      "lat": 38.63158,
+      "lng": 35.48916,
+      "label": "Yahyalı merkezi"
+    },
+    "kayseri|yesilhisar": {
+      "lat": 38.60688,
+      "lng": 35.52431,
+      "label": "Yeşilhisar merkezi"
+    },
+    "kayseri|ozvatan": {
+      "lat": 38.73678,
+      "lng": 35.28682,
+      "label": "Özvatan merkezi"
+    },
+    "kayseri|incesu": {
+      "lat": 38.7106,
+      "lng": 35.51984,
+      "label": "İncesu merkezi"
+    },
+    "kirklareli|babaeski": {
+      "lat": 41.773,
+      "lng": 27.22255,
+      "label": "Babaeski merkezi"
+    },
+    "kirklareli|demirkoy": {
+      "lat": 41.72114,
+      "lng": 27.13398,
+      "label": "Demirköy merkezi"
+    },
+    "kirklareli|kofcaz": {
+      "lat": 41.79758,
+      "lng": 27.30863,
+      "label": "Kofçaz merkezi"
+    },
+    "kirklareli|luleburgaz": {
+      "lat": 41.85112,
+      "lng": 27.28263,
+      "label": "Lüleburgaz merkezi"
+    },
+    "kirklareli|merkez": {
+      "lat": 41.81571,
+      "lng": 27.38128,
+      "label": "Merkez merkezi"
+    },
+    "kirklareli|pehlivankoy": {
+      "lat": 41.76303,
+      "lng": 27.18458,
+      "label": "Pehlivanköy merkezi"
+    },
+    "kirklareli|pinarhisar": {
+      "lat": 41.78104,
+      "lng": 27.15527,
+      "label": "Pınarhisar merkezi"
+    },
+    "kirklareli|vize": {
+      "lat": 41.63354,
+      "lng": 27.22507,
+      "label": "Vize merkezi"
+    },
+    "kirsehir|akpinar": {
+      "lat": 39.11373,
+      "lng": 34.20424,
+      "label": "Akpınar merkezi"
+    },
+    "kirsehir|akcakent": {
+      "lat": 39.20785,
+      "lng": 34.201,
+      "label": "Akçakent merkezi"
+    },
+    "kirsehir|boztepe": {
+      "lat": 39.2425,
+      "lng": 34.1709,
+      "label": "Boztepe merkezi"
+    },
+    "kirsehir|kaman": {
+      "lat": 39.11769,
+      "lng": 34.32403,
+      "label": "Kaman merkezi"
+    },
+    "kirsehir|merkez": {
+      "lat": 39.22729,
+      "lng": 34.33373,
+      "label": "Merkez merkezi"
+    },
+    "kirsehir|mucur": {
+      "lat": 39.18249,
+      "lng": 34.17174,
+      "label": "Mucur merkezi"
+    },
+    "kirsehir|cicekdagi": {
+      "lat": 39.14982,
+      "lng": 34.08736,
+      "label": "Çiçekdağı merkezi"
+    },
+    "kocaeli|basiskele": {
+      "lat": 40.81417,
+      "lng": 29.87152,
+      "label": "Başiskele merkezi"
+    },
+    "kocaeli|darica": {
+      "lat": 40.78436,
+      "lng": 29.86691,
+      "label": "Darıca merkezi"
+    },
+    "kocaeli|derince": {
+      "lat": 40.7767,
+      "lng": 29.80437,
+      "label": "Derince merkezi"
+    },
+    "kocaeli|dilovasi": {
+      "lat": 40.7249,
+      "lng": 29.8571,
+      "label": "Dilovası merkezi"
+    },
+    "kocaeli|gebze": {
+      "lat": 40.6968,
+      "lng": 29.84158,
+      "label": "Gebze merkezi"
+    },
+    "kocaeli|golcuk": {
+      "lat": 40.81345,
+      "lng": 29.88568,
+      "label": "Gölcük merkezi"
+    },
+    "kocaeli|kandira": {
+      "lat": 40.84114,
+      "lng": 29.96422,
+      "label": "Kandıra merkezi"
+    },
+    "kocaeli|karamursel": {
+      "lat": 40.8533,
+      "lng": 30.0015,
+      "label": "Karamürsel merkezi"
+    },
+    "kocaeli|kartepe": {
+      "lat": 40.72427,
+      "lng": 29.86249,
+      "label": "Kartepe merkezi"
+    },
+    "kocaeli|korfez": {
+      "lat": 40.91064,
+      "lng": 30.06075,
+      "label": "Körfez merkezi"
+    },
+    "kocaeli|cayirova": {
+      "lat": 40.81403,
+      "lng": 29.87234,
+      "label": "Çayırova merkezi"
+    },
+    "kocaeli|izmit": {
+      "lat": 40.78398,
+      "lng": 29.86981,
+      "label": "İzmit merkezi"
+    },
+    "konya|ahirli": {
+      "lat": 37.90379,
+      "lng": 32.50128,
+      "label": "Ahırlı merkezi"
+    },
+    "konya|akoren": {
+      "lat": 37.81551,
+      "lng": 32.54059,
+      "label": "Akören merkezi"
+    },
+    "konya|aksehir": {
+      "lat": 37.93361,
+      "lng": 32.57248,
+      "label": "Akşehir merkezi"
+    },
+    "konya|altinekin": {
+      "lat": 37.78314,
+      "lng": 32.6028,
+      "label": "Altınekin merkezi"
+    },
+    "konya|beysehir": {
+      "lat": 38.01887,
+      "lng": 32.42397,
+      "label": "Beyşehir merkezi"
+    },
+    "konya|bozkir": {
+      "lat": 37.89865,
+      "lng": 32.45441,
+      "label": "Bozkır merkezi"
+    },
+    "konya|cihanbeyli": {
+      "lat": 37.9098,
+      "lng": 32.41711,
+      "label": "Cihanbeyli merkezi"
+    },
+    "konya|derbent": {
+      "lat": 37.96233,
+      "lng": 32.44822,
+      "label": "Derbent merkezi"
+    },
+    "konya|derebucak": {
+      "lat": 37.84189,
+      "lng": 32.63643,
+      "label": "Derebucak merkezi"
+    },
+    "konya|doganhisar": {
+      "lat": 37.79908,
+      "lng": 32.30929,
+      "label": "Doğanhisar merkezi"
+    },
+    "konya|emirgazi": {
+      "lat": 37.90134,
+      "lng": 32.4593,
+      "label": "Emirgazi merkezi"
+    },
+    "konya|eregli": {
+      "lat": 37.81154,
+      "lng": 32.43158,
+      "label": "Ereğli merkezi"
+    },
+    "konya|guneysinir": {
+      "lat": 37.93984,
+      "lng": 32.40146,
+      "label": "Güneysınır merkezi"
+    },
+    "konya|hadim": {
+      "lat": 37.74888,
+      "lng": 32.54923,
+      "label": "Hadim merkezi"
+    },
+    "konya|halkapinar": {
+      "lat": 37.97582,
+      "lng": 32.34288,
+      "label": "Halkapınar merkezi"
+    },
+    "konya|huyuk": {
+      "lat": 37.86949,
+      "lng": 32.53118,
+      "label": "Hüyük merkezi"
+    },
+    "konya|ilgin": {
+      "lat": 37.8217,
+      "lng": 32.54765,
+      "label": "Ilgın merkezi"
+    },
+    "konya|kadinhani": {
+      "lat": 37.8358,
+      "lng": 32.59743,
+      "label": "Kadınhanı merkezi"
+    },
+    "konya|karapinar": {
+      "lat": 37.86897,
+      "lng": 32.63928,
+      "label": "Karapınar merkezi"
+    },
+    "konya|karatay": {
+      "lat": 37.90541,
+      "lng": 32.6696,
+      "label": "Karatay merkezi"
+    },
+    "konya|kulu": {
+      "lat": 37.89779,
+      "lng": 32.51351,
+      "label": "Kulu merkezi"
+    },
+    "konya|meram": {
+      "lat": 37.89848,
+      "lng": 32.55814,
+      "label": "Meram merkezi"
+    },
+    "konya|sarayonu": {
+      "lat": 37.90416,
+      "lng": 32.37204,
+      "label": "Sarayönü merkezi"
+    },
+    "konya|selcuklu": {
+      "lat": 37.94851,
+      "lng": 32.60453,
+      "label": "Selçuklu merkezi"
+    },
+    "konya|seydisehir": {
+      "lat": 37.87507,
+      "lng": 32.29156,
+      "label": "Seydişehir merkezi"
+    },
+    "konya|taskent": {
+      "lat": 37.89643,
+      "lng": 32.51542,
+      "label": "Taşkent merkezi"
+    },
+    "konya|tuzlukcu": {
+      "lat": 37.85454,
+      "lng": 32.40058,
+      "label": "Tuzlukçu merkezi"
+    },
+    "konya|yalihuyuk": {
+      "lat": 37.84251,
+      "lng": 32.36686,
+      "label": "Yalıhüyük merkezi"
+    },
+    "konya|yunak": {
+      "lat": 37.74888,
+      "lng": 32.54923,
+      "label": "Yunak merkezi"
+    },
+    "konya|celtik": {
+      "lat": 38.0232,
+      "lng": 32.44338,
+      "label": "Çeltik merkezi"
+    },
+    "konya|cumra": {
+      "lat": 37.8653,
+      "lng": 32.43533,
+      "label": "Çumra merkezi"
+    },
+    "kutahya|altintas": {
+      "lat": 39.44822,
+      "lng": 30.01285,
+      "label": "Altıntaş merkezi"
+    },
+    "kutahya|aslanapa": {
+      "lat": 39.37556,
+      "lng": 30.05126,
+      "label": "Aslanapa merkezi"
+    },
+    "kutahya|domanic": {
+      "lat": 39.36975,
+      "lng": 29.87735,
+      "label": "Domaniç merkezi"
+    },
+    "kutahya|dumlupinar": {
+      "lat": 39.39413,
+      "lng": 30.13693,
+      "label": "Dumlupınar merkezi"
+    },
+    "kutahya|emet": {
+      "lat": 39.30555,
+      "lng": 29.84519,
+      "label": "Emet merkezi"
+    },
+    "kutahya|gediz": {
+      "lat": 39.37743,
+      "lng": 29.97414,
+      "label": "Gediz merkezi"
+    },
+    "kutahya|hisarcik": {
+      "lat": 39.41914,
+      "lng": 30.06725,
+      "label": "Hisarcık merkezi"
+    },
+    "kutahya|merkez": {
+      "lat": 39.5033,
+      "lng": 30.0433,
+      "label": "Merkez merkezi"
+    },
+    "kutahya|pazarlar": {
+      "lat": 39.41897,
+      "lng": 29.82732,
+      "label": "Pazarlar merkezi"
+    },
+    "kutahya|simav": {
+      "lat": 39.40276,
+      "lng": 29.79203,
+      "label": "Simav merkezi"
+    },
+    "kutahya|tavsanli": {
+      "lat": 39.38561,
+      "lng": 29.95309,
+      "label": "Tavşanlı merkezi"
+    },
+    "kutahya|cavdarhisar": {
+      "lat": 39.48602,
+      "lng": 29.97161,
+      "label": "Çavdarhisar merkezi"
+    },
+    "kutahya|saphane": {
+      "lat": 39.4849,
+      "lng": 30.07106,
+      "label": "Şaphane merkezi"
+    },
+    "malatya|akcadag": {
+      "lat": 38.37757,
+      "lng": 38.34929,
+      "label": "Akçadağ merkezi"
+    },
+    "malatya|arapgir": {
+      "lat": 38.41757,
+      "lng": 38.34764,
+      "label": "Arapgir merkezi"
+    },
+    "malatya|arguvan": {
+      "lat": 38.44792,
+      "lng": 38.35445,
+      "label": "Arguvan merkezi"
+    },
+    "malatya|battalgazi": {
+      "lat": 38.29417,
+      "lng": 38.44724,
+      "label": "Battalgazi merkezi"
+    },
+    "malatya|darende": {
+      "lat": 38.34126,
+      "lng": 38.11823,
+      "label": "Darende merkezi"
+    },
+    "malatya|doganyol": {
+      "lat": 38.39174,
+      "lng": 38.28998,
+      "label": "Doğanyol merkezi"
+    },
+    "malatya|dogansehir": {
+      "lat": 38.32451,
+      "lng": 38.234,
+      "label": "Doğanşehir merkezi"
+    },
+    "malatya|hekimhan": {
+      "lat": 38.2786,
+      "lng": 38.38663,
+      "label": "Hekimhan merkezi"
+    },
+    "malatya|kale": {
+      "lat": 38.41422,
+      "lng": 38.1705,
+      "label": "Kale merkezi"
+    },
+    "malatya|kuluncak": {
+      "lat": 38.38573,
+      "lng": 38.12103,
+      "label": "Kuluncak merkezi"
+    },
+    "malatya|puturge": {
+      "lat": 38.37983,
+      "lng": 38.27168,
+      "label": "Pütürge merkezi"
+    },
+    "malatya|yazihan": {
+      "lat": 38.33708,
+      "lng": 38.22836,
+      "label": "Yazıhan merkezi"
+    },
+    "malatya|yesilyurt": {
+      "lat": 38.26065,
+      "lng": 38.34857,
+      "label": "Yeşilyurt merkezi"
+    },
+    "manisa|ahmetli": {
+      "lat": 38.58891,
+      "lng": 27.46039,
+      "label": "Ahmetli merkezi"
+    },
+    "manisa|akhisar": {
+      "lat": 38.6622,
+      "lng": 27.49509,
+      "label": "Akhisar merkezi"
+    },
+    "manisa|alasehir": {
+      "lat": 38.69224,
+      "lng": 27.51074,
+      "label": "Alaşehir merkezi"
+    },
+    "manisa|demirci": {
+      "lat": 38.59876,
+      "lng": 27.27482,
+      "label": "Demirci merkezi"
+    },
+    "manisa|golmarmara": {
+      "lat": 38.5996,
+      "lng": 27.61947,
+      "label": "Gölmarmara merkezi"
+    },
+    "manisa|gordes": {
+      "lat": 38.57997,
+      "lng": 27.43888,
+      "label": "Gördes merkezi"
+    },
+    "manisa|kula": {
+      "lat": 38.67193,
+      "lng": 27.48401,
+      "label": "Kula merkezi"
+    },
+    "manisa|koprubasi": {
+      "lat": 38.64498,
+      "lng": 27.31299,
+      "label": "Köprübaşı merkezi"
+    },
+    "manisa|kirkagac": {
+      "lat": 38.6841,
+      "lng": 27.564,
+      "label": "Kırkağaç merkezi"
+    },
+    "manisa|salihli": {
+      "lat": 38.6991,
+      "lng": 27.26262,
+      "label": "Salihli merkezi"
+    },
+    "manisa|saruhanli": {
+      "lat": 38.62878,
+      "lng": 27.38233,
+      "label": "Saruhanlı merkezi"
+    },
+    "manisa|sarigol": {
+      "lat": 38.64304,
+      "lng": 27.34997,
+      "label": "Sarıgöl merkezi"
+    },
+    "manisa|selendi": {
+      "lat": 38.63129,
+      "lng": 27.30979,
+      "label": "Selendi merkezi"
+    },
+    "manisa|soma": {
+      "lat": 38.58765,
+      "lng": 27.27753,
+      "label": "Soma merkezi"
+    },
+    "manisa|turgutlu": {
+      "lat": 38.46973,
+      "lng": 27.36009,
+      "label": "Turgutlu merkezi"
+    },
+    "manisa|yunusemre": {
+      "lat": 38.58085,
+      "lng": 27.44293,
+      "label": "Yunusemre merkezi"
+    },
+    "manisa|sehzadeler": {
+      "lat": 38.55181,
+      "lng": 27.45205,
+      "label": "Şehzadeler merkezi"
+    },
+    "kahramanmaras|afsin": {
+      "lat": 37.60396,
+      "lng": 36.97987,
+      "label": "Afşin merkezi"
+    },
+    "kahramanmaras|andirin": {
+      "lat": 37.64383,
+      "lng": 36.98407,
+      "label": "Andırın merkezi"
+    },
+    "kahramanmaras|dulkadiroglu": {
+      "lat": 37.48877,
+      "lng": 36.96613,
+      "label": "Dulkadiroğlu merkezi"
+    },
+    "kahramanmaras|ekinozu": {
+      "lat": 37.6995,
+      "lng": 36.86147,
+      "label": "Ekinözü merkezi"
+    },
+    "kahramanmaras|elbistan": {
+      "lat": 37.48511,
+      "lng": 36.78789,
+      "label": "Elbistan merkezi"
+    },
+    "kahramanmaras|goksun": {
+      "lat": 37.54585,
+      "lng": 36.93961,
+      "label": "Göksun merkezi"
+    },
+    "kahramanmaras|nurhak": {
+      "lat": 37.5919,
+      "lng": 36.85342,
+      "label": "Nurhak merkezi"
+    },
+    "kahramanmaras|onikisubat": {
+      "lat": 37.48921,
+      "lng": 36.96816,
+      "label": "Onikişubat merkezi"
+    },
+    "kahramanmaras|pazarcik": {
+      "lat": 37.68539,
+      "lng": 36.83683,
+      "label": "Pazarcık merkezi"
+    },
+    "kahramanmaras|turkoglu": {
+      "lat": 37.432,
+      "lng": 36.88418,
+      "label": "Türkoğlu merkezi"
+    },
+    "kahramanmaras|caglayancerit": {
+      "lat": 37.57545,
+      "lng": 36.98346,
+      "label": "Çağlayancerit merkezi"
+    },
+    "mardin|artuklu": {
+      "lat": 37.28316,
+      "lng": 40.73933,
+      "label": "Artuklu merkezi"
+    },
+    "mardin|dargecit": {
+      "lat": 37.30545,
+      "lng": 40.80635,
+      "label": "Dargeçit merkezi"
+    },
+    "mardin|derik": {
+      "lat": 37.2987,
+      "lng": 40.60758,
+      "label": "Derik merkezi"
+    },
+    "mardin|kiziltepe": {
+      "lat": 37.3939,
+      "lng": 40.85383,
+      "label": "Kızıltepe merkezi"
+    },
+    "mardin|mazidagi": {
+      "lat": 37.47826,
+      "lng": 40.76114,
+      "label": "Mazıdağı merkezi"
+    },
+    "mardin|midyat": {
+      "lat": 37.3611,
+      "lng": 40.72785,
+      "label": "Midyat merkezi"
+    },
+    "mardin|nusaybin": {
+      "lat": 37.38814,
+      "lng": 40.69994,
+      "label": "Nusaybin merkezi"
+    },
+    "mardin|savur": {
+      "lat": 37.34028,
+      "lng": 40.6067,
+      "label": "Savur merkezi"
+    },
+    "mardin|yesilli": {
+      "lat": 37.2725,
+      "lng": 40.57986,
+      "label": "Yeşilli merkezi"
+    },
+    "mardin|omerli": {
+      "lat": 37.45385,
+      "lng": 40.61713,
+      "label": "Ömerli merkezi"
+    },
+    "mugla|bodrum": {
+      "lat": 37.25094,
+      "lng": 28.34181,
+      "label": "Bodrum merkezi"
+    },
+    "mugla|dalaman": {
+      "lat": 37.15594,
+      "lng": 28.40811,
+      "label": "Dalaman merkezi"
+    },
+    "mugla|datca": {
+      "lat": 37.20485,
+      "lng": 28.24426,
+      "label": "Datça merkezi"
+    },
+    "mugla|fethiye": {
+      "lat": 37.09238,
+      "lng": 28.31281,
+      "label": "Fethiye merkezi"
+    },
+    "mugla|kavaklidere": {
+      "lat": 37.27524,
+      "lng": 28.18558,
+      "label": "Kavaklıdere merkezi"
+    },
+    "mugla|koycegiz": {
+      "lat": 37.24503,
+      "lng": 28.39572,
+      "label": "Köyceğiz merkezi"
+    },
+    "mugla|marmaris": {
+      "lat": 37.28351,
+      "lng": 28.3825,
+      "label": "Marmaris merkezi"
+    },
+    "mugla|mentese": {
+      "lat": 37.12075,
+      "lng": 28.40267,
+      "label": "Menteşe merkezi"
+    },
+    "mugla|milas": {
+      "lat": 37.34522,
+      "lng": 28.36904,
+      "label": "Milas merkezi"
+    },
+    "mugla|ortaca": {
+      "lat": 37.29771,
+      "lng": 28.52818,
+      "label": "Ortaca merkezi"
+    },
+    "mugla|seydikemer": {
+      "lat": 37.17771,
+      "lng": 28.38002,
+      "label": "Seydikemer merkezi"
+    },
+    "mugla|ula": {
+      "lat": 37.14769,
+      "lng": 28.34186,
+      "label": "Ula merkezi"
+    },
+    "mugla|yatagan": {
+      "lat": 37.11653,
+      "lng": 28.38237,
+      "label": "Yatağan merkezi"
+    },
+    "mus|bulanik": {
+      "lat": 38.77245,
+      "lng": 41.47376,
+      "label": "Bulanık merkezi"
+    },
+    "mus|haskoy": {
+      "lat": 38.74442,
+      "lng": 41.59049,
+      "label": "Hasköy merkezi"
+    },
+    "mus|korkut": {
+      "lat": 38.77076,
+      "lng": 41.39115,
+      "label": "Korkut merkezi"
+    },
+    "mus|malazgirt": {
+      "lat": 38.86536,
+      "lng": 41.55986,
+      "label": "Malazgirt merkezi"
+    },
+    "mus|merkez": {
+      "lat": 38.90281,
+      "lng": 41.49311,
+      "label": "Merkez merkezi"
+    },
+    "mus|varto": {
+      "lat": 38.70321,
+      "lng": 41.50734,
+      "label": "Varto merkezi"
+    },
+    "nevsehir|acigol": {
+      "lat": 38.59331,
+      "lng": 34.75411,
+      "label": "Acıgöl merkezi"
+    },
+    "nevsehir|avanos": {
+      "lat": 38.69201,
+      "lng": 34.74564,
+      "label": "Avanos merkezi"
+    },
+    "nevsehir|derinkuyu": {
+      "lat": 38.60021,
+      "lng": 34.60746,
+      "label": "Derinkuyu merkezi"
+    },
+    "nevsehir|gulsehir": {
+      "lat": 38.50008,
+      "lng": 34.76951,
+      "label": "Gülşehir merkezi"
+    },
+    "nevsehir|hacibektas": {
+      "lat": 38.47823,
+      "lng": 34.80199,
+      "label": "Hacıbektaş merkezi"
+    },
+    "nevsehir|kozakli": {
+      "lat": 38.65268,
+      "lng": 34.75784,
+      "label": "Kozaklı merkezi"
+    },
+    "nevsehir|merkez": {
+      "lat": 38.69261,
+      "lng": 34.705,
+      "label": "Merkez merkezi"
+    },
+    "nevsehir|urgup": {
+      "lat": 38.52454,
+      "lng": 34.71762,
+      "label": "Ürgüp merkezi"
+    },
+    "nigde|altunhisar": {
+      "lat": 38.00551,
+      "lng": 34.69491,
+      "label": "Altunhisar merkezi"
+    },
+    "nigde|bor": {
+      "lat": 38.0267,
+      "lng": 34.64004,
+      "label": "Bor merkezi"
+    },
+    "nigde|merkez": {
+      "lat": 38.06373,
+      "lng": 34.65427,
+      "label": "Merkez merkezi"
+    },
+    "nigde|ulukisla": {
+      "lat": 37.83867,
+      "lng": 34.65621,
+      "label": "Ulukışla merkezi"
+    },
+    "nigde|camardi": {
+      "lat": 38.05847,
+      "lng": 34.52602,
+      "label": "Çamardı merkezi"
+    },
+    "nigde|ciftlik": {
+      "lat": 38.00551,
+      "lng": 34.67169,
+      "label": "Çiftlik merkezi"
+    },
+    "ordu|akkus": {
+      "lat": 41.00907,
+      "lng": 37.9137,
+      "label": "Akkuş merkezi"
+    },
+    "ordu|altinordu": {
+      "lat": 40.92519,
+      "lng": 37.92215,
+      "label": "Altınordu merkezi"
+    },
+    "ordu|aybasti": {
+      "lat": 41.08171,
+      "lng": 37.90135,
+      "label": "Aybastı merkezi"
+    },
+    "ordu|fatsa": {
+      "lat": 40.86337,
+      "lng": 37.81796,
+      "label": "Fatsa merkezi"
+    },
+    "ordu|golkoy": {
+      "lat": 40.82546,
+      "lng": 37.90312,
+      "label": "Gölköy merkezi"
+    },
+    "ordu|gulyali": {
+      "lat": 40.98041,
+      "lng": 37.92422,
+      "label": "Gülyalı merkezi"
+    },
+    "ordu|gurgentepe": {
+      "lat": 40.98024,
+      "lng": 37.96028,
+      "label": "Gürgentepe merkezi"
+    },
+    "ordu|kabaduz": {
+      "lat": 41.0339,
+      "lng": 37.77248,
+      "label": "Kabadüz merkezi"
+    },
+    "ordu|kabatas": {
+      "lat": 41.04693,
+      "lng": 37.73996,
+      "label": "Kabataş merkezi"
+    },
+    "ordu|korgan": {
+      "lat": 41.09096,
+      "lng": 38.01908,
+      "label": "Korgan merkezi"
+    },
+    "ordu|kumru": {
+      "lat": 41.01585,
+      "lng": 37.90529,
+      "label": "Kumru merkezi"
+    },
+    "ordu|mesudiye": {
+      "lat": 41.05363,
+      "lng": 37.88372,
+      "label": "Mesudiye merkezi"
+    },
+    "ordu|persembe": {
+      "lat": 41.05704,
+      "lng": 37.79456,
+      "label": "Perşembe merkezi"
+    },
+    "ordu|ulubey": {
+      "lat": 40.85776,
+      "lng": 37.83866,
+      "label": "Ulubey merkezi"
+    },
+    "ordu|camas": {
+      "lat": 41.14388,
+      "lng": 37.87305,
+      "label": "Çamaş merkezi"
+    },
+    "ordu|catalpinar": {
+      "lat": 41.0236,
+      "lng": 37.87055,
+      "label": "Çatalpınar merkezi"
+    },
+    "ordu|caybasi": {
+      "lat": 41.05284,
+      "lng": 37.86181,
+      "label": "Çaybaşı merkezi"
+    },
+    "ordu|unye": {
+      "lat": 40.88414,
+      "lng": 37.86803,
+      "label": "Ünye merkezi"
+    },
+    "ordu|ikizce": {
+      "lat": 41.0547,
+      "lng": 37.74557,
+      "label": "İkizce merkezi"
+    },
+    "rize|ardesen": {
+      "lat": 41.05664,
+      "lng": 40.54292,
+      "label": "Ardeşen merkezi"
+    },
+    "rize|derepazari": {
+      "lat": 41.08667,
+      "lng": 40.49744,
+      "label": "Derepazarı merkezi"
+    },
+    "rize|findikli": {
+      "lat": 40.92499,
+      "lng": 40.48632,
+      "label": "Fındıklı merkezi"
+    },
+    "rize|guneysu": {
+      "lat": 41.01103,
+      "lng": 40.67902,
+      "label": "Güneysu merkezi"
+    },
+    "rize|hemsin": {
+      "lat": 41.11639,
+      "lng": 40.37006,
+      "label": "Hemşin merkezi"
+    },
+    "rize|kalkandere": {
+      "lat": 41.01178,
+      "lng": 40.57035,
+      "label": "Kalkandere merkezi"
+    },
+    "rize|merkez": {
+      "lat": 41.05924,
+      "lng": 40.45376,
+      "label": "Merkez merkezi"
+    },
+    "rize|pazar": {
+      "lat": 41.09781,
+      "lng": 40.44788,
+      "label": "Pazar merkezi"
+    },
+    "rize|camlihemsin": {
+      "lat": 41.08899,
+      "lng": 40.3911,
+      "label": "Çamlıhemşin merkezi"
+    },
+    "rize|cayeli": {
+      "lat": 41.07219,
+      "lng": 40.34186,
+      "label": "Çayeli merkezi"
+    },
+    "rize|ikizdere": {
+      "lat": 40.99716,
+      "lng": 40.56272,
+      "label": "İkizdere merkezi"
+    },
+    "rize|iyidere": {
+      "lat": 41.05615,
+      "lng": 40.4514,
+      "label": "İyidere merkezi"
+    },
+    "sakarya|adapazari": {
+      "lat": 40.71692,
+      "lng": 30.37642,
+      "label": "Adapazarı merkezi"
+    },
+    "sakarya|akyazi": {
+      "lat": 40.80464,
+      "lng": 30.43953,
+      "label": "Akyazı merkezi"
+    },
+    "sakarya|arifiye": {
+      "lat": 40.65692,
+      "lng": 30.37601,
+      "label": "Arifiye merkezi"
+    },
+    "sakarya|erenler": {
+      "lat": 40.6269,
+      "lng": 30.3781,
+      "label": "Erenler merkezi"
+    },
+    "sakarya|ferizli": {
+      "lat": 40.88796,
+      "lng": 30.26797,
+      "label": "Ferizli merkezi"
+    },
+    "sakarya|geyve": {
+      "lat": 40.71691,
+      "lng": 30.37894,
+      "label": "Geyve merkezi"
+    },
+    "sakarya|hendek": {
+      "lat": 40.70407,
+      "lng": 30.43321,
+      "label": "Hendek merkezi"
+    },
+    "sakarya|karapurcek": {
+      "lat": 40.79916,
+      "lng": 30.26934,
+      "label": "Karapürçek merkezi"
+    },
+    "sakarya|karasu": {
+      "lat": 40.76144,
+      "lng": 30.534,
+      "label": "Karasu merkezi"
+    },
+    "sakarya|kaynarca": {
+      "lat": 40.79289,
+      "lng": 30.56518,
+      "label": "Kaynarca merkezi"
+    },
+    "sakarya|kocaali": {
+      "lat": 40.76926,
+      "lng": 30.42375,
+      "label": "Kocaali merkezi"
+    },
+    "sakarya|pamukova": {
+      "lat": 40.79502,
+      "lng": 30.44855,
+      "label": "Pamukova merkezi"
+    },
+    "sakarya|sapanca": {
+      "lat": 40.79916,
+      "lng": 30.26934,
+      "label": "Sapanca merkezi"
+    },
+    "sakarya|serdivan": {
+      "lat": 40.62692,
+      "lng": 30.38082,
+      "label": "Serdivan merkezi"
+    },
+    "sakarya|sogutlu": {
+      "lat": 40.74018,
+      "lng": 30.18715,
+      "label": "Söğütlü merkezi"
+    },
+    "sakarya|tarakli": {
+      "lat": 40.78615,
+      "lng": 30.41084,
+      "label": "Taraklı merkezi"
+    },
+    "samsun|19mayis": {
+      "lat": 41.3067,
+      "lng": 36.37157,
+      "label": "19 Mayıs merkezi"
+    },
+    "samsun|alacam": {
+      "lat": 41.3362,
+      "lng": 36.3894,
+      "label": "Alaçam merkezi"
+    },
+    "samsun|asarcik": {
+      "lat": 41.22652,
+      "lng": 36.42584,
+      "label": "Asarcık merkezi"
+    },
+    "samsun|atakum": {
+      "lat": 41.15678,
+      "lng": 36.33544,
+      "label": "Atakum merkezi"
+    },
+    "samsun|ayvacik": {
+      "lat": 41.44376,
+      "lng": 36.36664,
+      "label": "Ayvacık merkezi"
+    },
+    "samsun|bafra": {
+      "lat": 41.32648,
+      "lng": 36.33502,
+      "label": "Bafra merkezi"
+    },
+    "samsun|canik": {
+      "lat": 41.2168,
+      "lng": 36.3344,
+      "label": "Canik merkezi"
+    },
+    "samsun|havza": {
+      "lat": 41.2058,
+      "lng": 36.40053,
+      "label": "Havza merkezi"
+    },
+    "samsun|kavak": {
+      "lat": 41.31373,
+      "lng": 36.48259,
+      "label": "Kavak merkezi"
+    },
+    "samsun|ladik": {
+      "lat": 41.42664,
+      "lng": 36.42308,
+      "label": "Ladik merkezi"
+    },
+    "samsun|salipazari": {
+      "lat": 41.31133,
+      "lng": 36.36782,
+      "label": "Salıpazarı merkezi"
+    },
+    "samsun|tekkekoy": {
+      "lat": 41.33953,
+      "lng": 36.38511,
+      "label": "Tekkeköy merkezi"
+    },
+    "samsun|terme": {
+      "lat": 41.2038,
+      "lng": 36.2629,
+      "label": "Terme merkezi"
+    },
+    "samsun|vezirkopru": {
+      "lat": 41.15678,
+      "lng": 36.33544,
+      "label": "Vezirköprü merkezi"
+    },
+    "samsun|yakakent": {
+      "lat": 41.25071,
+      "lng": 36.14292,
+      "label": "Yakakent merkezi"
+    },
+    "samsun|carsamba": {
+      "lat": 41.30423,
+      "lng": 36.28686,
+      "label": "Çarşamba merkezi"
+    },
+    "samsun|ilkadim": {
+      "lat": 41.21687,
+      "lng": 36.33586,
+      "label": "İlkadım merkezi"
+    },
+    "siirt|baykan": {
+      "lat": 37.97281,
+      "lng": 41.94249,
+      "label": "Baykan merkezi"
+    },
+    "siirt|eruh": {
+      "lat": 37.87459,
+      "lng": 41.90425,
+      "label": "Eruh merkezi"
+    },
+    "siirt|kurtalan": {
+      "lat": 38.01522,
+      "lng": 42.01883,
+      "label": "Kurtalan merkezi"
+    },
+    "siirt|merkez": {
+      "lat": 37.9333,
+      "lng": 41.794,
+      "label": "Merkez merkezi"
+    },
+    "siirt|pervari": {
+      "lat": 38.04644,
+      "lng": 41.81424,
+      "label": "Pervari merkezi"
+    },
+    "siirt|tillo": {
+      "lat": 37.97243,
+      "lng": 41.95998,
+      "label": "Tillo merkezi"
+    },
+    "siirt|sirvan": {
+      "lat": 37.88646,
+      "lng": 41.88758,
+      "label": "Şirvan merkezi"
+    },
+    "sinop|ayancik": {
+      "lat": 42.06551,
+      "lng": 35.16661,
+      "label": "Ayancık merkezi"
+    },
+    "sinop|boyabat": {
+      "lat": 42.08473,
+      "lng": 35.10803,
+      "label": "Boyabat merkezi"
+    },
+    "sinop|dikmen": {
+      "lat": 42.12067,
+      "lng": 35.11396,
+      "label": "Dikmen merkezi"
+    },
+    "sinop|duragan": {
+      "lat": 41.9617,
+      "lng": 35.0199,
+      "label": "Durağan merkezi"
+    },
+    "sinop|erfelek": {
+      "lat": 41.89726,
+      "lng": 35.04215,
+      "label": "Erfelek merkezi"
+    },
+    "sinop|gerze": {
+      "lat": 41.98671,
+      "lng": 35.15416,
+      "label": "Gerze merkezi"
+    },
+    "sinop|merkez": {
+      "lat": 42.01817,
+      "lng": 35.07163,
+      "label": "Merkez merkezi"
+    },
+    "sinop|sarayduzu": {
+      "lat": 42.02495,
+      "lng": 35.03502,
+      "label": "Saraydüzü merkezi"
+    },
+    "sinop|turkeli": {
+      "lat": 41.90238,
+      "lng": 35.10939,
+      "label": "Türkeli merkezi"
+    },
+    "sivas|akincilar": {
+      "lat": 39.78529,
+      "lng": 37.03432,
+      "label": "Akıncılar merkezi"
+    },
+    "sivas|altinyayla": {
+      "lat": 39.81531,
+      "lng": 37.03964,
+      "label": "Altınyayla merkezi"
+    },
+    "sivas|divrigi": {
+      "lat": 39.71024,
+      "lng": 36.90664,
+      "label": "Divriği merkezi"
+    },
+    "sivas|dogansar": {
+      "lat": 39.86737,
+      "lng": 36.95695,
+      "label": "Doğanşar merkezi"
+    },
+    "sivas|gemerek": {
+      "lat": 39.58926,
+      "lng": 36.99118,
+      "label": "Gemerek merkezi"
+    },
+    "sivas|golova": {
+      "lat": 39.77965,
+      "lng": 36.98901,
+      "label": "Gölova merkezi"
+    },
+    "sivas|gurun": {
+      "lat": 39.68326,
+      "lng": 37.05072,
+      "label": "Gürün merkezi"
+    },
+    "sivas|hafik": {
+      "lat": 39.65782,
+      "lng": 37.0705,
+      "label": "Hafik merkezi"
+    },
+    "sivas|kangal": {
+      "lat": 39.72736,
+      "lng": 37.17198,
+      "label": "Kangal merkezi"
+    },
+    "sivas|koyulhisar": {
+      "lat": 39.85885,
+      "lng": 37.15601,
+      "label": "Koyulhisar merkezi"
+    },
+    "sivas|merkez": {
+      "lat": 39.74213,
+      "lng": 36.97037,
+      "label": "Merkez merkezi"
+    },
+    "sivas|susehri": {
+      "lat": 39.71701,
+      "lng": 36.9424,
+      "label": "Suşehri merkezi"
+    },
+    "sivas|ulas": {
+      "lat": 39.72862,
+      "lng": 36.9001,
+      "label": "Ulaş merkezi"
+    },
+    "sivas|yildizeli": {
+      "lat": 39.62633,
+      "lng": 37.07381,
+      "label": "Yıldızeli merkezi"
+    },
+    "sivas|zara": {
+      "lat": 39.60643,
+      "lng": 37.10804,
+      "label": "Zara merkezi"
+    },
+    "sivas|imranli": {
+      "lat": 39.72591,
+      "lng": 37.05816,
+      "label": "İmranlı merkezi"
+    },
+    "sivas|sarkisla": {
+      "lat": 39.7127,
+      "lng": 36.94515,
+      "label": "Şarkışla merkezi"
+    },
+    "tekirdag|ergene": {
+      "lat": 40.94146,
+      "lng": 27.53052,
+      "label": "Ergene merkezi"
+    },
+    "tekirdag|hayrabolu": {
+      "lat": 40.92284,
+      "lng": 27.56272,
+      "label": "Hayrabolu merkezi"
+    },
+    "tekirdag|kapakli": {
+      "lat": 40.88737,
+      "lng": 27.56171,
+      "label": "Kapaklı merkezi"
+    },
+    "tekirdag|malkara": {
+      "lat": 41.10092,
+      "lng": 27.56179,
+      "label": "Malkara merkezi"
+    },
+    "tekirdag|marmaraereglisi": {
+      "lat": 41.04562,
+      "lng": 27.68501,
+      "label": "Marmaraereğlisi merkezi"
+    },
+    "tekirdag|muratli": {
+      "lat": 41.01761,
+      "lng": 27.50432,
+      "label": "Muratlı merkezi"
+    },
+    "tekirdag|saray": {
+      "lat": 41.00647,
+      "lng": 27.43426,
+      "label": "Saray merkezi"
+    },
+    "tekirdag|suleymanpasa": {
+      "lat": 40.88812,
+      "lng": 27.5636,
+      "label": "Süleymanpaşa merkezi"
+    },
+    "tekirdag|cerkezkoy": {
+      "lat": 41.00057,
+      "lng": 27.35737,
+      "label": "Çerkezköy merkezi"
+    },
+    "tekirdag|corlu": {
+      "lat": 40.98358,
+      "lng": 27.31912,
+      "label": "Çorlu merkezi"
+    },
+    "tekirdag|sarkoy": {
+      "lat": 40.9568,
+      "lng": 27.47029,
+      "label": "Şarköy merkezi"
+    },
+    "tokat|almus": {
+      "lat": 40.34689,
+      "lng": 36.58149,
+      "label": "Almus merkezi"
+    },
+    "tokat|artova": {
+      "lat": 40.38289,
+      "lng": 36.57735,
+      "label": "Artova merkezi"
+    },
+    "tokat|basciftlik": {
+      "lat": 40.41595,
+      "lng": 36.56462,
+      "label": "Başçiftlik merkezi"
+    },
+    "tokat|erbaa": {
+      "lat": 40.22009,
+      "lng": 36.44562,
+      "label": "Erbaa merkezi"
+    },
+    "tokat|merkez": {
+      "lat": 40.17955,
+      "lng": 36.45111,
+      "label": "Merkez merkezi"
+    },
+    "tokat|niksar": {
+      "lat": 40.35534,
+      "lng": 36.53758,
+      "label": "Niksar merkezi"
+    },
+    "tokat|pazar": {
+      "lat": 40.35584,
+      "lng": 36.61964,
+      "label": "Pazar merkezi"
+    },
+    "tokat|resadiye": {
+      "lat": 40.37548,
+      "lng": 36.45292,
+      "label": "Reşadiye merkezi"
+    },
+    "tokat|sulusaray": {
+      "lat": 40.30086,
+      "lng": 36.39516,
+      "label": "Sulusaray merkezi"
+    },
+    "tokat|turhal": {
+      "lat": 40.16635,
+      "lng": 36.48433,
+      "label": "Turhal merkezi"
+    },
+    "tokat|yesilyurt": {
+      "lat": 40.35062,
+      "lng": 36.57544,
+      "label": "Yeşilyurt merkezi"
+    },
+    "tokat|zile": {
+      "lat": 40.25608,
+      "lng": 36.592,
+      "label": "Zile merkezi"
+    },
+    "trabzon|akcaabat": {
+      "lat": 41.02329,
+      "lng": 39.75806,
+      "label": "Akçaabat merkezi"
+    },
+    "trabzon|arakli": {
+      "lat": 41.06272,
+      "lng": 39.75852,
+      "label": "Araklı merkezi"
+    },
+    "trabzon|arsin": {
+      "lat": 41.09547,
+      "lng": 39.75884,
+      "label": "Arsin merkezi"
+    },
+    "trabzon|besikduzu": {
+      "lat": 40.94656,
+      "lng": 39.85918,
+      "label": "Beşikdüzü merkezi"
+    },
+    "trabzon|dernekpazari": {
+      "lat": 41.15278,
+      "lng": 39.65529,
+      "label": "Dernekpazarı merkezi"
+    },
+    "trabzon|duzkoy": {
+      "lat": 41.03714,
+      "lng": 39.69601,
+      "label": "Düzköy merkezi"
+    },
+    "trabzon|hayrat": {
+      "lat": 41.0446,
+      "lng": 39.65161,
+      "label": "Hayrat merkezi"
+    },
+    "trabzon|koprubasi": {
+      "lat": 41.02569,
+      "lng": 39.60136,
+      "label": "Köprübaşı merkezi"
+    },
+    "trabzon|macka": {
+      "lat": 41.12117,
+      "lng": 39.77875,
+      "label": "Maçka merkezi"
+    },
+    "trabzon|of": {
+      "lat": 41.15367,
+      "lng": 39.65847,
+      "label": "Of merkezi"
+    },
+    "trabzon|ortahisar": {
+      "lat": 40.96586,
+      "lng": 39.73959,
+      "label": "Ortahisar merkezi"
+    },
+    "trabzon|surmene": {
+      "lat": 40.96972,
+      "lng": 39.64296,
+      "label": "Sürmene merkezi"
+    },
+    "trabzon|tonya": {
+      "lat": 40.91404,
+      "lng": 39.65962,
+      "label": "Tonya merkezi"
+    },
+    "trabzon|vakfikebir": {
+      "lat": 40.87152,
+      "lng": 39.71508,
+      "label": "Vakfıkebir merkezi"
+    },
+    "trabzon|yomra": {
+      "lat": 40.85315,
+      "lng": 39.78972,
+      "label": "Yomra merkezi"
+    },
+    "trabzon|carsibasi": {
+      "lat": 41.04128,
+      "lng": 39.71278,
+      "label": "Çarşıbaşı merkezi"
+    },
+    "trabzon|caykara": {
+      "lat": 41.02079,
+      "lng": 39.63705,
+      "label": "Çaykara merkezi"
+    },
+    "trabzon|salpazari": {
+      "lat": 41.06841,
+      "lng": 39.80698,
+      "label": "Şalpazarı merkezi"
+    },
+    "tunceli|hozat": {
+      "lat": 39.08062,
+      "lng": 39.5752,
+      "label": "Hozat merkezi"
+    },
+    "tunceli|mazgirt": {
+      "lat": 39.17637,
+      "lng": 39.55756,
+      "label": "Mazgirt merkezi"
+    },
+    "tunceli|merkez": {
+      "lat": 39.01518,
+      "lng": 39.49515,
+      "label": "Merkez merkezi"
+    },
+    "tunceli|nazimiye": {
+      "lat": 39.23551,
+      "lng": 39.51033,
+      "label": "Nazımiye merkezi"
+    },
+    "tunceli|ovacik": {
+      "lat": 39.24359,
+      "lng": 39.43836,
+      "label": "Ovacık merkezi"
+    },
+    "tunceli|pertek": {
+      "lat": 39.13667,
+      "lng": 39.50676,
+      "label": "Pertek merkezi"
+    },
+    "tunceli|pulumur": {
+      "lat": 39.15195,
+      "lng": 39.47482,
+      "label": "Pülümür merkezi"
+    },
+    "tunceli|cemisgezek": {
+      "lat": 39.1304,
+      "lng": 39.42318,
+      "label": "Çemişgezek merkezi"
+    },
+    "sanliurfa|akcakale": {
+      "lat": 37.18204,
+      "lng": 38.83622,
+      "label": "Akçakale merkezi"
+    },
+    "sanliurfa|birecik": {
+      "lat": 37.22305,
+      "lng": 38.76273,
+      "label": "Birecik merkezi"
+    },
+    "sanliurfa|bozova": {
+      "lat": 37.23681,
+      "lng": 38.72138,
+      "label": "Bozova merkezi"
+    },
+    "sanliurfa|ceylanpinar": {
+      "lat": 37.24266,
+      "lng": 38.6774,
+      "label": "Ceylanpınar merkezi"
+    },
+    "sanliurfa|eyyubiye": {
+      "lat": 37.00973,
+      "lng": 38.86571,
+      "label": "Eyyübiye merkezi"
+    },
+    "sanliurfa|halfeti": {
+      "lat": 37.12378,
+      "lng": 38.81943,
+      "label": "Halfeti merkezi"
+    },
+    "sanliurfa|haliliye": {
+      "lat": 37.0942,
+      "lng": 38.82837,
+      "label": "Haliliye merkezi"
+    },
+    "sanliurfa|harran": {
+      "lat": 37.1591,
+      "lng": 38.9169,
+      "label": "Harran merkezi"
+    },
+    "sanliurfa|hilvan": {
+      "lat": 37.06402,
+      "lng": 38.90329,
+      "label": "Hilvan merkezi"
+    },
+    "sanliurfa|karakopru": {
+      "lat": 37.01182,
+      "lng": 38.87192,
+      "label": "Karaköprü merkezi"
+    },
+    "sanliurfa|siverek": {
+      "lat": 37.15215,
+      "lng": 38.74963,
+      "label": "Siverek merkezi"
+    },
+    "sanliurfa|suruc": {
+      "lat": 37.13175,
+      "lng": 38.71958,
+      "label": "Suruç merkezi"
+    },
+    "sanliurfa|viransehir": {
+      "lat": 37.05924,
+      "lng": 38.80318,
+      "label": "Viranşehir merkezi"
+    },
+    "usak|banaz": {
+      "lat": 38.7223,
+      "lng": 29.4082,
+      "label": "Banaz merkezi"
+    },
+    "usak|esme": {
+      "lat": 38.61993,
+      "lng": 29.37006,
+      "label": "Eşme merkezi"
+    },
+    "usak|karahalli": {
+      "lat": 38.67532,
+      "lng": 29.52791,
+      "label": "Karahallı merkezi"
+    },
+    "usak|merkez": {
+      "lat": 38.55301,
+      "lng": 29.39189,
+      "label": "Merkez merkezi"
+    },
+    "usak|sivasli": {
+      "lat": 38.65727,
+      "lng": 29.21856,
+      "label": "Sivaslı merkezi"
+    },
+    "usak|ulubey": {
+      "lat": 38.64333,
+      "lng": 29.3974,
+      "label": "Ulubey merkezi"
+    },
+    "van|bahcesaray": {
+      "lat": 38.4691,
+      "lng": 43.45047,
+      "label": "Bahçesaray merkezi"
+    },
+    "van|baskale": {
+      "lat": 38.55883,
+      "lng": 43.40158,
+      "label": "Başkale merkezi"
+    },
+    "van|edremit": {
+      "lat": 38.57739,
+      "lng": 43.35256,
+      "label": "Edremit merkezi"
+    },
+    "van|ercis": {
+      "lat": 38.39099,
+      "lng": 43.30655,
+      "label": "Erciş merkezi"
+    },
+    "van|gevas": {
+      "lat": 38.3291,
+      "lng": 43.4089,
+      "label": "Gevaş merkezi"
+    },
+    "van|gurpinar": {
+      "lat": 38.45201,
+      "lng": 43.42688,
+      "label": "Gürpınar merkezi"
+    },
+    "van|muradiye": {
+      "lat": 38.559,
+      "lng": 43.4045,
+      "label": "Muradiye merkezi"
+    },
+    "van|saray": {
+      "lat": 38.4891,
+      "lng": 43.2889,
+      "label": "Saray merkezi"
+    },
+    "van|tusba": {
+      "lat": 38.3754,
+      "lng": 43.48453,
+      "label": "Tuşba merkezi"
+    },
+    "van|caldiran": {
+      "lat": 38.45039,
+      "lng": 43.5952,
+      "label": "Çaldıran merkezi"
+    },
+    "van|catak": {
+      "lat": 38.50537,
+      "lng": 43.36505,
+      "label": "Çatak merkezi"
+    },
+    "van|ozalp": {
+      "lat": 38.54644,
+      "lng": 43.36072,
+      "label": "Özalp merkezi"
+    },
+    "van|ipekyolu": {
+      "lat": 38.40081,
+      "lng": 43.46524,
+      "label": "İpekyolu merkezi"
+    },
+    "yozgat|akdagmadeni": {
+      "lat": 39.84217,
+      "lng": 34.85303,
+      "label": "Akdağmadeni merkezi"
+    },
+    "yozgat|aydincik": {
+      "lat": 39.88631,
+      "lng": 34.8336,
+      "label": "Aydıncık merkezi"
+    },
+    "yozgat|bogazliyan": {
+      "lat": 39.90639,
+      "lng": 34.75836,
+      "label": "Boğazlıyan merkezi"
+    },
+    "yozgat|kadisehri": {
+      "lat": 39.87913,
+      "lng": 34.67696,
+      "label": "Kadışehri merkezi"
+    },
+    "yozgat|merkez": {
+      "lat": 39.67082,
+      "lng": 34.88972,
+      "label": "Merkez merkezi"
+    },
+    "yozgat|saraykent": {
+      "lat": 39.8167,
+      "lng": 34.76673,
+      "label": "Saraykent merkezi"
+    },
+    "yozgat|sarikaya": {
+      "lat": 39.83973,
+      "lng": 34.73481,
+      "label": "Sarıkaya merkezi"
+    },
+    "yozgat|sorgun": {
+      "lat": 39.79222,
+      "lng": 34.69879,
+      "label": "Sorgun merkezi"
+    },
+    "yozgat|yenifakili": {
+      "lat": 39.77793,
+      "lng": 34.66634,
+      "label": "Yenifakılı merkezi"
+    },
+    "yozgat|yerkoy": {
+      "lat": 39.6643,
+      "lng": 34.86762,
+      "label": "Yerköy merkezi"
+    },
+    "yozgat|candir": {
+      "lat": 39.85795,
+      "lng": 34.81052,
+      "label": "Çandır merkezi"
+    },
+    "yozgat|cayiralan": {
+      "lat": 39.83973,
+      "lng": 34.73481,
+      "label": "Çayıralan merkezi"
+    },
+    "yozgat|cekerek": {
+      "lat": 39.84398,
+      "lng": 34.69879,
+      "label": "Çekerek merkezi"
+    },
+    "yozgat|sefaatli": {
+      "lat": 39.74354,
+      "lng": 34.68691,
+      "label": "Şefaatli merkezi"
+    },
+    "zonguldak|alapli": {
+      "lat": 41.42963,
+      "lng": 31.83437,
+      "label": "Alaplı merkezi"
+    },
+    "zonguldak|devrek": {
+      "lat": 41.43711,
+      "lng": 31.71795,
+      "label": "Devrek merkezi"
+    },
+    "zonguldak|eregli": {
+      "lat": 41.37654,
+      "lng": 31.72648,
+      "label": "Ereğli merkezi"
+    },
+    "zonguldak|gokcebey": {
+      "lat": 41.56157,
+      "lng": 31.70701,
+      "label": "Gökçebey merkezi"
+    },
+    "zonguldak|kilimli": {
+      "lat": 41.31784,
+      "lng": 31.8947,
+      "label": "Kilimli merkezi"
+    },
+    "zonguldak|kozlu": {
+      "lat": 41.42211,
+      "lng": 31.82342,
+      "label": "Kozlu merkezi"
+    },
+    "zonguldak|merkez": {
+      "lat": 41.3964,
+      "lng": 31.84196,
+      "label": "Merkez merkezi"
+    },
+    "zonguldak|caycuma": {
+      "lat": 41.4906,
+      "lng": 31.68594,
+      "label": "Çaycuma merkezi"
+    },
+    "aksaray|agacoren": {
+      "lat": 38.40334,
+      "lng": 34.061,
+      "label": "Ağaçören merkezi"
+    },
+    "aksaray|eskil": {
+      "lat": 38.4287,
+      "lng": 33.99374,
+      "label": "Eskil merkezi"
+    },
+    "aksaray|gulagac": {
+      "lat": 38.44301,
+      "lng": 33.9567,
+      "label": "Gülağaç merkezi"
+    },
+    "aksaray|guzelyurt": {
+      "lat": 38.4824,
+      "lng": 34.11263,
+      "label": "Güzelyurt merkezi"
+    },
+    "aksaray|merkez": {
+      "lat": 38.47155,
+      "lng": 34.18408,
+      "label": "Merkez merkezi"
+    },
+    "aksaray|ortakoy": {
+      "lat": 38.40434,
+      "lng": 34.01521,
+      "label": "Ortaköy merkezi"
+    },
+    "aksaray|sariyahsi": {
+      "lat": 38.43265,
+      "lng": 34.07117,
+      "label": "Sarıyahşi merkezi"
+    },
+    "aksaray|sultanhani": {
+      "lat": 38.2878,
+      "lng": 34.10753,
+      "label": "Sultanhanı merkezi"
+    },
+    "bayburt|aydintepe": {
+      "lat": 40.23341,
+      "lng": 40.26516,
+      "label": "Aydıntepe merkezi"
+    },
+    "bayburt|demirozu": {
+      "lat": 40.24065,
+      "lng": 40.30706,
+      "label": "Demirözü merkezi"
+    },
+    "bayburt|merkez": {
+      "lat": 40.35465,
+      "lng": 40.21236,
+      "label": "Merkez merkezi"
+    },
+    "karaman|ayranci": {
+      "lat": 37.1547,
+      "lng": 33.26941,
+      "label": "Ayrancı merkezi"
+    },
+    "karaman|basyayla": {
+      "lat": 37.24552,
+      "lng": 33.23748,
+      "label": "Başyayla merkezi"
+    },
+    "karaman|ermenek": {
+      "lat": 37.093,
+      "lng": 33.1616,
+      "label": "Ermenek merkezi"
+    },
+    "karaman|kazimkarabekir": {
+      "lat": 37.29068,
+      "lng": 33.30194,
+      "label": "Kazımkarabekir merkezi"
+    },
+    "karaman|merkez": {
+      "lat": 37.17311,
+      "lng": 33.42067,
+      "label": "Merkez merkezi"
+    },
+    "karaman|sariveliler": {
+      "lat": 37.17381,
+      "lng": 33.18077,
+      "label": "Sarıveliler merkezi"
+    },
+    "kirikkale|bahsili": {
+      "lat": 39.88619,
+      "lng": 33.52364,
+      "label": "Bahşılı merkezi"
+    },
+    "kirikkale|baliseyh": {
+      "lat": 39.91612,
+      "lng": 33.52699,
+      "label": "Balışeyh merkezi"
+    },
+    "kirikkale|delice": {
+      "lat": 39.83288,
+      "lng": 33.39647,
+      "label": "Delice merkezi"
+    },
+    "kirikkale|karakecili": {
+      "lat": 39.90379,
+      "lng": 33.37509,
+      "label": "Karakeçili merkezi"
+    },
+    "kirikkale|keskin": {
+      "lat": 39.90932,
+      "lng": 33.69204,
+      "label": "Keskin merkezi"
+    },
+    "kirikkale|merkez": {
+      "lat": 39.86619,
+      "lng": 33.55728,
+      "label": "Merkez merkezi"
+    },
+    "kirikkale|sulakyurt": {
+      "lat": 39.82517,
+      "lng": 33.43541,
+      "label": "Sulakyurt merkezi"
+    },
+    "kirikkale|yahsihan": {
+      "lat": 39.82601,
+      "lng": 33.39792,
+      "label": "Yahşihan merkezi"
+    },
+    "kirikkale|celebi": {
+      "lat": 39.97441,
+      "lng": 33.48553,
+      "label": "Çelebi merkezi"
+    },
+    "batman|besiri": {
+      "lat": 37.92001,
+      "lng": 41.12349,
+      "label": "Beşiri merkezi"
+    },
+    "batman|gercus": {
+      "lat": 37.81147,
+      "lng": 41.12778,
+      "label": "Gercüş merkezi"
+    },
+    "batman|hasankeyf": {
+      "lat": 37.94413,
+      "lng": 41.04184,
+      "label": "Hasankeyf merkezi"
+    },
+    "batman|kozluk": {
+      "lat": 37.97628,
+      "lng": 41.24149,
+      "label": "Kozluk merkezi"
+    },
+    "batman|merkez": {
+      "lat": 38.04081,
+      "lng": 41.12171,
+      "label": "Merkez merkezi"
+    },
+    "batman|sason": {
+      "lat": 37.8902,
+      "lng": 41.08833,
+      "label": "Sason merkezi"
+    },
+    "sirnak|beytussebap": {
+      "lat": 37.55422,
+      "lng": 42.44547,
+      "label": "Beytüşşebap merkezi"
+    },
+    "sirnak|cizre": {
+      "lat": 37.55853,
+      "lng": 42.39401,
+      "label": "Cizre merkezi"
+    },
+    "sirnak|guclukonak": {
+      "lat": 37.59187,
+      "lng": 42.38237,
+      "label": "Güçlükonak merkezi"
+    },
+    "sirnak|merkez": {
+      "lat": 37.43111,
+      "lng": 42.34337,
+      "label": "Merkez merkezi"
+    },
+    "sirnak|silopi": {
+      "lat": 37.50803,
+      "lng": 42.26936,
+      "label": "Silopi merkezi"
+    },
+    "sirnak|uludere": {
+      "lat": 37.47727,
+      "lng": 42.45112,
+      "label": "Uludere merkezi"
+    },
+    "sirnak|idil": {
+      "lat": 37.47427,
+      "lng": 42.52819,
+      "label": "İdil merkezi"
+    },
+    "bartin|amasra": {
+      "lat": 41.60923,
+      "lng": 32.3748,
+      "label": "Amasra merkezi"
+    },
+    "bartin|kurucasile": {
+      "lat": 41.69243,
+      "lng": 32.38447,
+      "label": "Kurucaşile merkezi"
+    },
+    "bartin|merkez": {
+      "lat": 41.73434,
+      "lng": 32.33331,
+      "label": "Merkez merkezi"
+    },
+    "bartin|ulus": {
+      "lat": 41.506,
+      "lng": 32.3131,
+      "label": "Ulus merkezi"
+    },
+    "ardahan|damal": {
+      "lat": 41.09172,
+      "lng": 42.65982,
+      "label": "Damal merkezi"
+    },
+    "ardahan|gole": {
+      "lat": 41.04088,
+      "lng": 42.71098,
+      "label": "Göle merkezi"
+    },
+    "ardahan|hanak": {
+      "lat": 41.0239,
+      "lng": 42.7622,
+      "label": "Hanak merkezi"
+    },
+    "ardahan|merkez": {
+      "lat": 41.22734,
+      "lng": 42.77059,
+      "label": "Merkez merkezi"
+    },
+    "ardahan|posof": {
+      "lat": 41.21547,
+      "lng": 42.5573,
+      "label": "Posof merkezi"
+    },
+    "ardahan|cildir": {
+      "lat": 41.11607,
+      "lng": 42.65467,
+      "label": "Çıldır merkezi"
+    },
+    "igdir|aralik": {
+      "lat": 40.94812,
+      "lng": 43.90333,
+      "label": "Aralık merkezi"
+    },
+    "igdir|karakoyunlu": {
+      "lat": 40.87675,
+      "lng": 43.8088,
+      "label": "Karakoyunlu merkezi"
+    },
+    "igdir|merkez": {
+      "lat": 40.84589,
+      "lng": 43.96998,
+      "label": "Merkez merkezi"
+    },
+    "igdir|tuzluca": {
+      "lat": 40.78916,
+      "lng": 43.83259,
+      "label": "Tuzluca merkezi"
+    },
+    "yalova|altinova": {
+      "lat": 40.62483,
+      "lng": 29.2294,
+      "label": "Altınova merkezi"
+    },
+    "yalova|armutlu": {
+      "lat": 40.605,
+      "lng": 29.20235,
+      "label": "Armutlu merkezi"
+    },
+    "yalova|merkez": {
+      "lat": 40.55055,
+      "lng": 29.27924,
+      "label": "Merkez merkezi"
+    },
+    "yalova|termal": {
+      "lat": 40.55649,
+      "lng": 29.15833,
+      "label": "Termal merkezi"
+    },
+    "yalova|ciftlikkoy": {
+      "lat": 40.54294,
+      "lng": 29.12402,
+      "label": "Çiftlikköy merkezi"
+    },
+    "yalova|cinarcik": {
+      "lat": 40.62376,
+      "lng": 29.23047,
+      "label": "Çınarcık merkezi"
+    },
+    "karabuk|eflani": {
+      "lat": 41.18259,
+      "lng": 32.58157,
+      "label": "Eflani merkezi"
+    },
+    "karabuk|eskipazar": {
+      "lat": 41.14488,
+      "lng": 32.57968,
+      "label": "Eskipazar merkezi"
+    },
+    "karabuk|merkez": {
+      "lat": 41.19391,
+      "lng": 32.73951,
+      "label": "Merkez merkezi"
+    },
+    "karabuk|ovacik": {
+      "lat": 41.31753,
+      "lng": 32.54005,
+      "label": "Ovacık merkezi"
+    },
+    "karabuk|safranbolu": {
+      "lat": 41.29324,
+      "lng": 32.45938,
+      "label": "Safranbolu merkezi"
+    },
+    "karabuk|yenice": {
+      "lat": 41.23926,
+      "lng": 32.64724,
+      "label": "Yenice merkezi"
+    },
+    "kilis|elbeyli": {
+      "lat": 36.68882,
+      "lng": 37.0799,
+      "label": "Elbeyli merkezi"
+    },
+    "kilis|merkez": {
+      "lat": 36.75724,
+      "lng": 37.18296,
+      "label": "Merkez merkezi"
+    },
+    "kilis|musabeyli": {
+      "lat": 36.64663,
+      "lng": 37.02868,
+      "label": "Musabeyli merkezi"
+    },
+    "kilis|polateli": {
+      "lat": 36.62418,
+      "lng": 37.00469,
+      "label": "Polateli merkezi"
+    },
+    "osmaniye|bahce": {
+      "lat": 37.11405,
+      "lng": 36.25198,
+      "label": "Bahçe merkezi"
+    },
+    "osmaniye|duzici": {
+      "lat": 37.01549,
+      "lng": 36.29355,
+      "label": "Düziçi merkezi"
+    },
+    "osmaniye|hasanbeyli": {
+      "lat": 37.00106,
+      "lng": 36.16596,
+      "label": "Hasanbeyli merkezi"
+    },
+    "osmaniye|kadirli": {
+      "lat": 37.03619,
+      "lng": 36.39698,
+      "label": "Kadirli merkezi"
+    },
+    "osmaniye|merkez": {
+      "lat": 37.21276,
+      "lng": 36.1518,
+      "label": "Merkez merkezi"
+    },
+    "osmaniye|sumbas": {
+      "lat": 37.04447,
+      "lng": 36.21568,
+      "label": "Sumbas merkezi"
+    },
+    "osmaniye|toprakkale": {
+      "lat": 37.02137,
+      "lng": 36.19269,
+      "label": "Toprakkale merkezi"
+    },
+    "duzce|akcakoca": {
+      "lat": 40.86731,
+      "lng": 31.19533,
+      "label": "Akçakoca merkezi"
+    },
+    "duzce|cumayeri": {
+      "lat": 40.82451,
+      "lng": 31.23725,
+      "label": "Cumayeri merkezi"
+    },
+    "duzce|golyaka": {
+      "lat": 40.83335,
+      "lng": 31.27584,
+      "label": "Gölyaka merkezi"
+    },
+    "duzce|gumusova": {
+      "lat": 40.76556,
+      "lng": 31.03191,
+      "label": "Gümüşova merkezi"
+    },
+    "duzce|kaynasli": {
+      "lat": 40.71946,
+      "lng": 31.03567,
+      "label": "Kaynaşlı merkezi"
+    },
+    "duzce|merkez": {
+      "lat": 40.8226,
+      "lng": 31.11579,
+      "label": "Merkez merkezi"
+    },
+    "duzce|yigilca": {
+      "lat": 40.77802,
+      "lng": 31.18523,
+      "label": "Yığılca merkezi"
+    },
+    "duzce|cilimli": {
+      "lat": 40.94039,
+      "lng": 31.12544,
+      "label": "Çilimli merkezi"
+    }
+  }
+}

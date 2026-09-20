@@ -1,0 +1,37 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Keşfet"
+    timeout: 15000
+- assertVisible: "Keşfet"
+- assertVisible: "Piyasa"
+- assertVisible: "Karşılaştır"
+- assertVisible: "Fizibilite"
+- assertVisible: "Belgeler"
+- assertVisible: "Profil"
+# Özel LokusTabBar — Daha Fazla görünmemeli
+- assertNotVisible:
+    text: "Daha Fazla"
+    optional: true
+- takeScreenshot: tabs_all_six
+
+- tapOn: "Piyasa"
+- takeScreenshot: tab_piyasa
+- tapOn: "Karşılaştır"
+- assertVisible: "En fazla 3 bölge"
+- takeScreenshot: tab_karsilastir
+- tapOn: "Fizibilite"
+- takeScreenshot: tab_fizibilite
+- tapOn: "Belgeler"
+- takeScreenshot: tab_belgeler
+- tapOn: "Profil"
+- takeScreenshot: tab_profil
+- tapOn: "Keşfet"
+- assertVisible:
+    text: "Adres / mahalle ara|Konumunuzla başlayın|Keşfet"
+# v1.4: son konum çipleri yalnızca analiz sonrası görünür — opsiyonel
+- assertVisible:
+    id: "explore.recentLocations"
+    optional: true
+- takeScreenshot: tab_kesfet

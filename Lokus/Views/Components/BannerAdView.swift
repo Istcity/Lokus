@@ -116,6 +116,7 @@ final class BannerAdContainerView: UIView, GADBannerViewDelegate {
 
         cancelScheduledRefresh()
         isLoadInFlight = true
+        AdMobService.shared.noteBannerLoading()
         banner.load(GADRequest())
     }
 
@@ -215,17 +216,60 @@ struct AdBannerStrip: View {
     var body: some View {
         Group {
             if shouldShowAds {
-                BannerAdView(adUnitID: AppConfiguration.bannerAdUnitID)
-                    .frame(height: bannerHeight)
-                    .frame(maxWidth: .infinity)
-                    .background(stripBackground)
-                    .clipShape(RoundedRectangle(cornerRadius: inline ? 12 : 0, style: .continuous))
+                ZStack {
+                    BannerAdView(adUnitID: AppConfiguration.bannerAdUnitID)
+                        .frame(height: bannerHeight)
+                        .frame(maxWidth: .infinity)
+                        .opacity(adMob.bannerLoadState == .loaded ? 1 : 0)
+
+                    if adMob.bannerLoadState != .loaded {
+                        adPlaceholder
+                            .frame(height: bannerHeight)
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .background(stripBackground)
+                .clipShape(RoundedRectangle(cornerRadius: inline ? 12 : 0, style: .continuous))
             }
         }
         .onAppear {
             AdMobService.shared.ensureSDKStarted()
+            AdMobService.shared.noteBannerLoading()
         }
-        .accessibilityLabel(adMob.lastBannerError.map { "Reklam: \($0)" } ?? "Reklam alanı")
+        .accessibilityLabel(placeholderAccessibilityLabel)
+    }
+
+    private var placeholderAccessibilityLabel: String {
+        switch adMob.bannerLoadState {
+        case .loading: return "Reklam yükleniyor"
+        case .empty: return "Reklam şu an yok"
+        case .loaded: return adMob.lastBannerError.map { "Reklam: \($0)" } ?? "Reklam alanı"
+        }
+    }
+
+    private var adPlaceholder: some View {
+        HStack(spacing: 8) {
+            if adMob.bannerLoadState == .loading {
+                ProgressView()
+                    .controlSize(.small)
+                Text("Reklam yükleniyor…")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                Image(systemName: "rectangle.slash")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text("Reklam şu an yok")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .background(
+            transparentBackground
+                ? Color(.systemBackground).opacity(0.55)
+                : Color(.tertiarySystemFill)
+        )
     }
 }
 

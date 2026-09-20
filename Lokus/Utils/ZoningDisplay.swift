@@ -11,20 +11,10 @@ extension ZoningInfo {
     static let kaksFullName = "Kat Alanları Kat Sayısı"
 
     var statusColor: Color {
-        switch status {
-        case .residential: Color("AccentOrange")
-        case .commercial: Color("WarningAmber")
-        case .agricultural: Color("SuccessGreen")
-        case .undeveloped: Color("TextSecondary")
-        }
+        status.color
     }
 
     var statusIcon: String {
-        switch status {
-        case .residential: "building.2.fill"
-        case .commercial: "storefront.fill"
-        case .agricultural: "leaf.fill"
-        case .undeveloped: "map.fill"
-        }
+        status.systemImage
     }
 }

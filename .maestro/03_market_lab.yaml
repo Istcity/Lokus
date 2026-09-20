@@ -1,0 +1,19 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Piyasa"
+    timeout: 15000
+- tapOn: "Piyasa"
+- scrollUntilVisible:
+    element: "Yatırım Karar Laboratuvarı"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Yatırım Karar Laboratuvarı"
+- assertVisible:
+    text: ".*İl.*|Laboratuvar|Bütçe"
+    optional: true
+- tapOn:
+    text: "Kapat|Geri|Back"
+    optional: true
+- takeScreenshot: market_lab

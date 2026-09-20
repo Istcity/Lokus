@@ -8,14 +8,16 @@ import Foundation
 enum AppTab: Int, Hashable, CaseIterable {
     case explore = 0
     case market = 1
-    case roi = 2
-    case documents = 3
-    case profile = 4
+    case compare = 2
+    case roi = 3
+    case documents = 4
+    case profile = 5
 
     var title: String {
         switch self {
         case .explore: "Keşfet"
         case .market: "Piyasa"
+        case .compare: "Karşılaştır"
         case .roi: "Fizibilite"
         case .documents: "Belgeler"
         case .profile: "Profil"
@@ -32,7 +34,6 @@ final class AppRouter: ObservableObject {
     @Published var pendingCoordinate: CLLocationCoordinate2D?
     @Published var pendingDocumentType: DocumentType?
     @Published var showFavorites = false
-    @Published var showCompare = false
     @Published var showTapuGlossary = false
 
     private init() {}
@@ -40,6 +41,10 @@ final class AppRouter: ObservableObject {
     func openExplore(at coordinate: CLLocationCoordinate2D) {
         pendingCoordinate = coordinate
         selectedTab = .explore
+    }
+
+    func openCompare() {
+        selectedTab = .compare
     }
 
     func openROI(at coordinate: CLLocationCoordinate2D?) {

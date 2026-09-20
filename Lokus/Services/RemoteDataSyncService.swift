@@ -102,6 +102,7 @@ actor RemoteDataSyncService {
             .init(key: "tcmb_province_prices", path: "tcmb_province_prices.json", sha256: nil),
             .init(key: "municipal_rayic_references", path: "municipal_rayic_references.json", sha256: nil),
             .init(key: "settlement_reference_prices", path: "settlement_reference_prices.json", sha256: nil),
+            .init(key: "settlement_search_index", path: "settlement_search_index.json", sha256: nil),
             .init(key: "water_landscape", path: "water_landscape.json", sha256: nil),
             .init(key: "regional_summary", path: "regional_summary.json", sha256: nil),
             .init(key: "administrative_index", path: "administrative_index.json", sha256: nil),

@@ -1,0 +1,13 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Profil"
+    timeout: 15000
+# Özel sekme çubuğu — "Daha Fazla" yok
+- tapOn: "Profil"
+- assertVisible: "Profil"
+- scroll
+- assertVisible:
+    text: ".*Premium.*|.*Favori.*|.*Abonelik.*|Profil"
+- takeScreenshot: profile

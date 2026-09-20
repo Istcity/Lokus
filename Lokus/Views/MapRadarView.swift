@@ -3,17 +3,24 @@
 
 import MapKit
 import SwiftUI
+import UIKit
 
 /// Tam ekran harita radarı — konum takibi ve dokunuş/pin desteği.
 struct MapRadarView: View {
     @StateObject private var viewModel = MapViewModel()
     @ObservedObject private var router = AppRouter.shared
+    @ObservedObject private var recentLocations = RecentLocationsStore.shared
     @State private var showInfoSheet = false
     @State private var showMarketOverview = false
     @State private var sheetDetent: PresentationDetent = MapInfoSheetDetents.half
     @StateObject private var addressSearch = AddressSearchModel()
     @State private var searchText = ""
+    @FocusState private var isSearchFocused: Bool
     @AppStorage(Constants.hasCompletedDiscoverTourKey) private var hasCompletedDiscoverTour = false
+    @State private var showLocationTourPrompt = false
+    @State private var isShadowPanelExpanded = false
+    @State private var showSolarPaywall = false
+    @ObservedObject private var solarLimits = SolarLimitManager.shared
 
     var body: some View {
         NavigationStack {
@@ -21,31 +28,95 @@ struct MapRadarView: View {
                 mapContent
                     .mapStyle(resolvedMapStyle(for: viewModel.mapBaseStyle))
                     .ignoresSafeArea()
-                    .simultaneousGesture(tapSelectGesture(proxy: proxy))
+                    .onTapGesture { screenPoint in
+                        AdMobService.shared.recordUserInteraction()
+                        dismissAddressSearch()
+                        guard let coordinate = proxy.convert(screenPoint, from: .local) else { return }
+                        
+                        // Apple Maps / Google Maps standardında dokunsal geri bildirim (Haptic)
+                        let generator = UIImpactFeedbackGenerator(style: .medium)
+                        generator.prepare()
+                        generator.impactOccurred()
+                        
+                        viewModel.addPin(at: coordinate)
+                        isShadowPanelExpanded = true
+                        presentInfoSheet()
+                    }
             }
             .overlay(alignment: .top) {
-                // Üstte banner, hemen altında logo + piyasa (yan yana değil, alt alta).
+                // Üstte banner, hemen altında logo + [Arsa/Konut] Seçici + piyasa
                 VStack(spacing: 8) {
                     AdBannerStrip(transparentBackground: true)
                     mapTopChrome
+                    if !recentLocations.locations.isEmpty && !showInfoSheet {
+                        recentLocationsRow
+                    }
                 }
                 .safeAreaPadding(.top, 4)
             }
             .overlay(alignment: .top) {
                 topBadges
-                    .safeAreaPadding(.top, 120)
+                    .safeAreaPadding(.top, recentLocations.locations.isEmpty ? 120 : 168)
             }
             .overlay(alignment: .bottom) {
                 mapControls
                     .padding(.horizontal, 16)
-                    .padding(.bottom, peekBarVisible ? 88 : 12)
+                    // Arama çubuğunun ve özet peek bar'ının üstünde kalır; özet açıldığında yukarı kayar.
+                    .padding(.bottom, peekBarVisible ? 148 : 80)
+                    .animation(.spring(response: 0.35, dampingFraction: 0.8), value: peekBarVisible)
+                    .opacity(isSearchFocused || addressSearch.isActive ? 0.35 : 1)
+                    .allowsHitTesting(!(isSearchFocused || addressSearch.isActive))
+                    .zIndex(1)
             }
             .overlay(alignment: .bottom) {
-                if !showInfoSheet {
-                    addressSearchBar
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, peekBarVisible ? 88 : 72)
+                VStack(spacing: 8) {
+                    // Detay kartı aşağı alındığında veya Güneş butonuna basıldığında açılan tam enine Güneş & Gölge Çubuğu
+                    if !showInfoSheet && isShadowPanelExpanded {
+                        SolarShadowHorizontalBar(viewModel: viewModel, isVisible: $isShadowPanelExpanded)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+
+                    if !showInfoSheet {
+                        addressSearchBar
+                    }
                 }
+                .padding(.horizontal, 16)
+                .padding(.bottom, peekBarVisible ? 82 : 18)
+                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: peekBarVisible)
+                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isShadowPanelExpanded)
+                .zIndex(2)
+            }
+            .overlay(alignment: .topTrailing) {
+                if viewModel.isLoadingParcelBoundary {
+                    HStack(spacing: 6) {
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(Color("AccentOrange"))
+                        Text("Parsel yükleniyor…")
+                            .font(.caption2.weight(.medium))
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.ultraThinMaterial, in: Capsule())
+                    .padding(.trailing, 16)
+                    .safeAreaPadding(.top, 8)
+                    .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                    .animation(.easeInOut(duration: 0.25), value: viewModel.isLoadingParcelBoundary)
+                }
+            }
+
+            .overlay {
+                if !hasCompletedDiscoverTour {
+                    InteractiveCoachTourOverlay(isPresented: Binding(
+                        get: { !hasCompletedDiscoverTour },
+                        set: { if !$0 { hasCompletedDiscoverTour = true } }
+                    ))
+                    .zIndex(10)
+                }
+            }
+            .onAppear {
+                SettlementReferenceStore.preloadSearchIndex()
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if peekBarVisible {
@@ -53,14 +124,17 @@ struct MapRadarView: View {
                         title: viewModel.selectedVillage?.name ?? "Seçili konum",
                         subtitle: peekSubtitle,
                         onOpen: {
+                            dismissAddressSearch()
                             sheetDetent = MapInfoSheetDetents.half
                             showInfoSheet = true
                         },
                         onDismiss: {
+                            dismissAddressSearch()
                             viewModel.clearSelection()
                         }
                     )
                     .padding(.bottom, 6)
+                    .zIndex(3)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
@@ -93,6 +167,11 @@ struct MapRadarView: View {
                     .clipped()
                     .mapInfoSheetStyle(detent: $sheetDetent)
             }
+            .sheet(isPresented: $showSolarPaywall) {
+                SolarLimitPaywallSheet()
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
             .alert(
                 "Hata",
                 isPresented: Binding(
@@ -111,7 +190,27 @@ struct MapRadarView: View {
                     await viewModel.handlePendingCoordinate(pending)
                     router.pendingCoordinate = nil
                     presentInfoSheet()
+                    hasCompletedDiscoverTour = true
+                } else if !hasCompletedDiscoverTour {
+                    await runFirstDiscoverTour()
                 }
+            }
+            .alert("Konumunuzla başlayın", isPresented: $showLocationTourPrompt) {
+                Button("Konumu Aç") {
+                    Task {
+                        await viewModel.startLocationTracking()
+                        try? await Task.sleep(nanoseconds: 1_200_000_000)
+                        if await viewModel.recenterToUserIfAvailable() {
+                            presentInfoSheet()
+                            hasCompletedDiscoverTour = true
+                        }
+                    }
+                }
+                Button("Haritada seç / ara", role: .cancel) {
+                    hasCompletedDiscoverTour = true
+                }
+            } message: {
+                Text("İlk analiz için cihaz konumunu kullanırız. İzin yoksa haritaya dokunun veya adres arayın — sabit bir örnek şehir yüklenmez.")
             }
             .onChange(of: router.pendingCoordinate?.latitude) { _, _ in
                 guard let coordinate = router.pendingCoordinate else { return }
@@ -122,18 +221,26 @@ struct MapRadarView: View {
                 }
             }
             .onChange(of: viewModel.selectedVillage) { _, newValue in
+                // Yalnızca yeni geçerli sonuç geldiğinde sheet aç — yükleme temizliği flicker yapmasın.
                 if newValue != nil {
                     presentInfoSheet()
                 }
             }
-            .animation(.spring(response: 0.3, dampingFraction: 0.85), value: peekBarVisible)
+            .onChange(of: viewModel.userOverrideActive) { _, overridden in
+                if overridden {
+                    showLocationTourPrompt = false
+                }
+            }
+            .onChange(of: showInfoSheet) { _, open in
+                if open { dismissAddressSearch() }
+            }
         }
     }
 
-    /// Logo + Piyasa — aynı boyutta (~44 pt), banner'ın altında şeffaf.
+    /// Logo + [Arsa / Konut] Seçici + Piyasa Butonu
     private var mapTopChrome: some View {
-        let controlSize: CGFloat = 44
-        return HStack(alignment: .center, spacing: 12) {
+        let controlSize: CGFloat = 42
+        return HStack(alignment: .center, spacing: 10) {
             Image("LokusLogo")
                 .resizable()
                 .renderingMode(.original)
@@ -142,7 +249,12 @@ struct MapRadarView: View {
                 .shadow(color: .black.opacity(0.4), radius: 6, y: 2)
                 .accessibilityLabel("Lokus")
 
-            Spacer(minLength: 8)
+            Spacer(minLength: 4)
+
+            // Belirgin ve modern [Arsa/Tarla] - [Konut] Kategori Seçici
+            CategorySegmentedPicker(selectedCategory: $viewModel.selectedCategory)
+
+            Spacer(minLength: 4)
 
             Button {
                 showMarketOverview = true
@@ -159,58 +271,111 @@ struct MapRadarView: View {
         .padding(.horizontal, 14)
     }
 
+    private var recentLocationsRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(recentLocations.locations) { item in
+                    Button {
+                        Task {
+                            await viewModel.handlePendingCoordinate(item.coordinate)
+                            presentInfoSheet()
+                            hasCompletedDiscoverTour = true
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "clock.arrow.circlepath")
+                                .font(.caption2)
+                            Text(item.chipTitle)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .overlay(
+                            Capsule().stroke(Color("AccentOrange").opacity(0.35), lineWidth: 1)
+                        )
+                        .foregroundStyle(Color("AccentOrange"))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("explore.recent.\(item.id.uuidString)")
+                    .accessibilityLabel("Son konum \(item.chipTitle)")
+                }
+            }
+            .padding(.horizontal, 14)
+        }
+        .accessibilityIdentifier("explore.recentLocations")
+    }
+
     private var peekBarVisible: Bool {
         viewModel.selectedVillage != nil && !showInfoSheet
     }
 
     private var peekSubtitle: String? {
         guard let settlement = viewModel.resolvedSettlement else { return nil }
-        return "\(settlement.districtName), \(settlement.provinceName)"
+        return "\(settlement.districtName) / \(settlement.provinceName)"
     }
 
     @ViewBuilder
     private var infoSheetContent: some View {
-        if viewModel.selectedVillage != nil {
-            Group {
-                if let geo = viewModel.locationAnalysisResult {
-                    LocationAnalysisSheet(
-                        data: geo,
-                        settlement: viewModel.resolvedSettlement,
-                        coordinate: viewModel.lastTappedCoordinate,
-                        environmentProfile: viewModel.environmentProfile,
-                        village: viewModel.selectedVillage,
-                        nearestFault: viewModel.nearestFault,
-                        faultAnalysis: viewModel.faultAnalysis,
-                        tkgmLookup: viewModel.tkgmParcelLookup,
-                        onDismiss: dismissInfoSheetAndClear,
-                        onRefresh: { await refreshMapSelection() },
-                        showCachedBanner: viewModel.showingCachedGeoData
-                    )
-                } else if let village = viewModel.selectedVillage {
-                    BottomSheetView(
-                        village: village,
-                        coordinate: viewModel.lastTappedCoordinate,
-                        settlement: viewModel.resolvedSettlement,
-                        priceEstimate: viewModel.priceEstimate,
-                        lokusScore: viewModel.lokusScore,
-                        nearestFault: viewModel.nearestFault,
-                        faultAnalysis: viewModel.faultAnalysis,
-                        environmentProfile: viewModel.environmentProfile,
-                        tkgmLookup: viewModel.tkgmParcelLookup,
-                        onDismiss: dismissInfoSheetAndClear,
-                        onZoningUpdated: {
-                            Task {
-                                await viewModel.resolveVillage(
-                                    for: viewModel.lastTappedCoordinate,
-                                    addPin: !viewModel.pins.isEmpty,
-                                    updateSelection: true
-                                )
-                            }
-                        },
-                        onRefresh: { await refreshMapSelection() }
-                    )
-                }
+        if let geo = viewModel.locationAnalysisResult, viewModel.selectedVillage != nil {
+            LocationAnalysisSheet(
+                data: geo,
+                category: viewModel.selectedCategory,
+                settlement: viewModel.resolvedSettlement,
+                coordinate: viewModel.lastTappedCoordinate,
+                environmentProfile: viewModel.environmentProfile,
+                village: viewModel.selectedVillage,
+                priceEstimate: viewModel.priceEstimate,
+                nearestFault: viewModel.nearestFault,
+                faultAnalysis: viewModel.faultAnalysis,
+                tkgmLookup: viewModel.tkgmParcelLookup,
+                dsiWaterReport: viewModel.dsiWaterReport,
+                highVoltageProximity: viewModel.highVoltageProximity,
+                housingFactorsReport: viewModel.housingFactorsReport,
+                onDismiss: dismissInfoSheet,
+                onRefresh: { await refreshMapSelection() },
+                showCachedBanner: viewModel.showingCachedGeoData || viewModel.showingOfflineAnalysisCache
+            )
+        } else if let village = viewModel.selectedVillage {
+            BottomSheetView(
+                village: village,
+                coordinate: viewModel.lastTappedCoordinate,
+                category: viewModel.selectedCategory,
+                settlement: viewModel.resolvedSettlement,
+                priceEstimate: viewModel.priceEstimate,
+                lokusScore: viewModel.lokusScore,
+                nearestFault: viewModel.nearestFault,
+                faultAnalysis: viewModel.faultAnalysis,
+                environmentProfile: viewModel.environmentProfile,
+                tkgmLookup: viewModel.tkgmParcelLookup,
+                dsiWaterReport: viewModel.dsiWaterReport,
+                highVoltageProximity: viewModel.highVoltageProximity,
+                housingFactorsReport: viewModel.housingFactorsReport,
+                onDismiss: dismissInfoSheet,
+                onZoningUpdated: {
+                    Task {
+                        await viewModel.resolveVillage(
+                            for: viewModel.lastTappedCoordinate,
+                            addPin: !viewModel.pins.isEmpty,
+                            updateSelection: true
+                        )
+                    }
+                },
+                onRefresh: { await refreshMapSelection() },
+                showCachedBanner: viewModel.showingCachedGeoData || viewModel.showingOfflineAnalysisCache
+            )
+        } else {
+            VStack(spacing: 16) {
+                ProgressView("Konum analiz ediliyor…")
+                    .tint(Color("AccentOrange"))
+                Text(viewModel.selectionParcelOrTitle ?? "Seçilen nokta çözümleniyor…")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
+            .padding(32)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityIdentifier("explore.analyzing")
         }
     }
 
@@ -227,6 +392,11 @@ struct MapRadarView: View {
             presentInfoSheet()
             hasCompletedDiscoverTour = true
         }
+    }
+
+    /// Detay kartını aşağı indirdiğinde seçimi SİLMEZ; haritada ve peek bar'da tutar.
+    private func dismissInfoSheet() {
+        showInfoSheet = false
     }
 
     private func dismissInfoSheetAndClear() {
@@ -249,23 +419,179 @@ struct MapRadarView: View {
             selectionMarker
             geoLayerOverlays
             rentalYieldAnnotations
+            budgetFilterAnnotations
             faultOverlays
             highVoltageOverlays
+            waterBasinOverlays
             pinAnnotations
+            illuminationConeOverlay
+            softPenumbraOverlay
+            shadowConeOverlay
+            sunAnnotation
+            parcelBoundaryOverlay
         }
         .onMapCameraChange(frequency: .onEnd) { context in
             viewModel.updateVisibleRegion(context.region)
         }
     }
 
+    /// Güneşten parsele doğru açılan doğal difüz aydınlatma konisi (sıfır çizgi, yumuşak ışık yıkaması).
+    @MapContentBuilder
+    private var illuminationConeOverlay: some MapContent {
+        if let cone = viewModel.illuminationPolygon, cone.count >= 3 {
+            MapPolygon(coordinates: cone)
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [
+                            Color.yellow.opacity(0.25),
+                            Color.orange.opacity(0.10),
+                            Color.yellow.opacity(0.02)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+        }
+    }
+
+    /// Yumuşak dış yarıgölge (Penumbra) difüzyon katmanı — sıfır çizgi, zemine doğal geçiş.
+    @MapContentBuilder
+    private var softPenumbraOverlay: some MapContent {
+        if let cone = viewModel.softPenumbraPolygon, cone.count >= 3 {
+            MapPolygon(coordinates: cone)
+                .foregroundStyle(Color.black.opacity(0.12))
+        }
+    }
+
+    /// Parselden geriye doğru yayılan ana zemin gölgesi (Umbra — sıfır çizgi, yumuşak degrade).
+    @MapContentBuilder
+    private var shadowConeOverlay: some MapContent {
+        if let cone = viewModel.shadowPolygon, cone.count >= 3 {
+            MapPolygon(coordinates: cone)
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [
+                            Color.black.opacity(0.55),
+                            Color.black.opacity(0.30),
+                            Color.black.opacity(0.08)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+        }
+    }
+
+    /// Güneş konumu anotasyonu — gölgenin tam tersi yönde, yüksek kontrastlı ve 3D ışık huzmeli tasarım.
+    @MapContentBuilder
+    private var sunAnnotation: some MapContent {
+        if let sunPos = viewModel.sunPosition {
+            Annotation("Güneş", coordinate: sunPos, anchor: .center) {
+                ZStack {
+                    // Dış ışık halesi (Geniş parlama / Sunburst aura)
+                    Circle()
+                        .fill(
+                            RadialGradient(
+                                colors: [
+                                    Color.yellow.opacity(0.45),
+                                    Color.orange.opacity(0.20),
+                                    Color.clear
+                                ],
+                                center: .center,
+                                startRadius: 8,
+                                endRadius: 28
+                            )
+                        )
+                        .frame(width: 56, height: 56)
+
+                    // Orta parlama çemberi
+                    Circle()
+                        .stroke(Color.yellow.opacity(0.65), lineWidth: 1.5)
+                        .frame(width: 36, height: 36)
+
+                    // Güneş ikonu ve arka plan kontrast diski
+                    Circle()
+                        .fill(
+                            LinearGradient(
+                                colors: [Color.yellow, Color.orange, Color.red.opacity(0.85)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 26, height: 26)
+                        .shadow(color: .black.opacity(0.4), radius: 4, y: 1.5)
+
+                    Image(systemName: "sun.max.fill")
+                        .font(.system(size: 16, weight: .black))
+                        .foregroundStyle(.white)
+                        .shadow(color: .yellow, radius: 4)
+                }
+            }
+        }
+    }
+
+    /// TKGM parsel sınır poligonu — içi hafif kırmızı şeffaf, kenarı kalın kırmızı.
+    @MapContentBuilder
+    private var parcelBoundaryOverlay: some MapContent {
+        if let boundary = viewModel.parcelBoundary, boundary.count >= 3 {
+            MapPolygon(coordinates: boundary)
+                .foregroundStyle(Color.red.opacity(0.12))
+                .stroke(Color.red, lineWidth: 4.0)
+        }
+    }
+
+    @MapContentBuilder
+    private var budgetFilterAnnotations: some MapContent {
+        if viewModel.budgetFilterEnabled {
+            ForEach(viewModel.budgetMarkers) { marker in
+                Annotation(marker.districtName, coordinate: marker.coordinate) {
+                    VStack(spacing: 2) {
+                        Text("\(Int(marker.housePricePerM2 / 1000))B ₺")
+                            .font(.caption2.bold())
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 3)
+                            .background(Color("SuccessGreen").opacity(0.9), in: Capsule())
+                            .foregroundStyle(.white)
+                        Text(marker.districtName)
+                            .font(.system(size: 9, weight: .semibold))
+                            .padding(.horizontal, 4)
+                            .padding(.vertical, 2)
+                            .background(.ultraThinMaterial, in: Capsule())
+                    }
+                }
+            }
+        }
+    }
+
     @MapContentBuilder
     private var selectionMarker: some MapContent {
-        if viewModel.selectedVillage != nil, viewModel.pins.isEmpty {
+        if (viewModel.hasActiveSelection || viewModel.selectedVillage != nil), viewModel.pins.isEmpty {
             Annotation("Seçili", coordinate: viewModel.lastTappedCoordinate, anchor: .bottom) {
-                Image(systemName: "mappin.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(Color("AccentOrange"))
-                    .shadow(radius: 2)
+                Target3DSelectorView(
+                    title: viewModel.selectionParcelOrTitle,
+                    isSelected: true,
+                    category: viewModel.selectedCategory
+                )
+                .onTapGesture {
+                    presentInfoSheet()
+                }
+            }
+        }
+    }
+
+    @MapContentBuilder
+    private var pinAnnotations: some MapContent {
+        ForEach(viewModel.pins) { pin in
+            Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
+                Target3DSelectorView(
+                    title: pin.title,
+                    isSelected: true,
+                    category: viewModel.selectedCategory
+                )
+                .onTapGesture {
+                    viewModel.selectPin(pin)
+                    presentInfoSheet()
+                }
             }
         }
     }
@@ -312,8 +638,32 @@ struct MapRadarView: View {
     private var faultOverlays: some MapContent {
         if viewModel.activeOverlays.contains(.faultLines) {
             ForEach(viewModel.faultLines.filter(\.isActiveFault)) { fault in
+                // 1. Deprem Tehlike Koridoru (Yarı Saydam Kırmızı Parlama)
                 MapPolyline(coordinates: [fault.startCoordinate, fault.endCoordinate])
-                    .stroke(Color("DangerRed").opacity(0.85), lineWidth: 3)
+                    .stroke(Color.red.opacity(0.22), lineWidth: 10)
+
+                // 2. Ana Diri Fay Kırık Çizgisi
+                MapPolyline(coordinates: [fault.startCoordinate, fault.endCoordinate])
+                    .stroke(Color("DangerRed"), lineWidth: 3.5)
+
+                // 3. MTA Diri Fay Rozeti (Orta Noktada)
+                Annotation(fault.name, coordinate: fault.midCoordinate) {
+                    HStack(spacing: 3) {
+                        Image(systemName: "waveform.path.ecg")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.white)
+                        Text(fault.name)
+                            .font(.system(size: 8, weight: .bold))
+                            .foregroundStyle(.white)
+                        Text("(M\(fault.magnitude))")
+                            .font(.system(size: 7, weight: .heavy))
+                            .foregroundStyle(.yellow)
+                    }
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 2.5)
+                    .background(Color.red.opacity(0.85), in: Capsule())
+                    .shadow(color: .black.opacity(0.4), radius: 3)
+                }
             }
         }
     }
@@ -321,43 +671,56 @@ struct MapRadarView: View {
     @MapContentBuilder
     private var highVoltageOverlays: some MapContent {
         if viewModel.activeOverlays.contains(.highVoltageLines) {
+            // 1. İletim Emniyet Koridoru (Geniş Parlama Bandı)
             ForEach(viewModel.highVoltageLines) { line in
                 MapPolyline(coordinates: [line.startCoordinate, line.endCoordinate])
-                    .stroke(Color.yellow.opacity(0.9), lineWidth: 2.5)
+                    .stroke(Color.orange.opacity(0.18), lineWidth: 14)
+                MapPolyline(coordinates: [line.startCoordinate, line.endCoordinate])
+                    .stroke(Color.yellow.opacity(0.95), lineWidth: 3.5)
             }
+            // 2. İletim Direkleri ve Trafo Geçişleri (Detaylı kV Rozetleri)
             ForEach(viewModel.highVoltageCrossings) { crossing in
                 Annotation(crossing.name, coordinate: crossing.coordinate) {
-                    Image(systemName: "bolt.horizontal.circle.fill")
-                        .font(.caption)
-                        .foregroundStyle(.yellow)
-                        .padding(4)
-                        .background(.ultraThinMaterial, in: Circle())
+                    HStack(spacing: 3) {
+                        Image(systemName: "bolt.fill")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.yellow)
+                        Text(crossing.name.contains("380") ? "380 kV" : "154 kV")
+                            .font(.system(size: 8, weight: .heavy))
+                            .foregroundStyle(.white)
+                    }
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 2.5)
+                    .background(Color.black.opacity(0.75), in: Capsule())
+                    .overlay(Capsule().stroke(Color.yellow, lineWidth: 1))
+                    .shadow(color: .yellow.opacity(0.5), radius: 3)
                 }
             }
         }
     }
 
     @MapContentBuilder
-    private var pinAnnotations: some MapContent {
-        ForEach(viewModel.pins) { pin in
-            Annotation(pin.title, coordinate: pin.coordinate, anchor: .bottom) {
-                PinView(pin: pin)
-                    .onTapGesture {
-                        viewModel.selectPin(pin)
-                        presentInfoSheet()
+    private var waterBasinOverlays: some MapContent {
+        if viewModel.activeOverlays.contains(.waterBasins) {
+            // 1. Dere Yatakları ve Taşkın Hatları (Vurgulu Camgöbeği Akış Aksı)
+            ForEach(DSIWaterBasinService.streamBeds) { stream in
+                MapPolyline(coordinates: [stream.startCoordinate, stream.endCoordinate])
+                    .stroke(Color.cyan.opacity(0.85), lineWidth: 4)
+                Annotation(stream.name, coordinate: stream.startCoordinate) {
+                    HStack(spacing: 2) {
+                        Image(systemName: "water.waves")
+                            .font(.system(size: 9))
+                            .foregroundStyle(.white)
+                        Text("Dere Yatağı (50m)")
+                            .font(.system(size: 8, weight: .bold))
+                            .foregroundStyle(.white)
                     }
+                    .padding(.horizontal, 4)
+                    .padding(.vertical, 2)
+                    .background(Color.cyan.opacity(0.8), in: Capsule())
+                }
             }
         }
-    }
-
-    private func tapSelectGesture(proxy: MapProxy) -> some Gesture {
-        SpatialTapGesture()
-            .onEnded { value in
-                AdMobService.shared.recordUserInteraction()
-                guard let coordinate = proxy.convert(value.location, from: .local) else { return }
-                viewModel.addPin(at: coordinate)
-                presentInfoSheet()
-            }
     }
 
     @ViewBuilder
@@ -375,25 +738,82 @@ struct MapRadarView: View {
         }
     }
 
+    // MARK: - Harita Kontrolleri (Katman Araç Çubuğu ve Konum Butonu)
+
     private var mapControls: some View {
-        HStack {
+        HStack(alignment: .bottom) {
             MapLayerToolbar(
                 activeOverlays: $viewModel.activeOverlays,
-                mapBaseStyle: $viewModel.mapBaseStyle
+                mapBaseStyle: $viewModel.mapBaseStyle,
+                budgetFilterEnabled: Binding(
+                    get: { viewModel.budgetFilterEnabled },
+                    set: { viewModel.setBudgetFilter(enabled: $0) }
+                ),
+                budgetThresholdPerM2: Binding(
+                    get: { viewModel.budgetThresholdPerM2 },
+                    set: { viewModel.setBudgetFilter(enabled: viewModel.budgetFilterEnabled, threshold: $0) }
+                )
             )
-            Spacer()
-            Button {
-                Task { await viewModel.recenterToUser() }
-            } label: {
-                Image(systemName: viewModel.isFollowingUser ? "location.fill" : "location")
-                    .font(.title3)
-                    .foregroundStyle(Color("AccentOrange"))
-                    .padding(12)
-                    .background(.ultraThinMaterial, in: Circle())
-                    .shadow(radius: 2)
+
+            Spacer(minLength: 0)
+
+            // Sağ alt: Güneş / Gölge Çubuğu Açma Butonu ve Konumuma Dön Butonu
+            VStack(alignment: .trailing, spacing: 10) {
+                Button {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                        isShadowPanelExpanded.toggle()
+                        if isShadowPanelExpanded {
+                            viewModel.updateShadow(hour: viewModel.shadowHour)
+                        }
+                    }
+                } label: {
+                    Image(systemName: isShadowPanelExpanded ? "sun.max.fill" : "sun.max")
+                        .font(.title3)
+                        .foregroundStyle(Color("AccentOrange"))
+                        .padding(12)
+                        .background(.ultraThinMaterial, in: Circle())
+                        .shadow(radius: 2)
+                }
+                .accessibilityLabel("Gölge Analizini Aç/Kapat")
+
+                Button {
+                    Task { await viewModel.recenterToUser() }
+                } label: {
+                    Image(systemName: viewModel.isFollowingUser ? "location.fill" : "location")
+                        .font(.title3)
+                        .foregroundStyle(Color("AccentOrange"))
+                        .padding(12)
+                        .background(.ultraThinMaterial, in: Circle())
+                        .shadow(radius: 2)
+                }
+                .accessibilityLabel("Konumuma dön")
+                .accessibilityIdentifier("explore.recenter")
             }
-            .accessibilityLabel("Konumuma dön")
         }
+        .frame(maxWidth: .infinity, alignment: .bottomTrailing)
+    }
+
+
+    /// İlk keşif: GPS konumu; yoksa nazik uyarı (Kadıköy / sabit şehir yok).
+    private func runFirstDiscoverTour() async {
+        await viewModel.startLocationTracking()
+        for _ in 0..<8 {
+            if viewModel.userOverrideActive {
+                hasCompletedDiscoverTour = true
+                return
+            }
+            if await viewModel.recenterToUserIfAvailable() {
+                presentInfoSheet()
+                hasCompletedDiscoverTour = true
+                return
+            }
+            try? await Task.sleep(nanoseconds: 350_000_000)
+        }
+        if viewModel.userOverrideActive {
+            hasCompletedDiscoverTour = true
+            return
+        }
+        showLocationTourPrompt = true
     }
 
     private func yieldBandColor(_ yieldPercent: Double) -> Color {
@@ -402,67 +822,115 @@ struct MapRadarView: View {
 
     @ViewBuilder
     private var addressSearchBar: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        ZStack(alignment: .bottom) {
+            // Sonuçlar TextField’ın ÜSTÜNDE float — alanın boyu değişmesin, klavye/odak kaçmasın.
+            if !addressSearch.hits.isEmpty {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(addressSearch.hits) { hit in
+                            Button {
+                                isSearchFocused = false
+                                Task { await openHit(hit) }
+                            } label: {
+                                // Konum ayırıcı her zaman başlıkta — ikincil renk/contrast sorununa bağlı kör seçim olmasın.
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(hit.title)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(.primary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .multilineTextAlignment(.leading)
+                                    Text(hit.listLocationLabel)
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(Color("AccentOrange"))
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .lineLimit(2)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 10)
+                                .contentShape(Rectangle())
+                                .accessibilityLabel("\(hit.title), \(hit.listLocationLabel)")
+                            }
+                            .buttonStyle(.plain)
+                            if hit.id != addressSearch.hits.last?.id {
+                                Divider().padding(.leading, 12)
+                            }
+                        }
+                    }
+                }
+                .frame(maxHeight: 320)
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Color.primary.opacity(0.06), lineWidth: 1)
+                )
+                .shadow(color: .black.opacity(0.12), radius: 8, y: 2)
+                .clipped()
+                .padding(.bottom, 56)
+                .allowsHitTesting(true)
+            }
+
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(.secondary)
-                TextField("Adres / mahalle ara", text: $searchText)
-                    .textInputAutocapitalization(.words)
-                    .disableAutocorrection(true)
+                TextField("Mahalle, ilçe veya sokak ara", text: $searchText)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled(true)
+                    .focused($isSearchFocused)
+                    .accessibilityIdentifier("explore.search")
                     .onChange(of: searchText) { _, newValue in
-                        addressSearch.update(query: newValue)
+                        addressSearch.update(query: newValue, region: viewModel.region)
+                    }
+                    .onChange(of: isSearchFocused) { _, focused in
+                        addressSearch.isEditing = focused
                     }
                     .onSubmit {
+                        isSearchFocused = false
                         Task { await searchAndOpenFirstMatch() }
                     }
                 if !searchText.isEmpty {
                     Button {
-                        searchText = ""
-                        addressSearch.clear()
+                        dismissAddressSearch()
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Aramayı temizle")
                 }
             }
             .padding(12)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+        }
+    }
 
-            if !addressSearch.completions.isEmpty {
-                VStack(spacing: 0) {
-                    ForEach(addressSearch.completions.prefix(6), id: \.self) { completion in
-                        Button {
-                            Task { await openCompletion(completion) }
-                        } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(completion.title)
-                                    .font(.caption.bold())
-                                    .foregroundStyle(.primary)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                if !completion.subtitle.isEmpty {
-                                    Text(completion.subtitle)
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                            }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 8)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
-            }
+    private func dismissAddressSearch() {
+        searchText = ""
+        addressSearch.clear()
+        isSearchFocused = false
+    }
+
+    private func openHit(_ hit: AddressSearchHit) async {
+        if let coordinate = hit.coordinate {
+            searchText = hit.title
+            addressSearch.clear()
+            await viewModel.handlePendingCoordinate(coordinate)
+            presentInfoSheet()
+            return
+        }
+        if case .mapKit(let completion) = hit.source {
+            await openCompletion(completion)
         }
     }
 
     private func openCompletion(_ completion: MKLocalSearchCompletion) async {
         let request = MKLocalSearch.Request(completion: completion)
+        request.region = viewModel.region
+        request.resultTypes = [.address, .pointOfInterest]
         do {
             let response = try await MKLocalSearch(request: request).start()
-            if let coordinate = response.mapItems.first?.placemark.coordinate {
+            if let item = preferredMapItem(in: response.mapItems),
+               let coordinate = optionalCoordinate(of: item) {
                 searchText = completion.title
                 addressSearch.clear()
                 await viewModel.handlePendingCoordinate(coordinate)
@@ -476,53 +944,193 @@ struct MapRadarView: View {
     private func searchAndOpenFirstMatch() async {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return }
-        let request = MKLocalSearch.Request()
-        request.naturalLanguageQuery = query
-        request.resultTypes = .address
+
+        if let first = addressSearch.hits.first {
+            await openHit(first)
+            return
+        }
+
+        let local = AddressSearchService.localHits(matching: query, limit: 1)
+        if let hit = local.first, let coordinate = hit.coordinate {
+            addressSearch.clear()
+            await viewModel.handlePendingCoordinate(coordinate)
+            presentInfoSheet()
+            return
+        }
+
+        for variant in AddressSearchService.expandedNaturalLanguageQueries(for: query) {
+            let request = MKLocalSearch.Request()
+            request.naturalLanguageQuery = variant
+            request.resultTypes = [.address, .pointOfInterest]
+            request.region = AddressSearchService.turkeyRegion
+            do {
+                let response = try await MKLocalSearch(request: request).start()
+                if let item = preferredMapItem(in: response.mapItems),
+                   let coordinate = optionalCoordinate(of: item) {
+                    addressSearch.clear()
+                    await viewModel.handlePendingCoordinate(coordinate)
+                    presentInfoSheet()
+                    return
+                }
+            } catch {
+                continue
+            }
+        }
+
+        // Son çare: geocoder
         do {
-            let response = try await MKLocalSearch(request: request).start()
-            if let coordinate = response.mapItems.first?.placemark.coordinate {
+            let marks = try await geocodeTurkey(query)
+            if let coordinate = marks.first?.location?.coordinate {
                 addressSearch.clear()
                 await viewModel.handlePendingCoordinate(coordinate)
                 presentInfoSheet()
+                return
             }
-        } catch {
-            viewModel.errorMessage = "Adres aranamadı."
+        } catch {}
+
+        viewModel.errorMessage = "Adres veya mahalle bulunamadı. İlçe adı ekleyerek tekrar deneyin."
+    }
+
+    private func geocodeTurkey(_ query: String) async throws -> [CLPlacemark] {
+        let geocoder = CLGeocoder()
+        return try await withCheckedThrowingContinuation { continuation in
+            geocoder.geocodeAddressString("\(query), Türkiye") { marks, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume(returning: marks ?? [])
+                }
+            }
         }
+    }
+
+    private func preferredMapItem(in items: [MKMapItem]) -> MKMapItem? {
+        let turkeyHints = ["türkiye", "turkey", "tr"]
+        let turkish = items.first { item in
+            let blob = [
+                item.placemark.country,
+                item.placemark.countryCode,
+                item.placemark.locality,
+                item.placemark.administrativeArea,
+                item.name
+            ]
+            .compactMap { $0?.lowercased() }
+            .joined(separator: " ")
+            return turkeyHints.contains(where: { blob.contains($0) })
+                || item.placemark.countryCode?.uppercased() == "TR"
+        }
+        return turkish ?? items.first
+    }
+
+    private func optionalCoordinate(of item: MKMapItem) -> CLLocationCoordinate2D? {
+        let c = item.placemark.coordinate
+        guard CLLocationCoordinate2DIsValid(c) else { return nil }
+        return c
     }
 }
 
 @MainActor
 private final class AddressSearchModel: NSObject, ObservableObject, MKLocalSearchCompleterDelegate {
-    @Published var completions: [MKLocalSearchCompletion] = []
+    @Published var hits: [AddressSearchHit] = []
+
+    var isActive: Bool { !hits.isEmpty || isEditing }
+
+    /// TextField odaktayken kontroller soluklaşsın; sonuç gelmese de.
+    var isEditing = false
 
     private let completer = MKLocalSearchCompleter()
+    private var mapKitBuffer: [MKLocalSearchCompletion] = []
+    private var lastQuery = ""
+    private var rebuildGeneration = 0
 
     override init() {
         super.init()
         completer.delegate = self
-        completer.resultTypes = .address
+        // Adres + sokak tamamlayıcı; POI ile karışmasın diye adres öncelikli.
+        completer.resultTypes = [.address, .pointOfInterest]
+        completer.region = AddressSearchService.turkeyRegion
+        SettlementReferenceStore.preloadSearchIndex()
     }
 
-    func update(query: String) {
+    func update(query: String, region: MKCoordinateRegion) {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        lastQuery = text
         if text.count < 2 {
-            completions = []
+            hits = []
+            mapKitBuffer = []
+            completer.queryFragment = ""
             return
         }
+
+        // Sokak/adres yazımında görünür bölgeye yanlı; genel mahalle aramasında Türkiye.
+        if AddressSearchService.looksLikeStreetQuery(text) {
+            completer.region = region
+            completer.resultTypes = [.address]
+        } else {
+            let span = max(region.span.latitudeDelta, region.span.longitudeDelta)
+            completer.region = span < 6 ? region : AddressSearchService.turkeyRegion
+            completer.resultTypes = [.address, .pointOfInterest]
+        }
         completer.queryFragment = text
+
+        scheduleRebuild()
     }
 
     func clear() {
-        completions = []
+        hits = []
+        mapKitBuffer = []
+        lastQuery = ""
+        isEditing = false
+        completer.queryFragment = ""
+        rebuildGeneration += 1
     }
 
     func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
-        completions = completer.results
+        mapKitBuffer = completer.results
+        scheduleRebuild()
     }
 
     func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {
-        completions = []
+        mapKitBuffer = []
+        scheduleRebuild()
+    }
+
+    private func scheduleRebuild() {
+        rebuildGeneration += 1
+        let generation = rebuildGeneration
+        let query = lastQuery
+        let mapKitSnapshot = mapKitBuffer
+        guard query.count >= 2 else {
+            hits = []
+            return
+        }
+
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 80_000_000)
+            guard generation == rebuildGeneration, lastQuery == query else { return }
+
+            // Yerel tarama ana thread dışında — yazmayı kilitlemesin.
+            var local = await Task.detached(priority: .userInitiated) {
+                AddressSearchService.localHits(matching: query, limit: 40)
+            }.value
+
+            // İndeks ilk açılışta henüz hazır değilse bekle ve tekrar dene.
+            if local.isEmpty {
+                SettlementReferenceStore.preloadSearchIndex()
+                for _ in 0..<8 {
+                    try? await Task.sleep(nanoseconds: 250_000_000)
+                    guard generation == rebuildGeneration, lastQuery == query else { return }
+                    local = await Task.detached(priority: .userInitiated) {
+                        AddressSearchService.localHits(matching: query, limit: 40)
+                    }.value
+                    if !local.isEmpty { break }
+                }
+            }
+
+            guard generation == rebuildGeneration, lastQuery == query else { return }
+            let mapKit = AddressSearchService.rankedMapKitHits(from: mapKitSnapshot, query: query, limit: 10)
+            hits = AddressSearchService.merge(local: local, mapKit: mapKit, query: query, limit: 40)
+        }
     }
 }
 
@@ -530,6 +1138,8 @@ private func resolvedMapStyle(for base: MapBaseStyle) -> MapStyle {
     switch base {
     case .standard:
         .standard(elevation: .realistic)
+    case .terrain:
+        .hybrid(elevation: .realistic, pointsOfInterest: .excludingAll, showsTraffic: false)
     case .satellite:
         .imagery(elevation: .realistic)
     case .hybrid:
@@ -538,21 +1148,15 @@ private func resolvedMapStyle(for base: MapBaseStyle) -> MapStyle {
 }
 
 /// Harita pin görünümü.
+/// Harita pin görünümü — 3D hedef seçici tasarımı.
 struct PinView: View {
     let pin: MapPin
 
     var body: some View {
-        VStack(spacing: 2) {
-            Image(systemName: "mappin.circle.fill")
-                .font(.title)
-                .foregroundStyle(Color("AccentOrange"))
-                .shadow(radius: 2)
-            Text(pin.title)
-                .font(.caption2.bold())
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(.ultraThinMaterial, in: Capsule())
-        }
+        Target3DSelectorView(
+            title: pin.title,
+            isSelected: true
+        )
     }
 }
 

@@ -31,4 +31,12 @@ enum RewardedUnlockStatus {
         }
         return "\(max(secs, 1)) sn"
     }
+
+    static func recordUnlock(at date: Date = Date()) {
+        UserDefaults.standard.set(date.timeIntervalSince1970, forKey: Constants.lastUnlockTimestampKey)
+    }
+
+    static func clear() {
+        UserDefaults.standard.removeObject(forKey: Constants.lastUnlockTimestampKey)
+    }
 }

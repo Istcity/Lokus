@@ -147,12 +147,23 @@ enum PriceEngine {
             )
         )?.housePricePerM2
 
-        let marketFloor = MarketPremiumStore.effectiveHouseFloor(
-            districtId: district.apiId,
-            settlementName: settlementName,
-            provincePlate: province.plateNumber,
-            tcmbHousePerM2: tcmbFloor
-        )
+        let marketFloor: Double
+        if isSettlementNeighborhood {
+            marketFloor = MarketPremiumStore.effectiveHouseFloor(
+                districtId: district.apiId,
+                settlementName: settlementName,
+                provincePlate: province.plateNumber,
+                tcmbHousePerM2: tcmbFloor
+            )
+        } else {
+            // Kırsal köyler için kentsel ilçe tabanı dayatılmaz; kırsal ölçekli taban uygulanır.
+            marketFloor = (MarketPremiumStore.effectiveHouseFloor(
+                districtId: district.apiId,
+                settlementName: settlementName,
+                provincePlate: province.plateNumber,
+                tcmbHousePerM2: tcmbFloor
+            ) * 0.42)
+        }
         if marketFloor > 0 {
             house = max(house, marketFloor)
         }
@@ -346,8 +357,12 @@ enum PriceEngine {
             let isOfficial = tcmb.isInterpolated != true
             var tcmbWeight = rayic != nil ? 0.22 : (isOfficial ? 0.28 : 0.20)
             var tierWeight = rayic != nil ? 0.34 : 0.45
-            var adjustedTier = max(tierPrice, round(tcmb.housePricePerM2 / 500) * 500)
-            if let districtMarketFloor {
+            // Prestij < 1.0 olan ilçelerde TCMB il ortalamasının altına inebilsin.
+            var adjustedTier = tierPrice
+            if premium >= 1.0 {
+                adjustedTier = max(adjustedTier, round(tcmb.housePricePerM2 / 500) * 500)
+            }
+            if let districtMarketFloor, premium >= 1.0 {
                 adjustedTier = max(adjustedTier, round(districtMarketFloor / 500) * 500)
             }
 
@@ -510,10 +525,17 @@ enum PriceEngine {
             let label = settlementRef.usedNearestFallback
                 ? "3 yerleşim ref. ort. — resmi endeks (yakın: \(names))"
                 : "3 yerleşim ref. ort. — resmi endeks (\(names))"
-            // Prestij bölgelerinde komşu ortalaması fiyatı aşağı çekmesin.
-            let compsValue = hasMarketPremium
-                ? max(settlementRef.housePricePerM2, marketFloor)
-                : max(settlementRef.housePricePerM2, tcmb?.housePricePerM2 ?? 0)
+            // Prestij bölgelerinde komşu ortalaması fiyatı aşağı çekmesin;
+            // uygun fiyatlı bölgelerde TCMB il tabanı zorlanmasın.
+            let compsValue: Double = {
+                if hasMarketPremium {
+                    return max(settlementRef.housePricePerM2, marketFloor)
+                }
+                if premium < 1.0 {
+                    return settlementRef.housePricePerM2
+                }
+                return max(settlementRef.housePricePerM2, (tcmb?.housePricePerM2 ?? 0) * 0.85)
+            }()
             let compsWeight: Double = hasMarketPremium ? 0.18 : 0.52
             sources.append(
                 PriceReferenceSource(
@@ -546,9 +568,9 @@ enum PriceEngine {
         isNeighborhood: Bool,
         anchor: DistrictPriceAnchor?
     ) -> Double {
-        if let anchor { return anchor.landRatio }
-        if !isNeighborhood { return 0.38 }
-        return (district.neighborhoodCount ?? 0) >= 5 ? 0.55 : 0.45
+        if let anchor, isNeighborhood { return anchor.landRatio }
+        if !isNeighborhood { return 0.25 }
+        return (district.neighborhoodCount ?? 0) >= 5 ? 0.60 : 0.45
     }
 
     private static func settlementAdjustment(
@@ -559,39 +581,62 @@ enum PriceEngine {
     ) -> Double {
         var factor = 1.0
         if let population {
-            if population > 25_000 { factor += 0.04 }
-            else if population < 1_000 { factor -= 0.05 }
+            if population > 25_000 { factor += 0.08 }
+            else if population < 1_000 { factor -= 0.12 }
         }
-        if !isNeighborhood { factor -= 0.06 }
-        if (district.neighborhoodCount ?? 0) >= 10 { factor += 0.02 }
+        
+        // Kırsal köy / dış çeper ayrımı:
+        if !isNeighborhood {
+            factor *= 0.42 // Kırsal köy, ilçe merkezinin ~%42'si seviyesine iner
+        } else {
+            factor *= 1.15 // Kentsel mahalle katsayısı
+        }
 
         if let premium = premiumNeighborhoodFactor(settlementName: settlementName, district: district) {
             factor *= premium
         }
 
-        return min(max(factor, 0.92), 1.40)
+        return min(max(factor, 0.28), 3.40)
     }
 
     private static func premiumNeighborhoodFactor(settlementName: String, district: DistrictIndex) -> Double? {
-        // Mutlak mahalle referansı varsa göreli boost'a gerek yok (ölçekli floor zaten uygulanır).
         if MarketPremiumStore.hasNeighborhoodReference(settlementName: settlementName) {
             return nil
         }
 
         let key = GeoUtils.normalize(settlementName)
         let namedBoosts: [String: Double] = [
-            "bebek": 1.28, "etiler": 1.24, "ortakoy": 1.14, "nisantasi": 1.26,
-            "mecidiyekoy": 1.08, "moda": 1.14, "fenerbahce": 1.16, "caddebostan": 1.16,
-            "suadiye": 1.12, "yesilkoy": 1.10, "florya": 1.08, "kizilay": 1.10,
-            "cankaya": 1.08, "konak": 1.08, "alsancak": 1.14, "konyaalti": 1.10,
-            "alacati": 1.22, "yalikavak": 1.22, "turkbuku": 1.24, "istinye": 1.20,
+            // İstanbul — Boğaz & A+ Prestij Hatları
+            "bebek": 2.45, "bebekmah": 2.45, "etiler": 1.95, "nisantasi": 1.90,
+            "tesvikiye": 1.85, "macka": 1.75, "ulus": 1.70, "ortakoy": 1.55,
+            "yenikoy": 2.25, "tarabya": 2.10, "istinye": 2.05, "emirgan": 1.95,
+            "kandilli": 1.90, "cengelkoy": 1.75, "kuzguncuk": 1.80, "anadoluhisari": 1.70,
+            "kurucesme": 2.35, "arnavutkoy": 1.95, "balmumcu": 1.45, "levent": 1.65,
+            "maslak": 1.50, "gokturk": 1.55, "kemerburgaz": 1.50, "zekeriyakoy": 1.60,
+            "caddebostan": 1.75, "fenerbahce": 1.75, "suadiye": 1.65, "moda": 1.60,
+            "goztepe": 1.35, "kozyatagi": 1.30, "bostanci": 1.30, "acibadem": 1.35,
+            "florya": 1.65, "yesilkoy": 1.60, "yesilyurt": 1.55, "atakoy": 1.45,
+            // Bodrum / Muğla
+            "turkbuku": 2.60, "golturkbuku": 2.60, "yalikavak": 2.40, "cennetkoyu": 2.80,
+            "bitez": 1.80, "torba": 1.75, "gundogan": 1.85, "gumusluk": 1.65,
+            "ortakent": 1.60, "bodrummerkez": 1.70, "kalkan": 2.15, "kas": 1.90,
+            // İzmir / Çeşme / Urla
+            "alacati": 2.30, "ilica": 2.10, "cesmemerkez": 1.95, "dalyan": 2.00,
+            "urla": 1.65, "iskele": 1.85, "kekliktepe": 2.10, "guzelbahce": 1.60,
+            "alsancak": 1.65, "mavisehir": 1.60, "bostanli": 1.50, "karsiyaka": 1.40,
+            // Ankara
+            "cankaya": 1.45, "gaziosmanpasa": 1.55, "oran": 1.45, "cayyolu": 1.50,
+            "umitkoy": 1.45, "beysukent": 1.55, "incek": 1.40, "bilkent": 1.60,
+            // Bursa / Antalya
+            "bademli": 1.65, "balat": 1.45, "mudanya": 1.30,
+            "konyaalti": 1.40, "lara": 1.45, "sirinyali": 1.55, "belek": 1.35,
         ]
         if let named = namedBoosts[key], named > 1.0 {
             return named
         }
 
-        if let anchor = anchor(for: district), anchor.sourceMultiplier >= 1.35 {
-            let tierBoost = 1.0 + min((anchor.sourceMultiplier - 1.0) * 0.28, 0.22)
+        if let anchor = anchor(for: district), anchor.sourceMultiplier >= 1.55 {
+            let tierBoost = 1.0 + min((anchor.sourceMultiplier - 1.0) * 0.40, 0.55)
             return tierBoost
         }
 

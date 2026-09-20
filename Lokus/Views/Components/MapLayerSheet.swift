@@ -7,10 +7,14 @@ import SwiftUI
 struct MapLayerToolbar: View {
     @Binding var activeOverlays: Set<MapOverlayType>
     @Binding var mapBaseStyle: MapBaseStyle
+    @Binding var budgetFilterEnabled: Bool
+    @Binding var budgetThresholdPerM2: Double
     @State private var showSheet = false
 
     private var badgeCount: Int {
-        activeOverlays.count + (mapBaseStyle == .standard ? 0 : 1)
+        activeOverlays.count
+            + (mapBaseStyle == .standard ? 0 : 1)
+            + (budgetFilterEnabled ? 1 : 0)
     }
 
     var body: some View {
@@ -39,7 +43,9 @@ struct MapLayerToolbar: View {
         .sheet(isPresented: $showSheet) {
             MapLayerSheet(
                 activeOverlays: $activeOverlays,
-                mapBaseStyle: $mapBaseStyle
+                mapBaseStyle: $mapBaseStyle,
+                budgetFilterEnabled: $budgetFilterEnabled,
+                budgetThresholdPerM2: $budgetThresholdPerM2
             )
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
@@ -50,6 +56,8 @@ struct MapLayerToolbar: View {
 struct MapLayerSheet: View {
     @Binding var activeOverlays: Set<MapOverlayType>
     @Binding var mapBaseStyle: MapBaseStyle
+    @Binding var budgetFilterEnabled: Bool
+    @Binding var budgetThresholdPerM2: Double
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -85,6 +93,39 @@ struct MapLayerSheet: View {
                                 Image(systemName: mapBaseStyle == style ? "checkmark.circle.fill" : "circle")
                                     .foregroundStyle(mapBaseStyle == style ? Color("AccentOrange") : Color.secondary.opacity(0.4))
                             }
+                        }
+                    }
+                }
+
+                Section("Bütçe filtresi") {
+                    Toggle(isOn: $budgetFilterEnabled) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Eşik altı ₺/m² vurgula")
+                                .font(.body.weight(.medium))
+                            Text("İlçe fiyat çapasına göre bütçenizin altındaki alanları yeşil rozetle gösterin.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .tint(Color("AccentOrange"))
+                    .accessibilityIdentifier("explore.budgetFilter.toggle")
+
+                    if budgetFilterEnabled {
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text("Eşik")
+                                Spacer()
+                                Text("\(Int(budgetThresholdPerM2).formatted()) ₺/m²")
+                                    .font(.caption.bold())
+                                    .foregroundStyle(Color("AccentOrange"))
+                            }
+                            Slider(
+                                value: $budgetThresholdPerM2,
+                                in: BudgetFilterStore.minThreshold...BudgetFilterStore.maxThreshold,
+                                step: 5_000
+                            )
+                            .tint(Color("AccentOrange"))
+                            .accessibilityIdentifier("explore.budgetFilter.slider")
                         }
                     }
                 }

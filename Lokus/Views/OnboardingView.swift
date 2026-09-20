@@ -2,108 +2,280 @@
 // Copyright (c) 2025 Sinan Nergiz — Lokus
 
 import SwiftUI
+import UserNotifications
+import CoreLocation
 
-/// İlk açılış 3 slaytlık tanıtım turu.
+/// Modern, interaktif ilk açılış özeti ve şeffaf izin yönetim sayfası.
 struct OnboardingView: View {
     @Binding var hasSeenOnboarding: Bool
-    @State private var page = 0
+    @State private var currentPage = 0
+    @State private var hasRequestedNotification = false
+    @State private var hasRequestedLocation = false
 
-    private let slides: [OnboardingSlide] = [
-        OnboardingSlide(
-            icon: "map.fill",
-            title: "Konum Analizi",
-            detail: "Haritaya dokunarak fiyat tahmini, imar, altyapı, deprem riski (fay + zemin) ve Lokus Skoru görün. İlk açılışta Kadıköy örneği otomatik yüklenir."
-        ),
-        OnboardingSlide(
-            icon: "square.3.layers.3d.top.filled",
-            title: "Harita Katmanları",
-            detail: "Parsel, imar, altyapı, fay hatları ve yüksek gerilim katmanlarını açıp kapatarak bölgeyi katman katman inceleyin."
-        ),
-        OnboardingSlide(
-            icon: "chart.bar.doc.horizontal",
-            title: "Piyasa & Fizibilite",
-            detail: "81 il piyasa panoraması, ROI hesaplayıcı, 50+ tapu terimi ve 16 resmi belge şablonu uygulama içinde hazır."
-        ),
-        OnboardingSlide(
-            icon: "checkmark.shield.fill",
-            title: "Veri Kaynakları",
-            detail: "TCMB, idari indeks, TKGM referansları ve gömülü veri setleri bir arada sunulur. Fiyatlar tahmindir; yatırım kararı için resmi kaynakları teyit edin."
-        ),
-    ]
+    private let totalPages = 4
 
     var body: some View {
-        VStack(spacing: 0) {
-            TabView(selection: $page) {
-                ForEach(Array(slides.enumerated()), id: \.offset) { index, slide in
-                    slidePage(slide)
-                        .tag(index)
-                }
-            }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .animation(.easeInOut, value: page)
+        ZStack {
+            Color(uiColor: .systemBackground)
+                .ignoresSafeArea()
 
-            HStack(spacing: 12) {
-                if page > 0 {
-                    Button("Geri") {
-                        withAnimation { page -= 1 }
+            VStack(spacing: 0) {
+                // Üst Bar: Logo ve Turu Atla Butonu
+                HStack {
+                    LokusBrandView(style: .compact)
+                    Spacer()
+                    Button("Turu Atla") {
+                        completeOnboarding()
                     }
-                    .buttonStyle(.bordered)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Color.primary.opacity(0.06), in: Capsule())
                 }
+                .padding(.horizontal, 20)
+                .padding(.top, 12)
 
-                Spacer()
+                // Slayt İçerikleri
+                TabView(selection: $currentPage) {
+                    // Sayfa 1: Konum Radarı & Değerleme
+                    featureSlide(
+                        icon: "map.fill",
+                        iconColor: Color("AccentOrange"),
+                        title: "Gayrimenkul Konum Radarı",
+                        description: "Haritada dilediğiniz parsele veya binaya dokunarak rayiç bedel, imar durumu, altyapı ve deprem riskini anında analiz edin.",
+                        highlight: "🎯 Tek dokunuşla nokta atışı analiz"
+                    )
+                    .tag(0)
 
-                Button(page == slides.count - 1 ? "Başla" : "İleri") {
-                    if page == slides.count - 1 {
-                        hasSeenOnboarding = true
-                    } else {
-                        withAnimation { page += 1 }
+                    // Sayfa 2: Solar Işık & Gölge
+                    featureSlide(
+                        icon: "sun.max.trianglebadge.exclamationmark.fill",
+                        iconColor: .orange,
+                        title: "Gerçekçi Güneş & Gölge Analizi",
+                        description: "Günün saatlerine ve Yaz (21 Haz) / Kış (21 Ara) dönencelerine göre yapının ne kadar güneş alacağını cihaz içinde simüle edin.",
+                        highlight: "❄️ Kışın evin gölgede kalma riskini test edin"
+                    )
+                    .tag(1)
+
+                    // Sayfa 3: Otomatik Tebrikler & Tapu Sözlüğü
+                    featureSlide(
+                        icon: "book.pages.fill",
+                        iconColor: .indigo,
+                        title: "Özel Günler & Tapu Sözlüğü",
+                        description: "Resmi ve dini bayram kutlamaları ile haftada 2 gün (Salı & Cuma 10:00) altın değerinde tapu ipuçları otomatik olarak cihazınıza gelsin.",
+                        highlight: "📖 İntifa, şufa, gabari, iskan terimleri cebinizde"
+                    )
+                    .tag(2)
+
+                    // Sayfa 4: İzinler (Apple Kılavuzlarına %100 Uygun)
+                    permissionsSlide
+                        .tag(3)
+                }
+                .tabViewStyle(.page(indexDisplayMode: .always))
+                .animation(.easeInOut(duration: 0.3), value: currentPage)
+
+                // Alt Navigasyon Butonları
+                HStack(spacing: 16) {
+                    if currentPage > 0 {
+                        Button {
+                            withAnimation { currentPage -= 1 }
+                        } label: {
+                            Image(systemName: "chevron.left")
+                                .font(.headline)
+                                .frame(width: 44, height: 44)
+                                .background(Color.primary.opacity(0.08), in: Circle())
+                                .foregroundStyle(.primary)
+                        }
+                    }
+
+                    Spacer()
+
+                    Button {
+                        if currentPage < totalPages - 1 {
+                            withAnimation { currentPage += 1 }
+                        } else {
+                            completeOnboarding()
+                        }
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text(currentPage == totalPages - 1 ? "Keşfetmeye Başla" : "Devam Et")
+                                .font(.headline)
+                            Image(systemName: "arrow.right")
+                                .font(.subheadline.bold())
+                        }
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 14)
+                        .background(Color("AccentOrange"), in: Capsule())
+                        .shadow(color: Color("AccentOrange").opacity(0.35), radius: 6, y: 3)
                     }
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Color("AccentOrange"))
+                .padding(.horizontal, 24)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 20)
         }
-        .background(Color("SurfaceWhite").ignoresSafeArea())
     }
 
-    private func slidePage(_ slide: OnboardingSlide) -> some View {
-        VStack(spacing: 28) {
+    private func featureSlide(
+        icon: String,
+        iconColor: Color,
+        title: String,
+        description: String,
+        highlight: String
+    ) -> some View {
+        VStack(spacing: 24) {
             Spacer()
 
-            LokusBrandView(style: .hero)
-                .padding(.bottom, 8)
+            ZStack {
+                Circle()
+                    .fill(iconColor.opacity(0.12))
+                    .frame(width: 110, height: 110)
 
-            Image(systemName: slide.icon)
-                .font(.system(size: 56))
-                .foregroundStyle(Color("AccentOrange"))
-                .symbolRenderingMode(.hierarchical)
+                Image(systemName: icon)
+                    .font(.system(size: 50))
+                    .foregroundStyle(iconColor)
+            }
 
             VStack(spacing: 12) {
-                Text(slide.title)
+                Text(title)
                     .font(.title2.bold())
                     .multilineTextAlignment(.center)
-                Text(slide.detail)
-                    .font(.body)
+                    .foregroundStyle(.primary)
+
+                Text(description)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
-                    .padding(.horizontal, 8)
+                    .lineSpacing(3)
+                    .padding(.horizontal, 16)
             }
+
+            Text(highlight)
+                .font(.caption.bold())
+                .foregroundStyle(iconColor)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(iconColor.opacity(0.1), in: Capsule())
 
             Spacer()
             Spacer()
         }
-        .padding(.horizontal, 28)
+        .padding(.horizontal, 20)
     }
-}
 
-private struct OnboardingSlide {
-    let icon: String
-    let title: String
-    let detail: String
-}
+    private var permissionsSlide: some View {
+        VStack(spacing: 20) {
+            Spacer()
 
-#Preview {
-    OnboardingView(hasSeenOnboarding: .constant(false))
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 54))
+                .foregroundStyle(Color("AccentOrange"))
+
+            VStack(spacing: 8) {
+                Text("Deneyiminizi Kişiselleştirin")
+                    .font(.title3.bold())
+                Text("En doğru konum analizleri ve otomatik tapu ipuçları için izinlerinizi onaylayın. İzin vermediğinizde hiçbir bildirim gitmez.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 16)
+            }
+
+            VStack(spacing: 12) {
+                // Bildirim İzni Butonu
+                Button {
+                    requestNotificationPermission()
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: hasRequestedNotification ? "bell.badge.fill" : "bell.fill")
+                            .font(.title3)
+                            .foregroundStyle(Color("AccentOrange"))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Bildirim İzni")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.primary)
+                            Text("Bayram kutlamaları & haftalık tapu ipuçları")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if hasRequestedNotification {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(Color("SuccessGreen"))
+                        } else {
+                            Text("İzin Ver")
+                                .font(.caption.bold())
+                                .foregroundStyle(Color("AccentOrange"))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(Color("AccentOrange").opacity(0.12), in: Capsule())
+                        }
+                    }
+                    .padding(12)
+                    .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+
+                // Konum İzni Butonu
+                Button {
+                    requestLocationPermission()
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "location.fill")
+                            .font(.title3)
+                            .foregroundStyle(Color("AccentOrange"))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Konum İzni")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.primary)
+                            Text("Yakınınızdaki parselleri ve bölge değerlerini görme")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if hasRequestedLocation {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(Color("SuccessGreen"))
+                        } else {
+                            Text("İzin Ver")
+                                .font(.caption.bold())
+                                .foregroundStyle(Color("AccentOrange"))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(Color("AccentOrange").opacity(0.12), in: Capsule())
+                        }
+                    }
+                    .padding(12)
+                    .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 20)
+
+            Spacer()
+            Spacer()
+        }
+    }
+
+    private func requestNotificationPermission() {
+        Task {
+            let center = UNUserNotificationCenter.current()
+            let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+            hasRequestedNotification = true
+            if granted {
+                await AutoCelebrationAndDictionaryNotificationService.shared.syncNotifications()
+            }
+        }
+    }
+
+    private func requestLocationPermission() {
+        let manager = CLLocationManager()
+        manager.requestWhenInUseAuthorization()
+        hasRequestedLocation = true
+    }
+
+    private func completeOnboarding() {
+        hasSeenOnboarding = true
+    }
 }

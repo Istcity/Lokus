@@ -1,0 +1,1853 @@
+{
+  "version": "2026.07-macro",
+  "lastUpdated": "2026-07-15",
+  "source": "Endeksa/Emlakjet Mayıs 2026 Konut Değer Raporu (il ort.), Endeksa yazlık Mayıs 2026 (Bodrum/Çeşme mahalle), Endeksa ilçe sayfaları Mayıs 2026 (Beşiktaş vb.); mid-stock soft floor ≈ medyanın altı — ultra-lüks zirve değil. TCMB Q1 2026 il tabanı; TÜİK TÜFE + USD/TRY makro ölçek.",
+  "notes": "housePerM2 = referencePeriod itibarıyla ortalama stok (mid-stock) referansı. Runtime: growth = 0.60·TCMB_oran + 0.25·TÜFE_oran + 0.15·USDTRY_oran; growth≥1; finalFloor = max(currentTCMB, referenceFloor×growth). listingSamples Soft anchor — tekil ilan URL’leri yok; yayınlanan endeks medyanları.",
+  "districtFloors": {
+    "1104": {
+      "districtName": "Seyhan",
+      "provinceName": "Adana",
+      "provincePlate": 1,
+      "housePerM2": 45000,
+      "source": "market-index-2026",
+      "referenceTCMB": 38369,
+      "referenceMultiple": 1.1728
+    },
+    "2033": {
+      "districtName": "Çukurova",
+      "provinceName": "Adana",
+      "provincePlate": 1,
+      "housePerM2": 48000,
+      "source": "market-index-2026",
+      "referenceTCMB": 38369,
+      "referenceMultiple": 1.251
+    },
+    "1354": {
+      "districtName": "Gölbaşı",
+      "provinceName": "Adıyaman",
+      "provincePlate": 2,
+      "housePerM2": 55000,
+      "source": "market-index-2026",
+      "referenceTCMB": 22743,
+      "referenceMultiple": 2.4183
+    },
+    "1922": {
+      "districtName": "Etimesgut",
+      "provinceName": "Ankara",
+      "provincePlate": 6,
+      "housePerM2": 52000,
+      "source": "market-index-2026",
+      "referenceTCMB": 44036,
+      "referenceMultiple": 1.1809
+    },
+    "1744": {
+      "districtName": "Gölbaşı",
+      "provinceName": "Ankara",
+      "provincePlate": 6,
+      "housePerM2": 55000,
+      "source": "market-index-2026",
+      "referenceTCMB": 44036,
+      "referenceMultiple": 1.249
+    },
+    "1745": {
+      "districtName": "Keçiören",
+      "provinceName": "Ankara",
+      "provincePlate": 6,
+      "housePerM2": 48000,
+      "source": "market-index-2026",
+      "referenceTCMB": 44036,
+      "referenceMultiple": 1.09
+    },
+    "1746": {
+      "districtName": "Mamak",
+      "provinceName": "Ankara",
+      "provincePlate": 6,
+      "housePerM2": 45000,
+      "source": "market-index-2026",
+      "referenceTCMB": 44036,
+      "referenceMultiple": 1.0219
+    },
+    "1747": {
+      "districtName": "Sincan",
+      "provinceName": "Ankara",
+      "provincePlate": 6,
+      "housePerM2": 44000,
+      "source": "market-index-2026",
+      "referenceTCMB": 44036,
+      "referenceMultiple": 0.9992
+    },
+    "1723": {
+      "districtName": "Yenimahalle",
+      "provinceName": "Ankara",
+      "provincePlate": 6,
+      "housePerM2": 52000,
+      "source": "market-index-2026",
+      "referenceTCMB": 44036,
+      "referenceMultiple": 1.1809
+    },
+    "1231": {
+      "districtName": "Çankaya",
+      "provinceName": "Ankara",
+      "provincePlate": 6,
+      "housePerM2": 75000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 44036,
+      "referenceMultiple": 1.7032
+    },
+    "1126": {
+      "districtName": "Alanya",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 65000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.1939
+    },
+    "1811": {
+      "districtName": "Demre",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 62000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.1388
+    },
+    "1333": {
+      "districtName": "Finike",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 58000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.0653
+    },
+    "1337": {
+      "districtName": "Gazipaşa",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 55000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.0102
+    },
+    "1451": {
+      "districtName": "Kaş",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 95000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.7449
+    },
+    "1959": {
+      "districtName": "Kemer",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 78000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.4327
+    },
+    "2038": {
+      "districtName": "Konyaaltı",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 82000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.5062
+    },
+    "1492": {
+      "districtName": "Kumluca",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 56000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.0286
+    },
+    "1512": {
+      "districtName": "Manavgat",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 58000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.0653
+    },
+    "2039": {
+      "districtName": "Muratpaşa",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 78000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.4327
+    },
+    "1616": {
+      "districtName": "Serik",
+      "provinceName": "Antalya",
+      "provincePlate": 7,
+      "housePerM2": 56000,
+      "source": "market-index-2026",
+      "referenceTCMB": 54443,
+      "referenceMultiple": 1.0286
+    },
+    "2000": {
+      "districtName": "Didim",
+      "provinceName": "Aydın",
+      "provincePlate": 9,
+      "housePerM2": 49000,
+      "source": "market-index-2026",
+      "referenceTCMB": 46081,
+      "referenceMultiple": 1.0633
+    },
+    "1497": {
+      "districtName": "Kuşadası",
+      "provinceName": "Aydın",
+      "provincePlate": 9,
+      "housePerM2": 52000,
+      "source": "market-index-2026",
+      "referenceTCMB": 46081,
+      "referenceMultiple": 1.1284
+    },
+    "1637": {
+      "districtName": "Söke",
+      "provinceName": "Aydın",
+      "provincePlate": 9,
+      "housePerM2": 47000,
+      "source": "market-index-2026",
+      "referenceTCMB": 46081,
+      "referenceMultiple": 1.0199
+    },
+    "1161": {
+      "districtName": "Ayvalık",
+      "provinceName": "Balıkesir",
+      "provincePlate": 10,
+      "housePerM2": 62000,
+      "source": "market-index-2026",
+      "referenceTCMB": 45904,
+      "referenceMultiple": 1.3506
+    },
+    "1171": {
+      "districtName": "Bandırma",
+      "provinceName": "Balıkesir",
+      "provincePlate": 10,
+      "housePerM2": 46000,
+      "source": "market-index-2026",
+      "referenceTCMB": 45904,
+      "referenceMultiple": 1.0021
+    },
+    "1216": {
+      "districtName": "Burhaniye",
+      "provinceName": "Balıkesir",
+      "provincePlate": 10,
+      "housePerM2": 46000,
+      "source": "market-index-2026",
+      "referenceTCMB": 45904,
+      "referenceMultiple": 1.0021
+    },
+    "1294": {
+      "districtName": "Edremit",
+      "provinceName": "Balıkesir",
+      "provincePlate": 10,
+      "housePerM2": 48000,
+      "source": "market-index-2026",
+      "referenceTCMB": 45904,
+      "referenceMultiple": 1.0457
+    },
+    "1310": {
+      "districtName": "Erdek",
+      "provinceName": "Balıkesir",
+      "provincePlate": 10,
+      "housePerM2": 48000,
+      "source": "market-index-2026",
+      "referenceTCMB": 45904,
+      "referenceMultiple": 1.0457
+    },
+    "1928": {
+      "districtName": "Gömeç",
+      "provinceName": "Balıkesir",
+      "provincePlate": 10,
+      "housePerM2": 52000,
+      "source": "market-index-2026",
+      "referenceTCMB": 45904,
+      "referenceMultiple": 1.1328
+    },
+    "1816": {
+      "districtName": "Kemer",
+      "provinceName": "Burdur",
+      "provincePlate": 15,
+      "housePerM2": 35000,
+      "source": "market-index-2026",
+      "referenceTCMB": 33962,
+      "referenceMultiple": 1.0306
+    },
+    "1343": {
+      "districtName": "Gemlik",
+      "provinceName": "Bursa",
+      "provincePlate": 16,
+      "housePerM2": 43000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39327,
+      "referenceMultiple": 1.0934
+    },
+    "1530": {
+      "districtName": "Mudanya",
+      "provinceName": "Bursa",
+      "provincePlate": 16,
+      "housePerM2": 52000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39327,
+      "referenceMultiple": 1.3222
+    },
+    "1829": {
+      "districtName": "Nilüfer",
+      "provinceName": "Bursa",
+      "provincePlate": 16,
+      "housePerM2": 55000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39327,
+      "referenceMultiple": 1.3985
+    },
+    "1832": {
+      "districtName": "Osmangazi",
+      "provinceName": "Bursa",
+      "provincePlate": 16,
+      "housePerM2": 45000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39327,
+      "referenceMultiple": 1.1443
+    },
+    "1725": {
+      "districtName": "Yenişehir",
+      "provinceName": "Bursa",
+      "provincePlate": 16,
+      "housePerM2": 42000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39327,
+      "referenceMultiple": 1.068
+    },
+    "2079": {
+      "districtName": "Merkezefendi",
+      "provinceName": "Denizli",
+      "provincePlate": 20,
+      "housePerM2": 40500,
+      "source": "market-index-2026",
+      "referenceTCMB": 40428,
+      "referenceMultiple": 1.0018
+    },
+    "1871": {
+      "districtName": "Pamukkale",
+      "provinceName": "Denizli",
+      "provincePlate": 20,
+      "housePerM2": 40500,
+      "source": "market-index-2026",
+      "referenceTCMB": 40428,
+      "referenceMultiple": 1.0018
+    },
+    "2043": {
+      "districtName": "Yenişehir",
+      "provinceName": "Diyarbakır",
+      "provincePlate": 21,
+      "housePerM2": 35000,
+      "source": "market-index-2026",
+      "referenceTCMB": 34277,
+      "referenceMultiple": 1.0211
+    },
+    "2046": {
+      "districtName": "Odunpazarı",
+      "provinceName": "Eskişehir",
+      "provincePlate": 26,
+      "housePerM2": 42000,
+      "source": "market-index-2026",
+      "referenceTCMB": 37465,
+      "referenceMultiple": 1.121
+    },
+    "2047": {
+      "districtName": "Tepebaşı",
+      "provinceName": "Eskişehir",
+      "provincePlate": 26,
+      "housePerM2": 40000,
+      "source": "market-index-2026",
+      "referenceTCMB": 37465,
+      "referenceMultiple": 1.0677
+    },
+    "1135": {
+      "districtName": "Anamur",
+      "provinceName": "Mersin",
+      "provincePlate": 33,
+      "housePerM2": 40000,
+      "source": "market-index-2026",
+      "referenceTCMB": 37068,
+      "referenceMultiple": 1.0791
+    },
+    "1311": {
+      "districtName": "Erdemli",
+      "provinceName": "Mersin",
+      "provincePlate": 33,
+      "housePerM2": 45000,
+      "source": "market-index-2026",
+      "referenceTCMB": 37068,
+      "referenceMultiple": 1.214
+    },
+    "2065": {
+      "districtName": "Mezitli",
+      "provinceName": "Mersin",
+      "provincePlate": 33,
+      "housePerM2": 48000,
+      "source": "market-index-2026",
+      "referenceTCMB": 37068,
+      "referenceMultiple": 1.2949
+    },
+    "1621": {
+      "districtName": "Silifke",
+      "provinceName": "Mersin",
+      "provincePlate": 33,
+      "housePerM2": 42000,
+      "source": "market-index-2026",
+      "referenceTCMB": 37068,
+      "referenceMultiple": 1.1331
+    },
+    "2067": {
+      "districtName": "Yenişehir",
+      "provinceName": "Mersin",
+      "provincePlate": 33,
+      "housePerM2": 52000,
+      "source": "market-index-2026",
+      "referenceTCMB": 37068,
+      "referenceMultiple": 1.4028
+    },
+    "1103": {
+      "districtName": "Adalar",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 120000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.5131
+    },
+    "2048": {
+      "districtName": "Arnavutköy",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "2049": {
+      "districtName": "Ataşehir",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "1166": {
+      "districtName": "Bakırköy",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 110500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.3933
+    },
+    "2050": {
+      "districtName": "Başakşehir",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "1185": {
+      "districtName": "Beykoz",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 105000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.324
+    },
+    "1186": {
+      "districtName": "Beyoğlu",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 95000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.1979
+    },
+    "1183": {
+      "districtName": "Beşiktaş",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 160000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 2.0175
+    },
+    "2053": {
+      "districtName": "Esenyurt",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "1325": {
+      "districtName": "Eyüpsultan",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "1421": {
+      "districtName": "Kadıköy",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 155000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.9545
+    },
+    "1449": {
+      "districtName": "Kartal",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 85000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0718
+    },
+    "1810": {
+      "districtName": "Kağıthane",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "2012": {
+      "districtName": "Maltepe",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 82000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.034
+    },
+    "1835": {
+      "districtName": "Pendik",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 82000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.034
+    },
+    "1604": {
+      "districtName": "Sarıyer",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 145500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.8347
+    },
+    "1622": {
+      "districtName": "Silivri",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "1739": {
+      "districtName": "Zeytinburnu",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "1237": {
+      "districtName": "Çatalca",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 79500,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0024
+    },
+    "1852": {
+      "districtName": "Ümraniye",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 85000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.0718
+    },
+    "1708": {
+      "districtName": "Üsküdar",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 94000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.1853
+    },
+    "1663": {
+      "districtName": "Şişli",
+      "provinceName": "İstanbul",
+      "provincePlate": 34,
+      "housePerM2": 95000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79306,
+      "referenceMultiple": 1.1979
+    },
+    "2006": {
+      "districtName": "Balçova",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 62000,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.1819
+    },
+    "2056": {
+      "districtName": "Bayraklı",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 55000,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.0485
+    },
+    "1203": {
+      "districtName": "Bornova",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 58000,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.1057
+    },
+    "1334": {
+      "districtName": "Foça",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 61500,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.1724
+    },
+    "2018": {
+      "districtName": "Güzelbahçe",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 75000,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.4298
+    },
+    "1432": {
+      "districtName": "Karaburun",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 63000,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.201
+    },
+    "1448": {
+      "districtName": "Karşıyaka",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 68000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.2963
+    },
+    "1819": {
+      "districtName": "Konak",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 70000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.3345
+    },
+    "2013": {
+      "districtName": "Narlıdere",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 72000,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.3726
+    },
+    "1611": {
+      "districtName": "Seferihisar",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 52500,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.0008
+    },
+    "1703": {
+      "districtName": "Urla",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 88500,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.6871
+    },
+    "1251": {
+      "districtName": "Çeşme",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 118000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 2.2495
+    },
+    "2007": {
+      "districtName": "Çiğli",
+      "provinceName": "İzmir",
+      "provincePlate": 35,
+      "housePerM2": 53000,
+      "source": "market-index-2026",
+      "referenceTCMB": 52456,
+      "referenceMultiple": 1.0104
+    },
+    "2058": {
+      "districtName": "Başiskele",
+      "provinceName": "Kocaeli",
+      "provincePlate": 41,
+      "housePerM2": 50000,
+      "source": "market-index-2026",
+      "referenceTCMB": 42338,
+      "referenceMultiple": 1.181
+    },
+    "1355": {
+      "districtName": "Gölcük",
+      "provinceName": "Kocaeli",
+      "provincePlate": 41,
+      "housePerM2": 48000,
+      "source": "market-index-2026",
+      "referenceTCMB": 42338,
+      "referenceMultiple": 1.1337
+    },
+    "1440": {
+      "districtName": "Karamürsel",
+      "provinceName": "Kocaeli",
+      "provincePlate": 41,
+      "housePerM2": 45000,
+      "source": "market-index-2026",
+      "referenceTCMB": 42338,
+      "referenceMultiple": 1.0629
+    },
+    "2062": {
+      "districtName": "İzmit",
+      "provinceName": "Kocaeli",
+      "provincePlate": 41,
+      "housePerM2": 52000,
+      "source": "market-index-2026",
+      "referenceTCMB": 42338,
+      "referenceMultiple": 1.2282
+    },
+    "1197": {
+      "districtName": "Bodrum",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 112000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.4158
+    },
+    "1742": {
+      "districtName": "Dalaman",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 80000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.0113
+    },
+    "1266": {
+      "districtName": "Datça",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 89000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.125
+    },
+    "1331": {
+      "districtName": "Fethiye",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 85000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.0745
+    },
+    "1488": {
+      "districtName": "Köyceğiz",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 80000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.0113
+    },
+    "1517": {
+      "districtName": "Marmaris",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 85000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.0745
+    },
+    "1528": {
+      "districtName": "Milas",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 80000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.0113
+    },
+    "1831": {
+      "districtName": "Ortaca",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 82000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.0365
+    },
+    "1695": {
+      "districtName": "Ula",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 80000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 1.0113
+    },
+    "1719": {
+      "districtName": "Yatağan",
+      "provinceName": "Muğla",
+      "provincePlate": 48,
+      "housePerM2": 79000,
+      "source": "market-index-2026",
+      "referenceTCMB": 79110,
+      "referenceMultiple": 0.9986
+    },
+    "2068": {
+      "districtName": "Adapazarı",
+      "provinceName": "Sakarya",
+      "provincePlate": 54,
+      "housePerM2": 45000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39348,
+      "referenceMultiple": 1.1436
+    },
+    "1595": {
+      "districtName": "Sapanca",
+      "provinceName": "Sakarya",
+      "provincePlate": 54,
+      "housePerM2": 55000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39348,
+      "referenceMultiple": 1.3978
+    },
+    "2072": {
+      "districtName": "Atakum",
+      "provinceName": "Samsun",
+      "provincePlate": 55,
+      "housePerM2": 40000,
+      "source": "market-index-2026",
+      "referenceTCMB": 34374,
+      "referenceMultiple": 1.1637
+    },
+    "2097": {
+      "districtName": "Ortahisar",
+      "provinceName": "Trabzon",
+      "provincePlate": 61,
+      "housePerM2": 42000,
+      "source": "endeksa-may2026-midstock",
+      "referenceTCMB": 34866,
+      "referenceMultiple": 1.2046
+    },
+    "1918": {
+      "districtName": "Edremit",
+      "provinceName": "Van",
+      "provincePlate": 65,
+      "housePerM2": 34500,
+      "source": "market-index-2026",
+      "referenceTCMB": 34258,
+      "referenceMultiple": 1.0071
+    },
+    "2020": {
+      "districtName": "Armutlu",
+      "provinceName": "Yalova",
+      "provincePlate": 77,
+      "housePerM2": 58000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39338,
+      "referenceMultiple": 1.4744
+    },
+    "2022": {
+      "districtName": "Çiftlikköy",
+      "provinceName": "Yalova",
+      "provincePlate": 77,
+      "housePerM2": 45000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39338,
+      "referenceMultiple": 1.1439
+    },
+    "2021": {
+      "districtName": "Çınarcık",
+      "provinceName": "Yalova",
+      "provincePlate": 77,
+      "housePerM2": 55000,
+      "source": "market-index-2026",
+      "referenceTCMB": 39338,
+      "referenceMultiple": 1.3981
+    },
+    "2045": {
+      "districtName": "Yakutiye",
+      "provinceName": "Erzurum",
+      "provincePlate": 25,
+      "housePerM2": 32000,
+      "source": "endeksa-province-midstock-2026",
+      "referenceTCMB": 26245,
+      "referenceMultiple": 1.2193
+    },
+    "1841": {
+      "districtName": "Şahinbey",
+      "provinceName": "Gaziantep",
+      "provincePlate": 27,
+      "housePerM2": 38000,
+      "source": "endeksa-province-midstock-2026",
+      "referenceTCMB": 31170,
+      "referenceMultiple": 1.2191
+    }
+  },
+  "neighborhoodFloors": {
+    "bebek": {
+      "housePerM2": 205000,
+      "source": "endeksa-may2026-midstock"
+    },
+    "etiler": {
+      "housePerM2": 220000,
+      "source": "premium-neighborhood-2026"
+    },
+    "levazim": {
+      "housePerM2": 210000,
+      "source": "premium-neighborhood-2026"
+    },
+    "nisantasi": {
+      "housePerM2": 220000,
+      "source": "premium-neighborhood-2026"
+    },
+    "harbiye": {
+      "housePerM2": 220000,
+      "source": "premium-neighborhood-2026"
+    },
+    "istinye": {
+      "housePerM2": 185000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kurucesme": {
+      "housePerM2": 175000,
+      "source": "premium-neighborhood-2026"
+    },
+    "tarabya": {
+      "housePerM2": 165000,
+      "source": "premium-neighborhood-2026"
+    },
+    "ortakoy": {
+      "housePerM2": 155000,
+      "source": "premium-neighborhood-2026"
+    },
+    "arnavutkoy": {
+      "housePerM2": 170000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kultur": {
+      "housePerM2": 160000,
+      "source": "premium-neighborhood-2026"
+    },
+    "poligon": {
+      "housePerM2": 170000,
+      "source": "premium-neighborhood-2026"
+    },
+    "ulus": {
+      "housePerM2": 175000,
+      "source": "premium-neighborhood-2026"
+    },
+    "levent": {
+      "housePerM2": 160000,
+      "source": "premium-neighborhood-2026"
+    },
+    "dikilitas": {
+      "housePerM2": 140000,
+      "source": "premium-neighborhood-2026"
+    },
+    "gayrettepe": {
+      "housePerM2": 135000,
+      "source": "premium-neighborhood-2026"
+    },
+    "tesvikiye": {
+      "housePerM2": 190000,
+      "source": "premium-neighborhood-2026"
+    },
+    "macka": {
+      "housePerM2": 180000,
+      "source": "premium-neighborhood-2026"
+    },
+    "osmanbey": {
+      "housePerM2": 140000,
+      "source": "premium-neighborhood-2026"
+    },
+    "fenerbahce": {
+      "housePerM2": 165000,
+      "source": "premium-neighborhood-2026"
+    },
+    "caddebostan": {
+      "housePerM2": 185000,
+      "source": "endeksa-may2026-midstock"
+    },
+    "moda": {
+      "housePerM2": 150000,
+      "source": "premium-neighborhood-2026"
+    },
+    "suadiye": {
+      "housePerM2": 155000,
+      "source": "premium-neighborhood-2026"
+    },
+    "goztepe": {
+      "housePerM2": 130000,
+      "source": "premium-neighborhood-2026"
+    },
+    "acibadem": {
+      "housePerM2": 120000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kozyatagi": {
+      "housePerM2": 125000,
+      "source": "premium-neighborhood-2026"
+    },
+    "bostanci": {
+      "housePerM2": 125000,
+      "source": "premium-neighborhood-2026"
+    },
+    "yesilkoy": {
+      "housePerM2": 125000,
+      "source": "premium-neighborhood-2026"
+    },
+    "florya": {
+      "housePerM2": 120000,
+      "source": "premium-neighborhood-2026"
+    },
+    "atakoy": {
+      "housePerM2": 130000,
+      "source": "premium-neighborhood-2026"
+    },
+    "yesilyurt": {
+      "housePerM2": 125000,
+      "source": "premium-neighborhood-2026"
+    },
+    "cengelkoy": {
+      "housePerM2": 130000,
+      "source": "premium-neighborhood-2026"
+    },
+    "beylerbeyi": {
+      "housePerM2": 140000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kuzguncuk": {
+      "housePerM2": 135000,
+      "source": "premium-neighborhood-2026"
+    },
+    "emirgan": {
+      "housePerM2": 155000,
+      "source": "premium-neighborhood-2026"
+    },
+    "yenikoy": {
+      "housePerM2": 160000,
+      "source": "premium-neighborhood-2026"
+    },
+    "buyukdere": {
+      "housePerM2": 140000,
+      "source": "premium-neighborhood-2026"
+    },
+    "rumelihisari": {
+      "housePerM2": 180000,
+      "source": "premium-neighborhood-2026"
+    },
+    "asmalimescit": {
+      "housePerM2": 110000,
+      "source": "premium-neighborhood-2026"
+    },
+    "cihangir": {
+      "housePerM2": 130000,
+      "source": "premium-neighborhood-2026"
+    },
+    "galata": {
+      "housePerM2": 125000,
+      "source": "premium-neighborhood-2026"
+    },
+    "balat": {
+      "housePerM2": 100000,
+      "source": "premium-neighborhood-2026"
+    },
+    "fener": {
+      "housePerM2": 100000,
+      "source": "premium-neighborhood-2026"
+    },
+    "turkbuku": {
+      "housePerM2": 215000,
+      "source": "premium-neighborhood-2026"
+    },
+    "golturkbuku": {
+      "housePerM2": 200000,
+      "source": "premium-neighborhood-2026"
+    },
+    "yalikavak": {
+      "housePerM2": 150000,
+      "source": "endeksa-may2026-midstock"
+    },
+    "bitez": {
+      "housePerM2": 150000,
+      "source": "endeksa-may2026-midstock"
+    },
+    "ortakent": {
+      "housePerM2": 155000,
+      "source": "premium-neighborhood-2026"
+    },
+    "yahsi": {
+      "housePerM2": 150000,
+      "source": "premium-neighborhood-2026"
+    },
+    "gumusluk": {
+      "housePerM2": 120000,
+      "source": "premium-neighborhood-2026"
+    },
+    "turgutreis": {
+      "housePerM2": 105000,
+      "source": "premium-neighborhood-2026"
+    },
+    "torba": {
+      "housePerM2": 140000,
+      "source": "premium-neighborhood-2026"
+    },
+    "guvercinlik": {
+      "housePerM2": 110000,
+      "source": "premium-neighborhood-2026"
+    },
+    "konacik": {
+      "housePerM2": 120000,
+      "source": "premium-neighborhood-2026"
+    },
+    "mumcular": {
+      "housePerM2": 95000,
+      "source": "premium-neighborhood-2026"
+    },
+    "karakaya": {
+      "housePerM2": 160000,
+      "source": "premium-neighborhood-2026"
+    },
+    "golkoy": {
+      "housePerM2": 150000,
+      "source": "premium-neighborhood-2026"
+    },
+    "alacati": {
+      "housePerM2": 155000,
+      "source": "endeksa-may2026-midstock"
+    },
+    "ilica": {
+      "housePerM2": 160000,
+      "source": "premium-neighborhood-2026"
+    },
+    "boyalik": {
+      "housePerM2": 160000,
+      "source": "premium-neighborhood-2026"
+    },
+    "pasalimani": {
+      "housePerM2": 200000,
+      "source": "premium-neighborhood-2026"
+    },
+    "cesme": {
+      "housePerM2": 125000,
+      "source": "endeksa-may2026-midstock"
+    },
+    "dalyyan": {
+      "housePerM2": 100000,
+      "source": "premium-neighborhood-2026"
+    },
+    "dalyan": {
+      "housePerM2": 100000,
+      "source": "premium-neighborhood-2026"
+    },
+    "ovacik": {
+      "housePerM2": 120000,
+      "source": "premium-neighborhood-2026"
+    },
+    "reisdere": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    },
+    "sakizburnu": {
+      "housePerM2": 130000,
+      "source": "premium-neighborhood-2026"
+    },
+    "datca": {
+      "housePerM2": 110000,
+      "source": "premium-neighborhood-2026"
+    },
+    "iskele": {
+      "housePerM2": 100000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kargi": {
+      "housePerM2": 105000,
+      "source": "premium-neighborhood-2026"
+    },
+    "marmaris": {
+      "housePerM2": 95000,
+      "source": "premium-neighborhood-2026"
+    },
+    "icmeler": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    },
+    "turunc": {
+      "housePerM2": 100000,
+      "source": "premium-neighborhood-2026"
+    },
+    "oludeniz": {
+      "housePerM2": 110000,
+      "source": "premium-neighborhood-2026"
+    },
+    "calis": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    },
+    "gocek": {
+      "housePerM2": 120000,
+      "source": "premium-neighborhood-2026"
+    },
+    "hisaronu": {
+      "housePerM2": 95000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kas": {
+      "housePerM2": 110000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kalkan": {
+      "housePerM2": 115000,
+      "source": "premium-neighborhood-2026"
+    },
+    "patara": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kelebekler": {
+      "housePerM2": 85000,
+      "source": "premium-neighborhood-2026"
+    },
+    "lara": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kundu": {
+      "housePerM2": 85000,
+      "source": "premium-neighborhood-2026"
+    },
+    "belek": {
+      "housePerM2": 80000,
+      "source": "premium-neighborhood-2026"
+    },
+    "side": {
+      "housePerM2": 75000,
+      "source": "premium-neighborhood-2026"
+    },
+    "isikkent": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    },
+    "cesmealti": {
+      "housePerM2": 100000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kalabak": {
+      "housePerM2": 85000,
+      "source": "premium-neighborhood-2026"
+    },
+    "gaziosmanpasa": {
+      "housePerM2": 95000,
+      "source": "premium-neighborhood-2026"
+    },
+    "cayyolu": {
+      "housePerM2": 85000,
+      "source": "premium-neighborhood-2026"
+    },
+    "ordu": {
+      "housePerM2": 70000,
+      "source": "premium-neighborhood-2026"
+    },
+    "birlik": {
+      "housePerM2": 80000,
+      "source": "premium-neighborhood-2026"
+    },
+    "aoc": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    },
+    "orfey": {
+      "housePerM2": 85000,
+      "source": "premium-neighborhood-2026"
+    },
+    "yildiz": {
+      "housePerM2": 80000,
+      "source": "premium-neighborhood-2026"
+    },
+    "kizilay": {
+      "housePerM2": 75000,
+      "source": "premium-neighborhood-2026"
+    },
+    "alsancak": {
+      "housePerM2": 95000,
+      "source": "premium-neighborhood-2026"
+    },
+    "karsiyaka": {
+      "housePerM2": 80000,
+      "source": "premium-neighborhood-2026"
+    },
+    "bostanli": {
+      "housePerM2": 85000,
+      "source": "premium-neighborhood-2026"
+    },
+    "inciralti": {
+      "housePerM2": 90000,
+      "source": "premium-neighborhood-2026"
+    }
+  },
+  "referencePeriod": "2026-Q1",
+  "referenceNationalAverage": 48291,
+  "referenceTCMBByPlate": {
+    "1": {
+      "provinceName": "Adana",
+      "housePricePerM2": 38369,
+      "period": "2026-Q1"
+    },
+    "2": {
+      "provinceName": "Adıyaman",
+      "housePricePerM2": 22743,
+      "period": "2026-Q1"
+    },
+    "3": {
+      "provinceName": "Afyonkarahisar",
+      "housePricePerM2": 33333,
+      "period": "2026-Q1"
+    },
+    "4": {
+      "provinceName": "Ağrı",
+      "housePricePerM2": 19935,
+      "period": "2026-Q1"
+    },
+    "5": {
+      "provinceName": "Amasya",
+      "housePricePerM2": 34168,
+      "period": "2026-Q1"
+    },
+    "6": {
+      "provinceName": "Ankara",
+      "housePricePerM2": 44036,
+      "period": "2026-Q1"
+    },
+    "7": {
+      "provinceName": "Antalya",
+      "housePricePerM2": 54443,
+      "period": "2026-Q1"
+    },
+    "8": {
+      "provinceName": "Artvin",
+      "housePricePerM2": 30242,
+      "period": "2026-Q1"
+    },
+    "9": {
+      "provinceName": "Aydın",
+      "housePricePerM2": 46081,
+      "period": "2026-Q1"
+    },
+    "10": {
+      "provinceName": "Balıkesir",
+      "housePricePerM2": 45904,
+      "period": "2026-Q1"
+    },
+    "11": {
+      "provinceName": "Bilecik",
+      "housePricePerM2": 32500,
+      "period": "2026-Q1"
+    },
+    "12": {
+      "provinceName": "Bingöl",
+      "housePricePerM2": 28656,
+      "period": "2026-Q1"
+    },
+    "13": {
+      "provinceName": "Bitlis",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1"
+    },
+    "14": {
+      "provinceName": "Bolu",
+      "housePricePerM2": 40323,
+      "period": "2026-Q1"
+    },
+    "15": {
+      "provinceName": "Burdur",
+      "housePricePerM2": 33962,
+      "period": "2026-Q1"
+    },
+    "16": {
+      "provinceName": "Bursa",
+      "housePricePerM2": 39327,
+      "period": "2026-Q1"
+    },
+    "17": {
+      "provinceName": "Çanakkale",
+      "housePricePerM2": 49164,
+      "period": "2026-Q1"
+    },
+    "18": {
+      "provinceName": "Çankırı",
+      "housePricePerM2": 28696,
+      "period": "2026-Q1"
+    },
+    "19": {
+      "provinceName": "Çorum",
+      "housePricePerM2": 28951,
+      "period": "2026-Q1"
+    },
+    "20": {
+      "provinceName": "Denizli",
+      "housePricePerM2": 40428,
+      "period": "2026-Q1"
+    },
+    "21": {
+      "provinceName": "Diyarbakır",
+      "housePricePerM2": 34277,
+      "period": "2026-Q1"
+    },
+    "22": {
+      "provinceName": "Edirne",
+      "housePricePerM2": 41361,
+      "period": "2026-Q1"
+    },
+    "23": {
+      "provinceName": "Elazığ",
+      "housePricePerM2": 28409,
+      "period": "2026-Q1"
+    },
+    "24": {
+      "provinceName": "Erzincan",
+      "housePricePerM2": 32258,
+      "period": "2026-Q1"
+    },
+    "25": {
+      "provinceName": "Erzurum",
+      "housePricePerM2": 26245,
+      "period": "2026-Q1"
+    },
+    "26": {
+      "provinceName": "Eskişehir",
+      "housePricePerM2": 37465,
+      "period": "2026-Q1"
+    },
+    "27": {
+      "provinceName": "Gaziantep",
+      "housePricePerM2": 31170,
+      "period": "2026-Q1"
+    },
+    "28": {
+      "provinceName": "Giresun",
+      "housePricePerM2": 30519,
+      "period": "2026-Q1"
+    },
+    "31": {
+      "provinceName": "Hatay",
+      "housePricePerM2": 26923,
+      "period": "2026-Q1"
+    },
+    "32": {
+      "provinceName": "Isparta",
+      "housePricePerM2": 36207,
+      "period": "2026-Q1"
+    },
+    "33": {
+      "provinceName": "Mersin",
+      "housePricePerM2": 37068,
+      "period": "2026-Q1"
+    },
+    "34": {
+      "provinceName": "İstanbul",
+      "housePricePerM2": 79306,
+      "period": "2026-Q1"
+    },
+    "35": {
+      "provinceName": "İzmir",
+      "housePricePerM2": 52456,
+      "period": "2026-Q1"
+    },
+    "36": {
+      "provinceName": "Kars",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1"
+    },
+    "37": {
+      "provinceName": "Kastamonu",
+      "housePricePerM2": 36364,
+      "period": "2026-Q1"
+    },
+    "38": {
+      "provinceName": "Kayseri",
+      "housePricePerM2": 27879,
+      "period": "2026-Q1"
+    },
+    "39": {
+      "provinceName": "Kırklareli",
+      "housePricePerM2": 40530,
+      "period": "2026-Q1"
+    },
+    "40": {
+      "provinceName": "Kırşehir",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1"
+    },
+    "41": {
+      "provinceName": "Kocaeli",
+      "housePricePerM2": 42338,
+      "period": "2026-Q1"
+    },
+    "42": {
+      "provinceName": "Konya",
+      "housePricePerM2": 34796,
+      "period": "2026-Q1"
+    },
+    "43": {
+      "provinceName": "Kütahya",
+      "housePricePerM2": 30857,
+      "period": "2026-Q1"
+    },
+    "44": {
+      "provinceName": "Malatya",
+      "housePricePerM2": 24070,
+      "period": "2026-Q1"
+    },
+    "45": {
+      "provinceName": "Manisa",
+      "housePricePerM2": 39555,
+      "period": "2026-Q1"
+    },
+    "46": {
+      "provinceName": "Kahramanmaraş",
+      "housePricePerM2": 27734,
+      "period": "2026-Q1"
+    },
+    "47": {
+      "provinceName": "Mardin",
+      "housePricePerM2": 21154,
+      "period": "2026-Q1"
+    },
+    "48": {
+      "provinceName": "Muğla",
+      "housePricePerM2": 79110,
+      "period": "2026-Q1"
+    },
+    "49": {
+      "provinceName": "Muş",
+      "housePricePerM2": 26396,
+      "period": "2026-Q1"
+    },
+    "50": {
+      "provinceName": "Nevşehir",
+      "housePricePerM2": 33721,
+      "period": "2026-Q1"
+    },
+    "51": {
+      "provinceName": "Niğde",
+      "housePricePerM2": 30060,
+      "period": "2026-Q1"
+    },
+    "52": {
+      "provinceName": "Ordu",
+      "housePricePerM2": 37239,
+      "period": "2026-Q1"
+    },
+    "53": {
+      "provinceName": "Rize",
+      "housePricePerM2": 38462,
+      "period": "2026-Q1"
+    },
+    "54": {
+      "provinceName": "Sakarya",
+      "housePricePerM2": 39348,
+      "period": "2026-Q1"
+    },
+    "55": {
+      "provinceName": "Samsun",
+      "housePricePerM2": 34374,
+      "period": "2026-Q1"
+    },
+    "56": {
+      "provinceName": "Siirt",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1"
+    },
+    "57": {
+      "provinceName": "Sinop",
+      "housePricePerM2": 39091,
+      "period": "2026-Q1"
+    },
+    "58": {
+      "provinceName": "Sivas",
+      "housePricePerM2": 28169,
+      "period": "2026-Q1"
+    },
+    "59": {
+      "provinceName": "Tekirdağ",
+      "housePricePerM2": 38997,
+      "period": "2026-Q1"
+    },
+    "60": {
+      "provinceName": "Tokat",
+      "housePricePerM2": 33173,
+      "period": "2026-Q1"
+    },
+    "61": {
+      "provinceName": "Trabzon",
+      "housePricePerM2": 34866,
+      "period": "2026-Q1"
+    },
+    "63": {
+      "provinceName": "Şanlıurfa",
+      "housePricePerM2": 25448,
+      "period": "2026-Q1"
+    },
+    "64": {
+      "provinceName": "Uşak",
+      "housePricePerM2": 29596,
+      "period": "2026-Q1"
+    },
+    "65": {
+      "provinceName": "Van",
+      "housePricePerM2": 34258,
+      "period": "2026-Q1"
+    },
+    "66": {
+      "provinceName": "Yozgat",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1"
+    },
+    "67": {
+      "provinceName": "Zonguldak",
+      "housePricePerM2": 38414,
+      "period": "2026-Q1"
+    },
+    "68": {
+      "provinceName": "Aksaray",
+      "housePricePerM2": 32258,
+      "period": "2026-Q1"
+    },
+    "70": {
+      "provinceName": "Karaman",
+      "housePricePerM2": 30328,
+      "period": "2026-Q1"
+    },
+    "71": {
+      "provinceName": "Kırıkkale",
+      "housePricePerM2": 28387,
+      "period": "2026-Q1"
+    },
+    "72": {
+      "provinceName": "Batman",
+      "housePricePerM2": 26836,
+      "period": "2026-Q1"
+    },
+    "73": {
+      "provinceName": "Şırnak",
+      "housePricePerM2": 23696,
+      "period": "2026-Q1"
+    },
+    "74": {
+      "provinceName": "Bartın",
+      "housePricePerM2": 44540,
+      "period": "2026-Q1"
+    },
+    "76": {
+      "provinceName": "Iğdır",
+      "housePricePerM2": 28358,
+      "period": "2026-Q1"
+    },
+    "77": {
+      "provinceName": "Yalova",
+      "housePricePerM2": 39338,
+      "period": "2026-Q1"
+    },
+    "78": {
+      "provinceName": "Karabük",
+      "housePricePerM2": 35209,
+      "period": "2026-Q1"
+    },
+    "79": {
+      "provinceName": "Kilis",
+      "housePricePerM2": 26056,
+      "period": "2026-Q1"
+    },
+    "80": {
+      "provinceName": "Osmaniye",
+      "housePricePerM2": 24768,
+      "period": "2026-Q1"
+    },
+    "81": {
+      "provinceName": "Düzce",
+      "housePricePerM2": 30488,
+      "period": "2026-Q1"
+    }
+  },
+  "scalingModel": {
+    "formula": "growth=0.60·(TCMBnow/TCMBref)+0.25·(CPInow/CPIref)+0.15·(USDnow/USDref); growth=max(growth,1); floor=ref×growth; final=max(TCMBnow,floor)",
+    "description": "Prestij snapshot sabit; zaman ölçeği TCMB (birincil) + TÜFE + USD/TRY karışımı. Prestij tabanı deflate edilmez (growth≥1). TCMB her zaman mutlak alt sınır.",
+    "clampMultipleMin": 1.0,
+    "clampMultipleMax": 3.5
+  },
+  "macroIndex": {
+    "referenceDate": "2026-07-15",
+    "referencePeriod": "2026-Q1",
+    "cpiIndex": {
+      "reference": 110.1,
+      "current": 117.8,
+      "source": "TÜİK TÜFE (2025=100); Mar 2026≈110.1 (Ara’25+Jan–Mar kümülatif), Haz 2026≈117.8 (Ara’25+%17,76)",
+      "asOf": "2026-06"
+    },
+    "usdTry": {
+      "reference": 43.8,
+      "current": 47.03,
+      "source": "Piyasa ort. Q1 2026 ≈43.8; 2026-07-15 sabah ≈47.03",
+      "asOf": "2026-07-15"
+    },
+    "weights": {
+      "tcmb": 0.6,
+      "cpi": 0.25,
+      "fx": 0.15
+    },
+    "projectedDriftNote": "Aylık ~%1–2 nominal (Endeksa); kesin projeksiyon değil"
+  },
+  "listingSamples": [
+    {
+      "region": "İstanbul genel",
+      "count": 3,
+      "medianAskPerM2": 63184,
+      "observed": "2026-05",
+      "note": "Endeksa/Emlakjet Mayıs 2026 il ortalaması (ilan endeksi, mid-stock ilçe tabanı ayrı)"
+    },
+    {
+      "region": "Beşiktaş",
+      "count": 3,
+      "medianAskPerM2": 177256,
+      "observed": "2026-05",
+      "note": "Endeksa ilçe ort.; soft floor ~160k mid-stock"
+    },
+    {
+      "region": "Kadıköy / Caddebostan",
+      "count": 3,
+      "medianAskPerM2": 224997,
+      "observed": "2026-05",
+      "note": "Endeksa Caddebostan ort.; soft floor 185k (zirve değil)"
+    },
+    {
+      "region": "Ankara genel",
+      "count": 3,
+      "medianAskPerM2": 37611,
+      "observed": "2026-05",
+      "note": "Endeksa il ort.; Çankaya soft floor ~75k"
+    },
+    {
+      "region": "İzmir genel",
+      "count": 3,
+      "medianAskPerM2": 51917,
+      "observed": "2026-05",
+      "note": "Endeksa il ort.; Karşıyaka/Konak premium tabanları"
+    },
+    {
+      "region": "Antalya genel",
+      "count": 3,
+      "medianAskPerM2": 54541,
+      "observed": "2026-05",
+      "note": "Endeksa il ortalaması"
+    },
+    {
+      "region": "Bodrum",
+      "count": 3,
+      "medianAskPerM2": 125163,
+      "observed": "2026-05",
+      "note": "Endeksa yazlık; Bitez/Yalıkavak ~160k mahalle ort. → soft floor ~150k"
+    },
+    {
+      "region": "Çeşme",
+      "count": 3,
+      "medianAskPerM2": 135232,
+      "observed": "2026-05",
+      "note": "Endeksa yazlık; Alaçatı ~161k → soft floor 155k"
+    },
+    {
+      "region": "Muğla genel",
+      "count": 3,
+      "medianAskPerM2": 83029,
+      "observed": "2026-05",
+      "note": "Endeksa il ort. (ülke zirvesi)"
+    },
+    {
+      "region": "Bursa genel",
+      "count": 3,
+      "medianAskPerM2": 35183,
+      "observed": "2026-05",
+      "note": "Endeksa il ortalaması"
+    },
+    {
+      "region": "Erzurum / Yakutiye",
+      "count": 3,
+      "medianAskPerM2": 32000,
+      "observed": "2026-07",
+      "note": "Doğu Anadolu mid-stock soft floor ≈ TCMB×1.2 (yayın endeksi; tekil ilan yok)"
+    },
+    {
+      "region": "Gaziantep / Şahinbey",
+      "count": 3,
+      "medianAskPerM2": 38000,
+      "observed": "2026-07",
+      "note": "Güneydoğu mid-stock soft floor; TCMB üzeri kentsel"
+    }
+  ]
+}

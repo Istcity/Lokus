@@ -24,13 +24,28 @@ enum GeographicReferenceStore {
     }
 
     private static func loadIndex() -> TurkeyGeographyIndex? {
-        if let data = VerifiedDataStore.shared.dataPreferringCache(
-            bundleResource: "turkey_geography",
-            cacheKey: "turkey_geography"
-        ), let decoded = try? JSONDecoder().decode(TurkeyGeographyIndex.self, from: data) {
+        // Bundle'daki zengin coğrafya setini tercih et; eski seyrek cache yanlış mesafe üretir.
+        if let bundled = loadBundledGeography(), bundled.featureCount >= 80 {
+            return bundled
+        }
+        if let data = VerifiedDataStore.shared.loadData(key: "turkey_geography"),
+           let decoded = try? JSONDecoder().decode(TurkeyGeographyIndex.self, from: data),
+           decoded.featureCount >= 80 {
             return decoded
         }
+        if let bundled = loadBundledGeography() {
+            return bundled
+        }
         return loadLegacyWaterLandscape()
+    }
+
+    private static func loadBundledGeography() -> TurkeyGeographyIndex? {
+        guard let url = Bundle.main.url(forResource: "turkey_geography", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode(TurkeyGeographyIndex.self, from: data) else {
+            return nil
+        }
+        return decoded
     }
 
     /// Geriye dönük: turkey_geography yoksa water_landscape'den dönüştür.

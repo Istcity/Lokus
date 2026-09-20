@@ -45,6 +45,6 @@ enum SampleLocationCatalog {
         )
     ]
 
-    /// İlk açılışta otomatik gösterilecek demo konum.
+    /// Manuel örnek seçimi için (otomatik ilk açılış konumu değil — GPS kullanılır).
     static var reviewDemo: Sample { featured[0] }
 }

@@ -96,8 +96,11 @@ struct ROIAnalysisView: View {
         .sheet(item: $sharePayload) { payload in
             ShareSheet(items: [payload.url])
         }
-        .alert("Premium gerekli", isPresented: $showPremiumExportAlert) {
+        .alert("Premium veya reklam", isPresented: $showPremiumExportAlert) {
             Button("Tamam", role: .cancel) {}
+            Button("Reklam İzle") {
+                Task { _ = await PremiumFeatureGate.unlockExportWithRewardedAd() }
+            }
         } message: {
             Text(PremiumFeatureGate.exportDenialMessage)
         }
@@ -126,17 +129,16 @@ struct ROIAnalysisView: View {
                     }
                     .buttonStyle(.bordered)
 
-                    if LocationViewModel.shared.selectedCoordinate != nil {
+                    if let cached = LastAnalysisCache.load() {
                         Button {
                             Task {
-                                if let coord = LocationViewModel.shared.selectedCoordinate {
-                                    await viewModel.loadVillageFromCoordinate(coord)
-                                }
+                                await viewModel.loadVillageFromCoordinate(cached.coordinate)
                             }
                         } label: {
-                            Label("Keşfet Konumu", systemImage: "location.fill")
+                            Label("Keşfet Konumu (\(cached.settlementName))", systemImage: "location.fill")
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.borderedProminent)
+                        .tint(Color("AccentOrange"))
                     }
                 }
             }
@@ -429,10 +431,13 @@ struct ROIAnalysisView: View {
 
     private func exportPDF(result: ROIResult) {
         guard let village = viewModel.village else { return }
+        let cached = LastAnalysisCache.load()
+        let pName = cached?.provinceName ?? ""
+        let dName = cached?.districtName ?? ""
         let settlement = ResolvedSettlement(
             village: village,
-            provinceName: LocationViewModel.shared.provinceName,
-            districtName: LocationViewModel.shared.districtName,
+            provinceName: pName,
+            districtName: dName,
             settlementName: village.name,
             districtId: 0,
             provincePlate: 0,
@@ -446,7 +451,7 @@ struct ROIAnalysisView: View {
                 let url = try await RegionReportGenerator().generateRegionReport(
                     village: village,
                     settlement: settlement.provinceName.isEmpty ? nil : settlement,
-                    coordinate: LocationViewModel.shared.selectedCoordinate,
+                    coordinate: cached?.coordinate,
                     roiResult: result,
                     roiInputs: (
                         landM2: viewModel.landAreaM2,

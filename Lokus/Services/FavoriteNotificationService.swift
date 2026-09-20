@@ -3,6 +3,7 @@
 
 import Foundation
 import UserNotifications
+import CoreLocation
 
 /// Favori bölgeler için fiyat değişimi yerel bildirimleri.
 enum FavoriteNotificationService {
@@ -74,7 +75,16 @@ enum FavoriteNotificationService {
         content.title = title
         content.body = body
         content.sound = .default
-        content.userInfo = ["favoriteId": favoriteId]
+
+        var userInfo: [String: Any] = ["favoriteId": favoriteId]
+        if let favorite = FavoritesStore.shared.favorites.first(where: { $0.id.uuidString == favoriteId }) {
+            userInfo["lat"] = favorite.latitude
+            userInfo["lon"] = favorite.longitude
+            userInfo["name"] = favorite.name
+            // Deep link fallback for systems that open URLs from notifications.
+            userInfo["deepLink"] = DeepLinkHandler.shareURL(for: favorite.coordinate).absoluteString
+        }
+        content.userInfo = userInfo
 
         let request = UNNotificationRequest(
             identifier: "favorite-\(favoriteId)-\(Date().timeIntervalSince1970)",
@@ -82,6 +92,38 @@ enum FavoriteNotificationService {
             trigger: nil
         )
         try? await UNUserNotificationCenter.current().add(request)
+    }
+
+    /// Bildirim dokunuşunu Keşfet konumuna yönlendirir.
+    @MainActor
+    static func handleNotificationResponse(_ response: UNNotificationResponse) -> Bool {
+        let info = response.notification.request.content.userInfo
+        if let lat = info["lat"] as? Double, let lon = info["lon"] as? Double {
+            let coordinate = CLLocationCoordinate2D(latitude: lat, longitude: lon)
+            AppRouter.shared.openExplore(at: coordinate)
+            let name = (info["name"] as? String) ?? "Favori konum"
+            LocationViewModel.shared.update(coordinate: coordinate, address: name)
+            return true
+        }
+        if let latNumber = info["lat"] as? NSNumber, let lonNumber = info["lon"] as? NSNumber {
+            let coordinate = CLLocationCoordinate2D(
+                latitude: latNumber.doubleValue,
+                longitude: lonNumber.doubleValue
+            )
+            AppRouter.shared.openExplore(at: coordinate)
+            LocationViewModel.shared.update(coordinate: coordinate, address: "Favori konum")
+            return true
+        }
+        if let link = info["deepLink"] as? String, let url = URL(string: link) {
+            return DeepLinkHandler.handle(url: url)
+        }
+        if let favoriteId = info["favoriteId"] as? String,
+           let favorite = FavoritesStore.shared.favorites.first(where: { $0.id.uuidString == favoriteId }) {
+            AppRouter.shared.openExplore(at: favorite.coordinate)
+            LocationViewModel.shared.update(coordinate: favorite.coordinate, address: favorite.name)
+            return true
+        }
+        return false
     }
 
     private static func loadLastPrices() -> [String: Double] {

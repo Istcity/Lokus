@@ -10,12 +10,28 @@ struct LokusEntry: TimelineEntry {
     let regionName: String
     let district: String
     let housePrice: Double
+    let lokusScore: Int?
+    let lokusGrade: String?
+    let latitude: Double
+    let longitude: Double
     let hasData: Bool
+    let isFavorite: Bool
 }
 
 struct LokusProvider: TimelineProvider {
     func placeholder(in context: Context) -> LokusEntry {
-        LokusEntry(date: Date(), regionName: "Mebusevleri", district: "Çankaya", housePrice: 85_000, hasData: true)
+        LokusEntry(
+            date: Date(),
+            regionName: "Mebusevleri",
+            district: "Çankaya",
+            housePrice: 85_000,
+            lokusScore: 72,
+            lokusGrade: "B",
+            latitude: 39.92,
+            longitude: 32.85,
+            hasData: true,
+            isFavorite: true
+        )
     }
 
     func getSnapshot(in context: Context, completion: @escaping (LokusEntry) -> Void) {
@@ -30,42 +46,106 @@ struct LokusProvider: TimelineProvider {
 
     private func loadEntry() -> LokusEntry {
         let defaults = UserDefaults(suiteName: "group.com.sinannergiz.shared")
+
+        // Prefer a saved favorite snapshot when available.
+        let favoriteName = defaults?.string(forKey: "lokus_widget_favorite_name") ?? ""
+        if !favoriteName.isEmpty {
+            let district = defaults?.string(forKey: "lokus_widget_favorite_district") ?? ""
+            let price = defaults?.double(forKey: "lokus_widget_favorite_price") ?? 0
+            let score: Int? = {
+                guard defaults?.object(forKey: "lokus_widget_favorite_score") != nil else { return nil }
+                return defaults?.integer(forKey: "lokus_widget_favorite_score")
+            }()
+            let grade = defaults?.string(forKey: "lokus_widget_favorite_grade")
+            let lat = defaults?.double(forKey: "lokus_widget_favorite_lat") ?? 0
+            let lon = defaults?.double(forKey: "lokus_widget_favorite_lon") ?? 0
+            return LokusEntry(
+                date: Date(),
+                regionName: favoriteName,
+                district: district,
+                housePrice: price,
+                lokusScore: score,
+                lokusGrade: grade,
+                latitude: lat,
+                longitude: lon,
+                hasData: true,
+                isFavorite: true
+            )
+        }
+
         let name = defaults?.string(forKey: "lokus_last_region_name") ?? ""
         let district = defaults?.string(forKey: "lokus_last_region_district") ?? ""
         let price = defaults?.double(forKey: "lokus_last_house_price") ?? 0
+        let score: Int? = {
+            guard defaults?.object(forKey: "lokus_last_lokus_score") != nil else { return nil }
+            return defaults?.integer(forKey: "lokus_last_lokus_score")
+        }()
+        let grade = defaults?.string(forKey: "lokus_last_lokus_grade")
+        let lat = defaults?.double(forKey: "lokus_last_lat") ?? 0
+        let lon = defaults?.double(forKey: "lokus_last_lon") ?? 0
         let hasData = !name.isEmpty
         return LokusEntry(
             date: Date(),
             regionName: hasData ? name : "Lokus",
             district: district,
             housePrice: price,
-            hasData: hasData
+            lokusScore: score,
+            lokusGrade: grade,
+            latitude: lat,
+            longitude: lon,
+            hasData: hasData,
+            isFavorite: false
         )
     }
 }
 
 struct LokusWidgetView: View {
     var entry: LokusEntry
+    @Environment(\.widgetFamily) private var family
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             widgetBrandHeader
             if entry.hasData {
-                Text(entry.regionName)
-                    .font(.headline)
-                    .lineLimit(1)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(entry.regionName)
+                        .font(.headline)
+                        .lineLimit(1)
+                    if entry.isFavorite {
+                        Image(systemName: "star.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.orange)
+                    }
+                }
                 if !entry.district.isEmpty {
                     Text(entry.district)
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
-                Text("\(Int(entry.housePrice).formatted()) ₺/m²")
-                    .font(.caption.bold())
-                    .foregroundStyle(.orange)
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    if entry.housePrice > 0 {
+                        Text("\(Int(entry.housePrice).formatted()) ₺/m²")
+                            .font(.caption.bold())
+                            .foregroundStyle(.orange)
+                    }
+                    if let score = entry.lokusScore {
+                        Text("Skor \(score)\(entry.lokusGrade.map { " · \($0)" } ?? "")")
+                            .font(.caption2.bold())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                if family == .systemMedium, entry.lokusScore == nil, entry.housePrice <= 0 {
+                    Text("Fiyat/skor henüz yok — uygulamada yenileyin")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
             } else {
-                Text("Keşfet'te bölge seçin")
-                    .font(.caption)
+                Text("Favori veya son bölge yok")
+                    .font(.caption.bold())
+                Text("Keşfet’te bir konum analiz edin veya favori ekleyin")
+                    .font(.caption2)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding()
@@ -104,16 +184,13 @@ struct LokusWidget: Widget {
 
     private func widgetDeepLink(for entry: LokusEntry) -> URL? {
         guard entry.hasData else { return URL(string: "lokus://kesfet") }
-        let defaults = UserDefaults(suiteName: "group.com.sinannergiz.shared")
-        let lat = defaults?.double(forKey: "lokus_last_lat") ?? 0
-        let lon = defaults?.double(forKey: "lokus_last_lon") ?? 0
-        guard lat != 0, lon != 0 else { return URL(string: "lokus://widget") }
+        guard entry.latitude != 0, entry.longitude != 0 else { return URL(string: "lokus://widget") }
         var components = URLComponents()
         components.scheme = "lokus"
-        components.host = "widget"
+        components.host = "kesfet"
         components.queryItems = [
-            URLQueryItem(name: "lat", value: String(format: "%.5f", lat)),
-            URLQueryItem(name: "lon", value: String(format: "%.5f", lon)),
+            URLQueryItem(name: "lat", value: String(format: "%.5f", entry.latitude)),
+            URLQueryItem(name: "lon", value: String(format: "%.5f", entry.longitude)),
         ]
         return components.url
     }
@@ -123,8 +200,8 @@ struct LokusWidget: Widget {
             LokusWidgetView(entry: entry)
                 .widgetURL(widgetDeepLink(for: entry))
         }
-        .configurationDisplayName("Son Bölge")
-        .description("Son baktığınız gayrimenkul bölgesini gösterir.")
+        .configurationDisplayName("Favori / Son Bölge")
+        .description("Favori veya son baktığınız bölgenin m² fiyatı ve Lokus skorunu gösterir.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

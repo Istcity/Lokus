@@ -36,6 +36,13 @@ struct FaultLine: Codable, Identifiable, Hashable {
         CLLocationCoordinate2D(latitude: endLatitude, longitude: endLongitude)
     }
 
+    var midCoordinate: CLLocationCoordinate2D {
+        CLLocationCoordinate2D(
+            latitude: (startLatitude + endLatitude) / 2.0,
+            longitude: (startLongitude + endLongitude) / 2.0
+        )
+    }
+
     var isActiveFault: Bool { isActive ?? true }
 
     var systemLabel: String { system ?? "Aktif fay" }

@@ -3,11 +3,9 @@
 
 import SwiftUI
 
-/// Kayıtlı bölgeler listesi — notlar ve karşılaştırma.
+/// Kayıtlı bölgeler listesi — notlar; karşılaştırma Karşılaştır sekmesinde.
 struct FavoritesView: View {
     @ObservedObject private var store = FavoritesStore.shared
-    @State private var selectedForCompare: Set<UUID> = []
-    @State private var showCompare = false
     @State private var notes: [UUID: String] = [:]
 
     var body: some View {
@@ -16,40 +14,33 @@ struct FavoritesView: View {
                 ContentUnavailableView(
                     "Henüz favori yok",
                     systemImage: "star",
-                    description: Text("Keşfet'te bir bölge seçip yıldız ikonuna dokunun.")
+                    description: Text("Keşfet'te bir bölge seçip yıldızlayın veya Karşılaştır’a ekleyin.")
                 )
             } else {
-                Section {
-                    if selectedForCompare.count >= 2 {
+                if store.favorites.count >= 2 {
+                    Section {
                         Button {
-                            showCompare = true
+                            AppRouter.shared.openCompare()
                         } label: {
-                            Label("Seçilenleri Karşılaştır (\(selectedForCompare.count))", systemImage: "arrow.left.arrow.right")
+                            Label("Bölgeleri karşılaştır", systemImage: "arrow.left.arrow.right")
                         }
+                        .accessibilityIdentifier("favorites.openCompare")
+                    } footer: {
+                        Text("En fazla 3 bölgeyi Karşılaştır sekmesinde yan yana inceleyin. Keşfet’ten de doğrudan eklenebilir.")
                     }
                 }
 
                 Section("Kayıtlı Bölgeler") {
                     ForEach(store.favorites) { favorite in
                         VStack(alignment: .leading, spacing: 8) {
-                            HStack {
-                                Button {
-                                    toggleCompare(favorite.id)
-                                } label: {
-                                    Image(systemName: selectedForCompare.contains(favorite.id) ? "checkmark.circle.fill" : "circle")
-                                        .foregroundStyle(Color("AccentOrange"))
-                                }
-                                .buttonStyle(.plain)
-
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(favorite.name)
-                                        .font(.headline)
-                                    Text("\(favorite.districtName), \(favorite.provinceName)")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                    Text("Konut: \(favorite.village.housePricePerM2.formatted()) ₺/m²")
-                                        .font(.caption2)
-                                }
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(favorite.name)
+                                    .font(.headline)
+                                Text("\(favorite.districtName), \(favorite.provinceName)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                Text("Konut: \(favorite.village.housePricePerM2.formatted()) ₺/m²")
+                                    .font(.caption2)
                             }
 
                             TextField("Not ekle…", text: noteBinding(for: favorite.id), axis: .vertical)
@@ -79,11 +70,6 @@ struct FavoritesView: View {
         }
         .navigationTitle("Favoriler")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showCompare) {
-            CompareRegionsView(
-                locations: store.favorites.filter { selectedForCompare.contains($0.id) }
-            )
-        }
         .onAppear {
             store.load()
             loadNotes()
@@ -105,13 +91,5 @@ struct FavoritesView: View {
             get: { notes[id] ?? "" },
             set: { notes[id] = $0 }
         )
-    }
-
-    private func toggleCompare(_ id: UUID) {
-        if selectedForCompare.contains(id) {
-            selectedForCompare.remove(id)
-        } else if selectedForCompare.count < 3 {
-            selectedForCompare.insert(id)
-        }
     }
 }

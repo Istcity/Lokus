@@ -147,6 +147,7 @@ enum MapOverlayType: String, CaseIterable, Identifiable {
     case infrastructure
     case faultLines
     case highVoltageLines
+    case waterBasins
     case rentalYield
 
     var id: String { rawValue }
@@ -158,6 +159,7 @@ enum MapOverlayType: String, CaseIterable, Identifiable {
         case .infrastructure: "Altyapı"
         case .faultLines: "Deprem Riski"
         case .highVoltageLines: "Yüksek Gerilim"
+        case .waterBasins: "DSİ Su & Taşkın"
         case .rentalYield: "Kira Getirisi"
         }
     }
@@ -169,6 +171,7 @@ enum MapOverlayType: String, CaseIterable, Identifiable {
         case .infrastructure: "bolt"
         case .faultLines: "waveform.path.ecg"
         case .highVoltageLines: "bolt.horizontal.fill"
+        case .waterBasins: "water.waves"
         case .rentalYield: "percent"
         }
     }
@@ -179,15 +182,17 @@ enum MapOverlayType: String, CaseIterable, Identifiable {
         case .parcels: "Ada / parsel sınırları"
         case .infrastructure: "Yol, su, enerji hatları"
         case .faultLines: "Aktif fay + zemin riski için mesafe"
-        case .highVoltageLines: "380/154 kV iletim hatları ve geçiş noktaları"
+        case .highVoltageLines: "380/154 kV iletim hatları ve emniyet koridoru"
+        case .waterBasins: "DSİ içme suyu havzaları & dere taşkın hatları"
         case .rentalYield: "İlçe bazlı tahmini kira getirisi (%)"
         }
     }
 }
 
-/// Harita altlık görünümü — standart, uydu veya hibrit.
+/// Harita altlık görünümü — standart, yer şekilleri (topografya), uydu veya hibrit.
 enum MapBaseStyle: String, CaseIterable, Identifiable, Codable {
     case standard
+    case terrain
     case satellite
     case hybrid
 
@@ -196,6 +201,7 @@ enum MapBaseStyle: String, CaseIterable, Identifiable, Codable {
     var title: String {
         switch self {
         case .standard: "Standart"
+        case .terrain: "Yer Şekilleri (3D Arazi)"
         case .satellite: "Uydu"
         case .hybrid: "Hibrit"
         }
@@ -203,8 +209,9 @@ enum MapBaseStyle: String, CaseIterable, Identifiable, Codable {
 
     var subtitle: String {
         switch self {
-        case .standard: "Yol, bina ve arazi — gerçekçi yükseklik"
-        case .satellite: "Uydu görüntüsü"
+        case .standard: "Yol ve bina haritası"
+        case .terrain: "3D gerçekçi yer şekilleri, tepe ve vadi eğimleri"
+        case .satellite: "Detaylı uydu görüntüsü"
         case .hybrid: "Uydu + yol ve etiketler"
         }
     }
@@ -212,6 +219,7 @@ enum MapBaseStyle: String, CaseIterable, Identifiable, Codable {
     var icon: String {
         switch self {
         case .standard: "map"
+        case .terrain: "mountain.2.fill"
         case .satellite: "globe.americas.fill"
         case .hybrid: "square.2.layers.3d"
         }
@@ -231,3 +239,4 @@ enum MapBaseStyle: String, CaseIterable, Identifiable, Codable {
         UserDefaults.standard.set(rawValue, forKey: Self.storageKey)
     }
 }
+

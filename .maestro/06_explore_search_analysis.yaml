@@ -1,0 +1,28 @@
+appId: com.sinannergiz.lokus
+---
+# Keşfet konum analizi: Piyasa örnek → Kadıköy (doğru ilçe; Ankara glitch olmamalı)
+- launchApp
+- extendedWaitUntil:
+    visible: "Keşfet|Piyasa"
+    timeout: 15000
+- tapOn:
+    text: "Haritada seç / ara"
+    optional: true
+- tapOn: "Piyasa"
+- scrollUntilVisible:
+    element: "Kadıköy, İstanbul"
+    direction: DOWN
+    timeout: 12000
+- tapOn: "Kadıköy, İstanbul"
+- extendedWaitUntil:
+    visible:
+      id: "explore.settlement.region"
+    timeout: 35000
+- assertVisible:
+    id: "explore.settlement.region"
+- assertVisible:
+    text: "Bahariye|Kadıköy|Caferağa|Seçili|Yatırım risk"
+- assertVisible:
+    id: "explore.shareLink"
+    optional: true
+- takeScreenshot: explore_kadikoy_analysis

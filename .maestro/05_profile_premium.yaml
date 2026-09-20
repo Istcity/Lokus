@@ -1,0 +1,13 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp
+- tapOn: "Profil"
+- assertVisible: "Profil"
+- scrollUntilVisible:
+    element: "Favori Bölgeler|Premium|Abonelik"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- assertVisible:
+    text: ".*Premium.*|.*Favori.*"
+    optional: true

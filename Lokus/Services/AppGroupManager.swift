@@ -29,6 +29,15 @@ final class AppGroupManager {
         static let lastHousePrice = "lokus_last_house_price"
         static let lastLatitude = "lokus_last_lat"
         static let lastLongitude = "lokus_last_lon"
+        static let lastLokusScore = "lokus_last_lokus_score"
+        static let lastLokusGrade = "lokus_last_lokus_grade"
+        static let favoriteWidgetName = "lokus_widget_favorite_name"
+        static let favoriteWidgetDistrict = "lokus_widget_favorite_district"
+        static let favoriteWidgetPrice = "lokus_widget_favorite_price"
+        static let favoriteWidgetScore = "lokus_widget_favorite_score"
+        static let favoriteWidgetGrade = "lokus_widget_favorite_grade"
+        static let favoriteWidgetLat = "lokus_widget_favorite_lat"
+        static let favoriteWidgetLon = "lokus_widget_favorite_lon"
     }
 
     private init() {}
@@ -104,14 +113,16 @@ final class AppGroupManager {
     }
 
     /// Widget için son görüntülenen bölge.
-    func saveLastViewedRegion(_ location: SavedLocation) {
-        guard let defaults else { return }
-        defaults.set(location.name, forKey: Keys.lastRegionName)
-        defaults.set(location.districtName, forKey: Keys.lastRegionDistrict)
-        defaults.set(location.provinceName, forKey: Keys.lastRegionProvince)
-        defaults.set(location.village.housePricePerM2, forKey: Keys.lastHousePrice)
-        defaults.set(location.latitude, forKey: Keys.lastLatitude)
-        defaults.set(location.longitude, forKey: Keys.lastLongitude)
+    func saveLastViewedRegion(_ location: SavedLocation, lokusScore: Int? = nil, lokusGrade: String? = nil) {
+        saveLastViewedRegion(
+            name: location.name,
+            district: location.districtName,
+            province: location.provinceName,
+            housePrice: location.village.housePricePerM2,
+            coordinate: location.coordinate,
+            lokusScore: lokusScore,
+            lokusGrade: lokusGrade
+        )
     }
 
     func saveLastViewedRegion(
@@ -119,7 +130,9 @@ final class AppGroupManager {
         district: String,
         province: String,
         housePrice: Double,
-        coordinate: CLLocationCoordinate2D
+        coordinate: CLLocationCoordinate2D,
+        lokusScore: Int? = nil,
+        lokusGrade: String? = nil
     ) {
         guard let defaults else { return }
         defaults.set(name, forKey: Keys.lastRegionName)
@@ -128,6 +141,59 @@ final class AppGroupManager {
         defaults.set(housePrice, forKey: Keys.lastHousePrice)
         defaults.set(coordinate.latitude, forKey: Keys.lastLatitude)
         defaults.set(coordinate.longitude, forKey: Keys.lastLongitude)
+        if let lokusScore {
+            defaults.set(lokusScore, forKey: Keys.lastLokusScore)
+        }
+        if let lokusGrade {
+            defaults.set(lokusGrade, forKey: Keys.lastLokusGrade)
+        }
+        refreshFavoriteWidgetSnapshot()
+    }
+
+    /// Widget: ilk favorinin fiyat + skor özeti (yoksa son bölge kalır).
+    func refreshFavoriteWidgetSnapshot() {
+        guard let defaults else { return }
+        Task { @MainActor in
+            guard let favorite = FavoritesStore.shared.favorites.first else {
+                defaults.removeObject(forKey: Keys.favoriteWidgetName)
+                defaults.removeObject(forKey: Keys.favoriteWidgetDistrict)
+                defaults.removeObject(forKey: Keys.favoriteWidgetPrice)
+                defaults.removeObject(forKey: Keys.favoriteWidgetScore)
+                defaults.removeObject(forKey: Keys.favoriteWidgetGrade)
+                defaults.removeObject(forKey: Keys.favoriteWidgetLat)
+                defaults.removeObject(forKey: Keys.favoriteWidgetLon)
+                return
+            }
+
+            var price = favorite.village.housePricePerM2
+            if let (province, district) = try? AdministrativeDataStore.shared.district(
+                provinceName: favorite.provinceName,
+                districtName: favorite.districtName
+            ) {
+                let estimate = RegionEstimator.priceEstimate(
+                    at: favorite.coordinate,
+                    settlementName: favorite.name,
+                    district: district,
+                    province: province,
+                    isSettlementNeighborhood: true
+                )
+                price = estimate.housePricePerM2
+                let score = LokusScoreService.compute(
+                    priceEstimate: estimate,
+                    verification: nil,
+                    infrastructure: favorite.village.infrastructure,
+                    nearestFaultKm: nil
+                )
+                defaults.set(score.total, forKey: Keys.favoriteWidgetScore)
+                defaults.set(score.grade, forKey: Keys.favoriteWidgetGrade)
+            }
+
+            defaults.set(favorite.name, forKey: Keys.favoriteWidgetName)
+            defaults.set(favorite.districtName, forKey: Keys.favoriteWidgetDistrict)
+            defaults.set(price, forKey: Keys.favoriteWidgetPrice)
+            defaults.set(favorite.latitude, forKey: Keys.favoriteWidgetLat)
+            defaults.set(favorite.longitude, forKey: Keys.favoriteWidgetLon)
+        }
     }
 
     private func deriveBuildingCostPerM2(

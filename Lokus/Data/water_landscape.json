@@ -1,51 +1,1801 @@
 {
-  "version": "1.0",
+  "version": "2.1",
   "coastlineSamples": [
     {
-      "name": "Karadeniz Kıyısı",
+      "name": "Karadeniz Kıyısı (41.87, 27.98)",
+      "lat": 41.87,
+      "lng": 27.98,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.78, 28.15)",
+      "lat": 41.78,
+      "lng": 28.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.78, 28.15)",
+      "lat": 41.78,
+      "lng": 28.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.65, 28.35)",
+      "lat": 41.65,
+      "lng": 28.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.65, 28.35)",
+      "lat": 41.65,
+      "lng": 28.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.45, 28.55)",
+      "lat": 41.45,
+      "lng": 28.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.45, 28.55)",
+      "lat": 41.45,
+      "lng": 28.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.33, 28.75)",
+      "lat": 41.33,
+      "lng": 28.75,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.33, 28.75)",
+      "lat": 41.33,
+      "lng": 28.75,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.25, 29.05)",
+      "lat": 41.25,
+      "lng": 29.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.25, 29.05)",
+      "lat": 41.25,
+      "lng": 29.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.18, 29.45)",
+      "lat": 41.18,
+      "lng": 29.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.18, 29.45)",
+      "lat": 41.18,
+      "lng": 29.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.15, 29.85)",
+      "lat": 41.15,
+      "lng": 29.85,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.15, 29.85)",
+      "lat": 41.15,
+      "lng": 29.85,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.17, 30.10)",
+      "lat": 41.175,
+      "lng": 30.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.20, 30.35)",
+      "lat": 41.2,
+      "lng": 30.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.20, 30.35)",
+      "lat": 41.2,
+      "lng": 30.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.23, 30.57)",
+      "lat": 41.22667,
+      "lng": 30.56667,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.25, 30.78)",
+      "lat": 41.25333,
+      "lng": 30.78333,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.28, 31.00)",
+      "lat": 41.28,
+      "lng": 31.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.28, 31.00)",
+      "lat": 41.28,
+      "lng": 31.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.31, 31.27)",
+      "lat": 41.315,
+      "lng": 31.275,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.35, 31.55)",
+      "lat": 41.35,
+      "lng": 31.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.35, 31.55)",
+      "lat": 41.35,
+      "lng": 31.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.39, 31.83)",
+      "lat": 41.385,
+      "lng": 31.825,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.42, 32.10)",
+      "lat": 41.42,
+      "lng": 32.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.42, 32.10)",
+      "lat": 41.42,
+      "lng": 32.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.46, 32.38)",
+      "lat": 41.46,
+      "lng": 32.375,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.50, 32.65)",
       "lat": 41.5,
-      "lng": 36.0
+      "lng": 32.65,
+      "radiusKm": 2.5
     },
     {
-      "name": "Marmara Kıyısı",
+      "name": "Karadeniz Kıyısı (41.50, 32.65)",
+      "lat": 41.5,
+      "lng": 32.65,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.54, 32.92)",
+      "lat": 41.54,
+      "lng": 32.925,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.58, 33.20)",
+      "lat": 41.58,
+      "lng": 33.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.58, 33.20)",
+      "lat": 41.58,
+      "lng": 33.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.61, 33.48)",
+      "lat": 41.615,
+      "lng": 33.475,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.65, 33.75)",
+      "lat": 41.65,
+      "lng": 33.75,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.65, 33.75)",
+      "lat": 41.65,
+      "lng": 33.75,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.69, 34.02)",
+      "lat": 41.685,
+      "lng": 34.025,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.72, 34.30)",
+      "lat": 41.72,
+      "lng": 34.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.72, 34.30)",
+      "lat": 41.72,
+      "lng": 34.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.75, 34.58)",
+      "lat": 41.75,
+      "lng": 34.575,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.78, 34.85)",
+      "lat": 41.78,
+      "lng": 34.85,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.78, 34.85)",
+      "lat": 41.78,
+      "lng": 34.85,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.81, 35.12)",
+      "lat": 41.815,
+      "lng": 35.125,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.85, 35.40)",
+      "lat": 41.85,
+      "lng": 35.4,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.85, 35.40)",
+      "lat": 41.85,
+      "lng": 35.4,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.88, 35.67)",
+      "lat": 41.875,
+      "lng": 35.675,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.90, 35.95)",
+      "lat": 41.9,
+      "lng": 35.95,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.90, 35.95)",
+      "lat": 41.9,
+      "lng": 35.95,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.92, 36.23)",
+      "lat": 41.925,
+      "lng": 36.225,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.95, 36.50)",
+      "lat": 41.95,
+      "lng": 36.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.95, 36.50)",
+      "lat": 41.95,
+      "lng": 36.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.97, 36.77)",
+      "lat": 41.965,
+      "lng": 36.775,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.98, 37.05)",
+      "lat": 41.98,
+      "lng": 37.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.98, 37.05)",
+      "lat": 41.98,
+      "lng": 37.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.97, 37.33)",
+      "lat": 41.965,
+      "lng": 37.325,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.95, 37.60)",
+      "lat": 41.95,
+      "lng": 37.6,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.95, 37.60)",
+      "lat": 41.95,
+      "lng": 37.6,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.92, 37.88)",
+      "lat": 41.915,
+      "lng": 37.875,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.88, 38.15)",
+      "lat": 41.88,
+      "lng": 38.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.88, 38.15)",
+      "lat": 41.88,
+      "lng": 38.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.83, 38.42)",
+      "lat": 41.83,
+      "lng": 38.425,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.78, 38.70)",
+      "lat": 41.78,
+      "lng": 38.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.78, 38.70)",
+      "lat": 41.78,
+      "lng": 38.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.72, 38.98)",
+      "lat": 41.715,
+      "lng": 38.975,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.65, 39.25)",
+      "lat": 41.65,
+      "lng": 39.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.65, 39.25)",
+      "lat": 41.65,
+      "lng": 39.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.58, 39.52)",
+      "lat": 41.575,
+      "lng": 39.525,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.50, 39.80)",
+      "lat": 41.5,
+      "lng": 39.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.50, 39.80)",
+      "lat": 41.5,
+      "lng": 39.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.42, 40.08)",
+      "lat": 41.425,
+      "lng": 40.075,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.35, 40.35)",
+      "lat": 41.35,
+      "lng": 40.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.35, 40.35)",
+      "lat": 41.35,
+      "lng": 40.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.28, 40.62)",
+      "lat": 41.275,
+      "lng": 40.625,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.20, 40.90)",
+      "lat": 41.2,
+      "lng": 40.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.20, 40.90)",
+      "lat": 41.2,
+      "lng": 40.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.05, 41.25)",
+      "lat": 41.05,
+      "lng": 41.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.05, 41.25)",
+      "lat": 41.05,
+      "lng": 41.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.22, 41.34)",
+      "lat": 41.22,
+      "lng": 41.335,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Karadeniz Kıyısı (41.39, 41.42)",
+      "lat": 41.39,
+      "lng": 41.42,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Marmara Kıyısı (41.08, 28.05)",
+      "lat": 41.08,
+      "lng": 28.05,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.02, 28.25)",
+      "lat": 41.02,
+      "lng": 28.25,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.02, 28.25)",
+      "lat": 41.02,
+      "lng": 28.25,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.98, 28.55)",
+      "lat": 40.98,
+      "lng": 28.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.98, 28.55)",
+      "lat": 40.98,
+      "lng": 28.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.98, 28.79)",
+      "lat": 40.98,
+      "lng": 28.79,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.98, 28.79)",
+      "lat": 40.98,
+      "lng": 28.79,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.00, 28.95)",
+      "lat": 41.0,
+      "lng": 28.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.00, 28.95)",
+      "lat": 41.0,
+      "lng": 28.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.04, 29.01)",
+      "lat": 41.04,
+      "lng": 29.01,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.04, 29.01)",
+      "lat": 41.04,
+      "lng": 29.01,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.02, 29.15)",
+      "lat": 41.02,
+      "lng": 29.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (41.02, 29.15)",
+      "lat": 41.02,
+      "lng": 29.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.95, 29.35)",
+      "lat": 40.95,
+      "lng": 29.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.95, 29.35)",
+      "lat": 40.95,
+      "lng": 29.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.88, 29.55)",
+      "lat": 40.88,
+      "lng": 29.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.88, 29.55)",
+      "lat": 40.88,
+      "lng": 29.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.80, 29.75)",
       "lat": 40.8,
-      "lng": 28.5
+      "lng": 29.75,
+      "radiusKm": 2.0
     },
     {
-      "name": "Ege Kıyısı",
-      "lat": 38.4,
-      "lng": 27.1
+      "name": "Marmara Kıyısı (40.80, 29.75)",
+      "lat": 40.8,
+      "lng": 29.75,
+      "radiusKm": 2.0
     },
     {
-      "name": "Akdeniz Kıyısı",
+      "name": "Marmara Kıyısı (40.77, 29.92)",
+      "lat": 40.77,
+      "lng": 29.92,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.77, 29.92)",
+      "lat": 40.77,
+      "lng": 29.92,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.70, 29.75)",
+      "lat": 40.7,
+      "lng": 29.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.70, 29.75)",
+      "lat": 40.7,
+      "lng": 29.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.65, 29.55)",
+      "lat": 40.65,
+      "lng": 29.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.65, 29.55)",
+      "lat": 40.65,
+      "lng": 29.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.60, 29.35)",
+      "lat": 40.6,
+      "lng": 29.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.60, 29.35)",
+      "lat": 40.6,
+      "lng": 29.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.55, 29.15)",
+      "lat": 40.55,
+      "lng": 29.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.55, 29.15)",
+      "lat": 40.55,
+      "lng": 29.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.50, 28.95)",
+      "lat": 40.5,
+      "lng": 28.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.50, 28.95)",
+      "lat": 40.5,
+      "lng": 28.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.45, 28.75)",
+      "lat": 40.45,
+      "lng": 28.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.45, 28.75)",
+      "lat": 40.45,
+      "lng": 28.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.40, 28.55)",
+      "lat": 40.4,
+      "lng": 28.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.40, 28.55)",
+      "lat": 40.4,
+      "lng": 28.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.35, 28.35)",
+      "lat": 40.35,
+      "lng": 28.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.35, 28.35)",
+      "lat": 40.35,
+      "lng": 28.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.30, 28.15)",
+      "lat": 40.3,
+      "lng": 28.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.30, 28.15)",
+      "lat": 40.3,
+      "lng": 28.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.25, 27.95)",
+      "lat": 40.25,
+      "lng": 27.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.25, 27.95)",
+      "lat": 40.25,
+      "lng": 27.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.20, 27.75)",
+      "lat": 40.2,
+      "lng": 27.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.20, 27.75)",
+      "lat": 40.2,
+      "lng": 27.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.15, 27.55)",
+      "lat": 40.15,
+      "lng": 27.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.15, 27.55)",
+      "lat": 40.15,
+      "lng": 27.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.10, 27.35)",
+      "lat": 40.1,
+      "lng": 27.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.10, 27.35)",
+      "lat": 40.1,
+      "lng": 27.35,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.05, 27.15)",
+      "lat": 40.05,
+      "lng": 27.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.05, 27.15)",
+      "lat": 40.05,
+      "lng": 27.15,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.00, 26.95)",
+      "lat": 40.0,
+      "lng": 26.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.00, 26.95)",
+      "lat": 40.0,
+      "lng": 26.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (39.95, 26.75)",
+      "lat": 39.95,
+      "lng": 26.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (39.95, 26.75)",
+      "lat": 39.95,
+      "lng": 26.75,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (39.90, 26.55)",
+      "lat": 39.9,
+      "lng": 26.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (39.90, 26.55)",
+      "lat": 39.9,
+      "lng": 26.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.02, 26.48)",
+      "lat": 40.025,
+      "lng": 26.48,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.15, 26.41)",
+      "lat": 40.15,
+      "lng": 26.41,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.15, 26.41)",
+      "lat": 40.15,
+      "lng": 26.41,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.28, 26.54)",
+      "lat": 40.28,
+      "lng": 26.54,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.41, 26.67)",
+      "lat": 40.41,
+      "lng": 26.67,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.41, 26.67)",
+      "lat": 40.41,
+      "lng": 26.67,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.53, 26.76)",
+      "lat": 40.53,
+      "lng": 26.76,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.65, 26.85)",
+      "lat": 40.65,
+      "lng": 26.85,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.65, 26.85)",
+      "lat": 40.65,
+      "lng": 26.85,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.85, 27.05)",
+      "lat": 40.85,
+      "lng": 27.05,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.85, 27.05)",
+      "lat": 40.85,
+      "lng": 27.05,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.91, 27.30)",
+      "lat": 40.91,
+      "lng": 27.3,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.97, 27.55)",
+      "lat": 40.97,
+      "lng": 27.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.97, 27.55)",
+      "lat": 40.97,
+      "lng": 27.55,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Marmara Kıyısı (40.98, 27.85)",
+      "lat": 40.98,
+      "lng": 27.85,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Ege Kıyısı (39.65, 26.20)",
+      "lat": 39.65,
+      "lng": 26.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (39.45, 26.35)",
+      "lat": 39.45,
+      "lng": 26.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (39.45, 26.35)",
+      "lat": 39.45,
+      "lng": 26.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (39.25, 26.50)",
+      "lat": 39.25,
+      "lng": 26.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (39.25, 26.50)",
+      "lat": 39.25,
+      "lng": 26.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (39.05, 26.65)",
+      "lat": 39.05,
+      "lng": 26.65,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (39.05, 26.65)",
+      "lat": 39.05,
+      "lng": 26.65,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.85, 26.80)",
+      "lat": 38.85,
+      "lng": 26.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.85, 26.80)",
+      "lat": 38.85,
+      "lng": 26.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.65, 26.95)",
+      "lat": 38.65,
+      "lng": 26.95,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.65, 26.95)",
+      "lat": 38.65,
+      "lng": 26.95,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.45, 27.10)",
+      "lat": 38.45,
+      "lng": 27.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.45, 27.10)",
+      "lat": 38.45,
+      "lng": 27.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.25, 27.20)",
+      "lat": 38.25,
+      "lng": 27.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.25, 27.20)",
+      "lat": 38.25,
+      "lng": 27.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.05, 27.25)",
+      "lat": 38.05,
+      "lng": 27.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (38.05, 27.25)",
+      "lat": 38.05,
+      "lng": 27.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.85, 27.30)",
+      "lat": 37.85,
+      "lng": 27.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.85, 27.30)",
+      "lat": 37.85,
+      "lng": 27.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.65, 27.35)",
+      "lat": 37.65,
+      "lng": 27.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.65, 27.35)",
+      "lat": 37.65,
+      "lng": 27.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.45, 27.40)",
+      "lat": 37.45,
+      "lng": 27.4,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.45, 27.40)",
+      "lat": 37.45,
+      "lng": 27.4,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.25, 27.45)",
+      "lat": 37.25,
+      "lng": 27.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.25, 27.45)",
+      "lat": 37.25,
+      "lng": 27.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.05, 27.50)",
+      "lat": 37.05,
+      "lng": 27.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (37.05, 27.50)",
+      "lat": 37.05,
+      "lng": 27.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.85, 27.55)",
+      "lat": 36.85,
+      "lng": 27.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.85, 27.55)",
+      "lat": 36.85,
+      "lng": 27.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.65, 27.65)",
+      "lat": 36.65,
+      "lng": 27.65,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.65, 27.65)",
+      "lat": 36.65,
+      "lng": 27.65,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.45, 27.80)",
+      "lat": 36.45,
+      "lng": 27.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.45, 27.80)",
+      "lat": 36.45,
+      "lng": 27.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.25, 28.00)",
+      "lat": 36.25,
+      "lng": 28.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.25, 28.00)",
+      "lat": 36.25,
+      "lng": 28.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.05, 28.25)",
+      "lat": 36.05,
+      "lng": 28.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.05, 28.25)",
+      "lat": 36.05,
+      "lng": 28.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (35.85, 28.55)",
+      "lat": 35.85,
+      "lng": 28.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (35.85, 28.55)",
+      "lat": 35.85,
+      "lng": 28.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.03, 28.77)",
+      "lat": 36.025,
+      "lng": 28.775,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.20, 29.00)",
+      "lat": 36.2,
+      "lng": 29.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.20, 29.00)",
+      "lat": 36.2,
+      "lng": 29.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.30, 29.20)",
+      "lat": 36.3,
+      "lng": 29.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.40, 29.40)",
+      "lat": 36.4,
+      "lng": 29.4,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.40, 29.40)",
+      "lat": 36.4,
+      "lng": 29.4,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.55, 29.80)",
+      "lat": 36.55,
+      "lng": 29.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.55, 29.80)",
+      "lat": 36.55,
+      "lng": 29.8,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Ege Kıyısı (36.65, 30.05)",
+      "lat": 36.65,
+      "lng": 30.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.88, 30.70)",
+      "lat": 36.88,
+      "lng": 30.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.81, 30.90)",
+      "lat": 36.815,
+      "lng": 30.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.75, 31.10)",
+      "lat": 36.75,
+      "lng": 31.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.75, 31.10)",
+      "lat": 36.75,
+      "lng": 31.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.67, 31.30)",
+      "lat": 36.675,
+      "lng": 31.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.60, 31.50)",
+      "lat": 36.6,
+      "lng": 31.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.60, 31.50)",
+      "lat": 36.6,
+      "lng": 31.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.53, 31.70)",
+      "lat": 36.525,
+      "lng": 31.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.45, 31.90)",
+      "lat": 36.45,
+      "lng": 31.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.45, 31.90)",
+      "lat": 36.45,
+      "lng": 31.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.38, 32.10)",
+      "lat": 36.375,
+      "lng": 32.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.30, 32.30)",
+      "lat": 36.3,
+      "lng": 32.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.30, 32.30)",
+      "lat": 36.3,
+      "lng": 32.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.22, 32.50)",
+      "lat": 36.225,
+      "lng": 32.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.15, 32.70)",
+      "lat": 36.15,
+      "lng": 32.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.15, 32.70)",
+      "lat": 36.15,
+      "lng": 32.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.08, 32.90)",
+      "lat": 36.075,
+      "lng": 32.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.00, 33.10)",
+      "lat": 36.0,
+      "lng": 33.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.00, 33.10)",
+      "lat": 36.0,
+      "lng": 33.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.02, 33.30)",
+      "lat": 36.025,
+      "lng": 33.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.05, 33.50)",
+      "lat": 36.05,
+      "lng": 33.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.05, 33.50)",
+      "lat": 36.05,
+      "lng": 33.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.10, 33.70)",
+      "lat": 36.1,
+      "lng": 33.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.15, 33.90)",
+      "lat": 36.15,
+      "lng": 33.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.15, 33.90)",
+      "lat": 36.15,
+      "lng": 33.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.20, 34.10)",
+      "lat": 36.2,
+      "lng": 34.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.25, 34.30)",
+      "lat": 36.25,
+      "lng": 34.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.25, 34.30)",
+      "lat": 36.25,
+      "lng": 34.3,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.30, 34.50)",
+      "lat": 36.3,
+      "lng": 34.5,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.35, 34.70)",
+      "lat": 36.35,
+      "lng": 34.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.35, 34.70)",
+      "lat": 36.35,
+      "lng": 34.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.40, 34.90)",
+      "lat": 36.4,
+      "lng": 34.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.45, 35.10)",
+      "lat": 36.45,
+      "lng": 35.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.45, 35.10)",
+      "lat": 36.45,
+      "lng": 35.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.55, 35.35)",
+      "lat": 36.55,
+      "lng": 35.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.55, 35.35)",
+      "lat": 36.55,
+      "lng": 35.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.70, 35.45)",
+      "lat": 36.7,
+      "lng": 35.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.70, 35.45)",
+      "lat": 36.7,
+      "lng": 35.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.80, 35.55)",
       "lat": 36.8,
-      "lng": 30.7
+      "lng": 35.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.80, 35.55)",
+      "lat": 36.8,
+      "lng": 35.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.85, 35.70)",
+      "lat": 36.85,
+      "lng": 35.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.85, 35.70)",
+      "lat": 36.85,
+      "lng": 35.7,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.88, 35.90)",
+      "lat": 36.88,
+      "lng": 35.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.88, 35.90)",
+      "lat": 36.88,
+      "lng": 35.9,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.85, 36.05)",
+      "lat": 36.85,
+      "lng": 36.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.85, 36.05)",
+      "lat": 36.85,
+      "lng": 36.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.72, 36.15)",
+      "lat": 36.72,
+      "lng": 36.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.72, 36.15)",
+      "lat": 36.72,
+      "lng": 36.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.60, 36.20)",
+      "lat": 36.6,
+      "lng": 36.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.60, 36.20)",
+      "lat": 36.6,
+      "lng": 36.2,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.50, 36.15)",
+      "lat": 36.5,
+      "lng": 36.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.50, 36.15)",
+      "lat": 36.5,
+      "lng": 36.15,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.40, 36.10)",
+      "lat": 36.4,
+      "lng": 36.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.40, 36.10)",
+      "lat": 36.4,
+      "lng": 36.1,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.30, 36.05)",
+      "lat": 36.3,
+      "lng": 36.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.30, 36.05)",
+      "lat": 36.3,
+      "lng": 36.05,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.20, 36.00)",
+      "lat": 36.2,
+      "lng": 36.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.20, 36.00)",
+      "lat": 36.2,
+      "lng": 36.0,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.12, 35.95)",
+      "lat": 36.12,
+      "lng": 35.95,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.12, 35.95)",
+      "lat": 36.12,
+      "lng": 35.95,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.08, 36.17)",
+      "lat": 36.08,
+      "lng": 36.17,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.08, 36.17)",
+      "lat": 36.08,
+      "lng": 36.17,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.15, 36.25)",
+      "lat": 36.15,
+      "lng": 36.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.15, 36.25)",
+      "lat": 36.15,
+      "lng": 36.25,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.25, 36.35)",
+      "lat": 36.25,
+      "lng": 36.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.25, 36.35)",
+      "lat": 36.25,
+      "lng": 36.35,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.40, 36.45)",
+      "lat": 36.4,
+      "lng": 36.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.40, 36.45)",
+      "lat": 36.4,
+      "lng": 36.45,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.55, 36.55)",
+      "lat": 36.55,
+      "lng": 36.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.55, 36.55)",
+      "lat": 36.55,
+      "lng": 36.55,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.70, 36.65)",
+      "lat": 36.7,
+      "lng": 36.65,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.70, 36.65)",
+      "lat": 36.7,
+      "lng": 36.65,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.85, 36.75)",
+      "lat": 36.85,
+      "lng": 36.75,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.85, 36.75)",
+      "lat": 36.85,
+      "lng": 36.75,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.95, 36.85)",
+      "lat": 36.95,
+      "lng": 36.85,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (36.95, 36.85)",
+      "lat": 36.95,
+      "lng": 36.85,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "Akdeniz Kıyısı (37.05, 36.95)",
+      "lat": 37.05,
+      "lng": 36.95,
+      "radiusKm": 2.5
+    },
+    {
+      "name": "İstanbul Boğazı",
+      "lat": 41.045,
+      "lng": 29.01,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Çatalca Karadeniz Kıyısı",
+      "lat": 41.33,
+      "lng": 28.42,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Silivri Sahili",
+      "lat": 41.07,
+      "lng": 28.25,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Büyükçekmece Sahili",
+      "lat": 41.02,
+      "lng": 28.58,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Kadıköy Sahili",
+      "lat": 40.983,
+      "lng": 29.028,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Maltepe Sahili",
+      "lat": 40.935,
+      "lng": 29.13,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Kartal Sahili",
+      "lat": 40.888,
+      "lng": 29.185,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Tekirdağ Sahili",
+      "lat": 40.98,
+      "lng": 27.51,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Bandırma Sahili",
+      "lat": 40.35,
+      "lng": 27.97,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Çeşme Sahili",
+      "lat": 38.32,
+      "lng": 26.3,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Bodrum Sahili",
+      "lat": 37.03,
+      "lng": 27.43,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Antalya Sahili",
+      "lat": 36.88,
+      "lng": 30.7,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Mersin Sahili",
+      "lat": 36.8,
+      "lng": 34.63,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Karataş Sahili",
+      "lat": 36.57,
+      "lng": 35.38,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Yumurtalık Sahili",
+      "lat": 36.77,
+      "lng": 35.79,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "İskenderun Sahili",
+      "lat": 36.58,
+      "lng": 36.17,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Samandağ Sahili",
+      "lat": 36.08,
+      "lng": 35.95,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Trabzon Sahili",
+      "lat": 41.0,
+      "lng": 39.72,
+      "radiusKm": 2.0
+    },
+    {
+      "name": "Sinop Sahili",
+      "lat": 42.03,
+      "lng": 35.15,
+      "radiusKm": 2.0
     }
   ],
   "lakes": [
     {
-      "name": "Van Gölü",
-      "lat": 38.65,
-      "lng": 43.0,
-      "radiusKm": 45
+      "name": "Büyükçekmece Gölü",
+      "lat": 41.033,
+      "lng": 28.547,
+      "radiusKm": 14
     },
     {
-      "name": "Tuz Gölü",
-      "lat": 38.75,
-      "lng": 33.5,
-      "radiusKm": 25
+      "name": "Küçükçekmece Gölü",
+      "lat": 41.002,
+      "lng": 28.785,
+      "radiusKm": 5
     },
     {
-      "name": "Beyşehir Gölü",
-      "lat": 37.75,
-      "lng": 31.55,
-      "radiusKm": 18
+      "name": "Terkos (Durusu) Gölü",
+      "lat": 41.235,
+      "lng": 28.67,
+      "radiusKm": 10
     },
     {
-      "name": "Eğirdir Gölü",
-      "lat": 37.88,
-      "lng": 30.85,
-      "radiusKm": 12
+      "name": "Sazlıdere Baraj Gölü",
+      "lat": 41.105,
+      "lng": 28.555,
+      "radiusKm": 4
+    },
+    {
+      "name": "Ömerli Baraj Gölü",
+      "lat": 41.04,
+      "lng": 29.38,
+      "radiusKm": 8
     },
     {
       "name": "Sapanca Gölü",
@@ -60,9 +1810,33 @@
       "radiusKm": 10
     },
     {
+      "name": "Ulubat Gölü",
+      "lat": 40.18,
+      "lng": 28.67,
+      "radiusKm": 8
+    },
+    {
       "name": "Manyas Gölü",
       "lat": 40.2,
       "lng": 27.97,
+      "radiusKm": 8
+    },
+    {
+      "name": "Beyşehir Gölü",
+      "lat": 37.75,
+      "lng": 31.55,
+      "radiusKm": 18
+    },
+    {
+      "name": "Eğirdir Gölü",
+      "lat": 37.88,
+      "lng": 30.85,
+      "radiusKm": 12
+    },
+    {
+      "name": "Burdur Gölü",
+      "lat": 37.72,
+      "lng": 30.28,
       "radiusKm": 8
     },
     {
@@ -70,6 +1844,96 @@
       "lat": 37.55,
       "lng": 29.68,
       "radiusKm": 5
+    },
+    {
+      "name": "Van Gölü",
+      "lat": 38.65,
+      "lng": 43.0,
+      "radiusKm": 45
+    },
+    {
+      "name": "Tuz Gölü",
+      "lat": 38.75,
+      "lng": 33.5,
+      "radiusKm": 25
+    },
+    {
+      "name": "Akşehir Gölü",
+      "lat": 38.35,
+      "lng": 31.42,
+      "radiusKm": 10
+    },
+    {
+      "name": "Hazar Gölü",
+      "lat": 38.5,
+      "lng": 39.42,
+      "radiusKm": 8
+    },
+    {
+      "name": "Keban Baraj Gölü",
+      "lat": 38.78,
+      "lng": 39.02,
+      "radiusKm": 20
+    },
+    {
+      "name": "Atatürk Baraj Gölü",
+      "lat": 37.48,
+      "lng": 38.32,
+      "radiusKm": 25
+    },
+    {
+      "name": "Abant Gölü",
+      "lat": 40.6,
+      "lng": 31.28,
+      "radiusKm": 3
+    },
+    {
+      "name": "Yedigöller",
+      "lat": 40.94,
+      "lng": 31.77,
+      "radiusKm": 5
+    },
+    {
+      "name": "Uzungöl",
+      "lat": 40.62,
+      "lng": 40.29,
+      "radiusKm": 3
+    },
+    {
+      "name": "Çıldır Gölü",
+      "lat": 41.0,
+      "lng": 43.38,
+      "radiusKm": 8
+    },
+    {
+      "name": "Gölcük (Isparta)",
+      "lat": 37.82,
+      "lng": 30.48,
+      "radiusKm": 3
+    },
+    {
+      "name": "Bafa Gölü",
+      "lat": 37.5,
+      "lng": 27.52,
+      "radiusKm": 6
+    },
+    {
+      "name": "Kuş Gölü",
+      "lat": 40.2,
+      "lng": 28.05,
+      "radiusKm": 5
+    },
+    {
+      "name": "Sultan Sazlığı",
+      "lat": 38.25,
+      "lng": 35.18,
+      "radiusKm": 8
+    },
+    {
+      "name": "Narlı Göl",
+      "lat": 37.72,
+      "lng": 37.92,
+      "radiusKm": 4
     }
   ],
   "rivers": [
@@ -77,49 +1941,283 @@
       "name": "Sakarya Nehri",
       "lat": 40.75,
       "lng": 30.35,
-      "radiusKm": 2
+      "radiusKm": 4
     },
     {
       "name": "Yeşilırmak",
       "lat": 41.0,
       "lng": 35.5,
-      "radiusKm": 3
+      "radiusKm": 4
     },
     {
       "name": "Kızılırmak",
       "lat": 40.5,
       "lng": 34.0,
-      "radiusKm": 4
+      "radiusKm": 5
     },
     {
       "name": "Fırat Nehri",
       "lat": 38.5,
       "lng": 39.2,
-      "radiusKm": 4
+      "radiusKm": 5
     },
     {
       "name": "Dicle Nehri",
       "lat": 37.9,
       "lng": 40.2,
-      "radiusKm": 3
+      "radiusKm": 4
     },
     {
       "name": "Gediz Nehri",
       "lat": 38.5,
       "lng": 27.1,
-      "radiusKm": 2
+      "radiusKm": 3
     },
     {
       "name": "Büyük Menderes",
       "lat": 37.85,
       "lng": 27.85,
-      "radiusKm": 2
+      "radiusKm": 3
+    },
+    {
+      "name": "Küçük Menderes",
+      "lat": 38.08,
+      "lng": 27.18,
+      "radiusKm": 3
     },
     {
       "name": "Meriç Nehri",
       "lat": 41.0,
       "lng": 26.5,
+      "radiusKm": 3
+    },
+    {
+      "name": "Çoruh Nehri",
+      "lat": 41.02,
+      "lng": 41.72,
+      "radiusKm": 4
+    },
+    {
+      "name": "Aras Nehri",
+      "lat": 40.5,
+      "lng": 43.65,
+      "radiusKm": 4
+    },
+    {
+      "name": "Asi Nehri",
+      "lat": 36.2,
+      "lng": 36.15,
+      "radiusKm": 3
+    },
+    {
+      "name": "Manavgat Nehri",
+      "lat": 36.78,
+      "lng": 31.44,
+      "radiusKm": 3
+    },
+    {
+      "name": "Seyhan Nehri",
+      "lat": 36.99,
+      "lng": 35.32,
+      "radiusKm": 3
+    },
+    {
+      "name": "Ceyhan Nehri",
+      "lat": 37.03,
+      "lng": 35.82,
+      "radiusKm": 3
+    },
+    {
+      "name": "Ceyhan (Osmaniye)",
+      "lat": 37.1,
+      "lng": 36.1,
+      "radiusKm": 3
+    },
+    {
+      "name": "Aksu Çayı (Osmaniye)",
+      "lat": 37.05,
+      "lng": 36.28,
       "radiusKm": 2
+    },
+    {
+      "name": "Susurluk Çayı",
+      "lat": 39.9,
+      "lng": 28.15,
+      "radiusKm": 2
+    },
+    {
+      "name": "Nilüfer Çayı",
+      "lat": 40.2,
+      "lng": 28.95,
+      "radiusKm": 2
+    },
+    {
+      "name": "Melendiz Çayı",
+      "lat": 38.35,
+      "lng": 34.72,
+      "radiusKm": 2
+    },
+    {
+      "name": "Tigris-Euphrates Birleşimi",
+      "lat": 37.05,
+      "lng": 39.05,
+      "radiusKm": 4
+    },
+    {
+      "name": "Sazlıdere",
+      "lat": 41.1,
+      "lng": 28.55,
+      "radiusKm": 1.2
+    },
+    {
+      "name": "Riva Deresi",
+      "lat": 41.2,
+      "lng": 29.22,
+      "radiusKm": 1.0
+    },
+    {
+      "name": "Kağıthane Deresi",
+      "lat": 41.08,
+      "lng": 28.98,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "Kurbağalıdere",
+      "lat": 40.98,
+      "lng": 29.04,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "Göksu Deresi",
+      "lat": 41.02,
+      "lng": 29.02,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "Elmalı Deresi",
+      "lat": 41.05,
+      "lng": 29.08,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "Çatalca Deresi",
+      "lat": 41.15,
+      "lng": 28.48,
+      "radiusKm": 1.0
+    },
+    {
+      "name": "Silivri Deresi",
+      "lat": 41.07,
+      "lng": 28.3,
+      "radiusKm": 1.0
+    },
+    {
+      "name": "Menekşe Deresi",
+      "lat": 41.0,
+      "lng": 28.82,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "Ayamama Deresi",
+      "lat": 41.02,
+      "lng": 28.85,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "İstinye Deresi",
+      "lat": 41.11,
+      "lng": 29.05,
+      "radiusKm": 0.7
+    },
+    {
+      "name": "Büyükçekmece Deresi",
+      "lat": 41.02,
+      "lng": 28.6,
+      "radiusKm": 1.0
+    },
+    {
+      "name": "Ankara Çubuk Deresi",
+      "lat": 40.02,
+      "lng": 32.85,
+      "radiusKm": 1.5
+    },
+    {
+      "name": "Ankara İncesu",
+      "lat": 39.95,
+      "lng": 32.78,
+      "radiusKm": 1.2
+    },
+    {
+      "name": "İzmir Gediz Deltası Kanalı",
+      "lat": 38.45,
+      "lng": 27.08,
+      "radiusKm": 1.5
+    },
+    {
+      "name": "Antalya Düden Deresi",
+      "lat": 36.88,
+      "lng": 30.72,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "Bursa Nilüfer Deresi",
+      "lat": 40.2,
+      "lng": 29.05,
+      "radiusKm": 1.0
+    },
+    {
+      "name": "Trabzon Değirmendere",
+      "lat": 41.0,
+      "lng": 39.73,
+      "radiusKm": 0.8
+    },
+    {
+      "name": "Rize Fırtına Deresi",
+      "lat": 41.08,
+      "lng": 40.52,
+      "radiusKm": 1.2
+    },
+    {
+      "name": "Artvin Çoruh Kolu",
+      "lat": 41.18,
+      "lng": 41.82,
+      "radiusKm": 1.5
+    },
+    {
+      "name": "Van Bendimahi Çayı",
+      "lat": 38.65,
+      "lng": 43.05,
+      "radiusKm": 1.5
+    },
+    {
+      "name": "Diyarbakır Dicle Kolu",
+      "lat": 37.92,
+      "lng": 40.22,
+      "radiusKm": 1.5
+    },
+    {
+      "name": "Gaziantep Alleben Çayı",
+      "lat": 37.07,
+      "lng": 37.38,
+      "radiusKm": 1.0
+    },
+    {
+      "name": "Adana Seyhan Kolu",
+      "lat": 36.99,
+      "lng": 35.3,
+      "radiusKm": 1.5
+    },
+    {
+      "name": "Samsun Mert Irmağı",
+      "lat": 41.28,
+      "lng": 36.33,
+      "radiusKm": 1.2
+    },
+    {
+      "name": "Edirne Tunca",
+      "lat": 41.67,
+      "lng": 26.55,
+      "radiusKm": 1.5
     }
   ],
   "mountainZones": [
@@ -152,6 +2250,200 @@
       "lat": 39.7,
       "lng": 44.3,
       "radiusKm": 25
+    },
+    {
+      "name": "Ilgaz Dağları",
+      "lat": 41.08,
+      "lng": 33.77,
+      "radiusKm": 18
+    },
+    {
+      "name": "Bolkar Dağları",
+      "lat": 37.45,
+      "lng": 34.35,
+      "radiusKm": 20
+    },
+    {
+      "name": "Honaz Dağı",
+      "lat": 37.82,
+      "lng": 29.28,
+      "radiusKm": 12
+    },
+    {
+      "name": "Kaz Dağları",
+      "lat": 39.78,
+      "lng": 26.85,
+      "radiusKm": 15
+    },
+    {
+      "name": "Yıldız Dağları",
+      "lat": 41.95,
+      "lng": 27.4,
+      "radiusKm": 12
+    },
+    {
+      "name": "Çatalca Yüksekleri",
+      "lat": 41.25,
+      "lng": 28.55,
+      "radiusKm": 10
+    },
+    {
+      "name": "Süphan Dağı",
+      "lat": 38.92,
+      "lng": 42.83,
+      "radiusKm": 18
+    },
+    {
+      "name": "Nemrut Dağı",
+      "lat": 38.65,
+      "lng": 42.23,
+      "radiusKm": 12
+    },
+    {
+      "name": "Beydağları",
+      "lat": 36.55,
+      "lng": 30.45,
+      "radiusKm": 15
+    },
+    {
+      "name": "Geyik Dağları",
+      "lat": 37.05,
+      "lng": 31.55,
+      "radiusKm": 12
+    },
+    {
+      "name": "Aladağlar",
+      "lat": 37.55,
+      "lng": 35.05,
+      "radiusKm": 20
+    },
+    {
+      "name": "Nur (Amanos) Dağları",
+      "lat": 36.85,
+      "lng": 36.35,
+      "radiusKm": 25
+    },
+    {
+      "name": "Gavur Dağları",
+      "lat": 37.15,
+      "lng": 36.55,
+      "radiusKm": 18
+    },
+    {
+      "name": "Mercan Dağları",
+      "lat": 39.65,
+      "lng": 41.25,
+      "radiusKm": 18
+    },
+    {
+      "name": "Kartepe",
+      "lat": 40.68,
+      "lng": 30.08,
+      "radiusKm": 8
+    },
+    {
+      "name": "Sarıkamış",
+      "lat": 40.33,
+      "lng": 42.58,
+      "radiusKm": 15
+    },
+    {
+      "name": "Cilo Dağları",
+      "lat": 37.45,
+      "lng": 44.08,
+      "radiusKm": 20
+    }
+  ],
+  "forestZones": [
+    {
+      "name": "Belgrad Ormanı",
+      "lat": 41.18,
+      "lng": 28.99,
+      "radiusKm": 8
+    },
+    {
+      "name": "Çatalca Ormanları",
+      "lat": 41.22,
+      "lng": 28.48,
+      "radiusKm": 15
+    },
+    {
+      "name": "Istranca Ormanları",
+      "lat": 41.55,
+      "lng": 28.05,
+      "radiusKm": 25
+    },
+    {
+      "name": "Kaz Dağları Ormanı",
+      "lat": 39.78,
+      "lng": 26.85,
+      "radiusKm": 12
+    },
+    {
+      "name": "Yedigöller Ormanı",
+      "lat": 40.94,
+      "lng": 31.77,
+      "radiusKm": 8
+    },
+    {
+      "name": "Olympos Ormanı",
+      "lat": 36.4,
+      "lng": 30.47,
+      "radiusKm": 10
+    },
+    {
+      "name": "Kuzey Anadolu Ormanları",
+      "lat": 41.3,
+      "lng": 32.5,
+      "radiusKm": 40
+    },
+    {
+      "name": "Karadeniz Kıyı Ormanları",
+      "lat": 41.0,
+      "lng": 39.5,
+      "radiusKm": 30
+    },
+    {
+      "name": "Toros Ormanları",
+      "lat": 37.1,
+      "lng": 33.8,
+      "radiusKm": 35
+    },
+    {
+      "name": "Sarıyer Kilyos Ormanı",
+      "lat": 41.25,
+      "lng": 29.03,
+      "radiusKm": 6
+    },
+    {
+      "name": "Atatürk Arboretumu Bölgesi",
+      "lat": 41.18,
+      "lng": 29.02,
+      "radiusKm": 3
+    },
+    {
+      "name": "Polonezköy Ormanı",
+      "lat": 41.12,
+      "lng": 29.22,
+      "radiusKm": 5
+    },
+    {
+      "name": "Marmaris Ormanları",
+      "lat": 36.85,
+      "lng": 28.28,
+      "radiusKm": 12
+    },
+    {
+      "name": "Fethiye Çam Ormanları",
+      "lat": 36.62,
+      "lng": 29.12,
+      "radiusKm": 10
+    },
+    {
+      "name": "Artvin Ormanları",
+      "lat": 41.18,
+      "lng": 41.82,
+      "radiusKm": 20
     }
   ]
 }

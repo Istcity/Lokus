@@ -8,30 +8,44 @@ private struct CompareRegionMetrics: Identifiable {
     let liveHousePrice: Double
     let liveLandPrice: Double
     let rentalYieldPercent: Double
+    let lokusScoreTotal: Int
+    let lokusGrade: String
+    let lokusComponents: [LokusScoreComponent]
     let valueScore: Double
 
     var id: UUID { location.id }
 }
 
-/// En fazla 3 favori bölgeyi yan yana karşılaştırır — canlı metrikler ve PDF dışa aktarım.
+/// En fazla 3 bölgeyi yan yana karşılaştırır — skor, canlı metrikler ve PDF.
 struct CompareRegionsView: View {
     @Environment(\.dismiss) private var dismiss
     let locations: [SavedLocation]
 
     @State private var sharePayload: SharePayload?
     @State private var showPremiumExportAlert = false
+    @State private var isWatchingAd = false
 
     private var metrics: [CompareRegionMetrics] {
         locations.map { location in
             let live = liveEstimate(for: location)
             let yield = RentalYieldAnalyzer.yield(at: location.coordinate)?.yieldPercent ?? 0
             let infraScore = Double(infrastructureCount(location.village.infrastructure))
-            let valueScore = (yield * 10) + infraScore - (live.house / 50_000)
+            let estimate = priceEstimate(for: location)
+            let score = LokusScoreService.compute(
+                priceEstimate: estimate,
+                verification: nil,
+                infrastructure: location.village.infrastructure,
+                nearestFaultKm: nil
+            )
+            let valueScore = Double(score.total) + (yield * 4) + infraScore - (live.house / 80_000)
             return CompareRegionMetrics(
                 location: location,
                 liveHousePrice: live.house,
                 liveLandPrice: live.land,
                 rentalYieldPercent: yield,
+                lokusScoreTotal: score.total,
+                lokusGrade: score.grade,
+                lokusComponents: score.components,
                 valueScore: valueScore
             )
         }
@@ -43,20 +57,49 @@ struct CompareRegionsView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView(.horizontal) {
-                HStack(alignment: .top, spacing: 12) {
-                    ForEach(metrics) { item in
-                        compareCard(for: item, isBestValue: item.id == bestValueId)
-                            .frame(width: 260)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    if metrics.count >= 2 {
+                        CompareScoreRadarView(
+                            scores: metrics.map {
+                                (name: $0.location.name, total: $0.lokusScoreTotal, components: $0.lokusComponents)
+                            }
+                        )
+                        .padding(.horizontal)
+
+                        CompareInvestorSummaryView(
+                            metrics: metrics.map {
+                                (
+                                    name: $0.location.name,
+                                    score: $0.lokusScoreTotal,
+                                    grade: $0.lokusGrade,
+                                    house: $0.liveHousePrice,
+                                    yield: $0.rentalYieldPercent,
+                                    isBest: $0.id == bestValueId
+                                )
+                            }
+                        )
+                        .padding(.horizontal)
+                    }
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(alignment: .top, spacing: 12) {
+                            ForEach(metrics) { item in
+                                compareCard(for: item, isBestValue: item.id == bestValueId)
+                                    .frame(width: 260)
+                            }
+                        }
+                        .padding(.horizontal)
                     }
                 }
-                .padding()
+                .padding(.vertical)
             }
             .navigationTitle("Karşılaştırma")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Kapat") { dismiss() }
+                        .accessibilityIdentifier("compare.close")
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
@@ -71,13 +114,18 @@ struct CompareRegionsView: View {
                         Image(systemName: "square.and.arrow.up")
                     }
                     .disabled(locations.isEmpty)
+                    .accessibilityIdentifier("compare.export")
                 }
             }
             .sheet(item: $sharePayload) { payload in
                 ShareSheet(items: [payload.url])
             }
-            .alert("Premium gerekli", isPresented: $showPremiumExportAlert) {
+            .alert("Premium veya reklam", isPresented: $showPremiumExportAlert) {
                 Button("Tamam", role: .cancel) {}
+                Button(isWatchingAd ? "Yükleniyor…" : "Reklam İzle") {
+                    Task { await watchAdAndExport() }
+                }
+                .disabled(isWatchingAd)
             } message: {
                 Text(PremiumFeatureGate.exportDenialMessage)
             }
@@ -101,6 +149,21 @@ struct CompareRegionsView: View {
             Text("\(item.location.districtName), \(item.location.provinceName)")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            HStack {
+                Text("Lokus Skoru")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text("\(item.lokusScoreTotal) · \(item.lokusGrade)")
+                    .font(.title3.bold())
+                    .foregroundStyle(Color(item.lokusScoreTotal >= 75 ? "SuccessGreen" : item.lokusScoreTotal >= 50 ? "WarningAmber" : "DangerRed"))
+            }
+
+            ProgressView(value: Double(item.lokusScoreTotal), total: Double(LokusScoreService.maxTotal))
+                .tint(Color(item.lokusScoreTotal >= 75 ? "SuccessGreen" : item.lokusScoreTotal >= 50 ? "WarningAmber" : "DangerRed"))
+
+            investorMiniBullets(for: item)
 
             Divider()
 
@@ -130,25 +193,46 @@ struct CompareRegionsView: View {
     }
 
     private func liveEstimate(for location: SavedLocation) -> (house: Double, land: Double) {
+        let estimate = priceEstimate(for: location)
+        return (
+            estimate?.housePricePerM2 ?? location.village.housePricePerM2,
+            estimate?.landPricePerM2 ?? location.village.landPricePerM2
+        )
+    }
+
+    private func priceEstimate(for location: SavedLocation) -> PriceEstimate? {
         guard let (province, district) = try? AdministrativeDataStore.shared.district(
             provinceName: location.provinceName,
             districtName: location.districtName
-        ) else {
-            return (location.village.housePricePerM2, location.village.landPricePerM2)
-        }
-        let estimate = RegionEstimator.priceEstimate(
+        ) else { return nil }
+        return RegionEstimator.priceEstimate(
             at: location.coordinate,
             settlementName: location.name,
             district: district,
             province: province,
             isSettlementNeighborhood: true
         )
-        return (estimate.housePricePerM2, estimate.landPricePerM2)
     }
 
     private func infrastructureCount(_ infra: Infrastructure) -> Int {
         [infra.electricity, infra.water, infra.naturalGas, infra.road, infra.internet, infra.publicTransport, infra.fiber]
             .filter { $0 }.count
+    }
+
+    private func investorMiniBullets(for item: CompareRegionMetrics) -> some View {
+        let risk: String = {
+            if item.lokusScoreTotal >= 75 { return "Risk görece düşük" }
+            if item.lokusScoreTotal >= 50 { return "Orta risk — doğrulama önerilir" }
+            return "Yüksek belirsizlik"
+        }()
+        return VStack(alignment: .leading, spacing: 2) {
+            Text("• \(risk)")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+            Text("• Değer: \(Int(item.liveHousePrice).formatted()) ₺/m² · kira \(String(format: "%.1f%%", item.rentalYieldPercent))")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
     }
 
     private func metric(_ title: String, value: String, highlight: Bool = false) -> some View {
@@ -167,6 +251,13 @@ struct CompareRegionsView: View {
         Image(systemName: icon)
             .font(.caption)
             .foregroundStyle(active ? Color("SuccessGreen") : Color("TextSecondary").opacity(0.3))
+    }
+
+    private func watchAdAndExport() async {
+        isWatchingAd = true
+        defer { isWatchingAd = false }
+        guard await PremiumFeatureGate.unlockExportWithRewardedAd() else { return }
+        exportPDF()
     }
 
     private func exportPDF() {

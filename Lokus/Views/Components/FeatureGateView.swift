@@ -24,7 +24,10 @@ struct FeatureGateView<Content: View>: View {
     @State private var errorText = ""
 
     private var hasAccess: Bool {
-        PremiumAccess.hasPremium(isSubscribed: revenueCat.isPremium)
+        PremiumAccess.hasFeatureAccess(
+            isSubscribed: revenueCat.isPremium,
+            unlockedByAd: RewardedUnlockStatus.isActive
+        )
     }
 
     init(
@@ -53,6 +56,17 @@ struct FeatureGateView<Content: View>: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+
+                Button {
+                    Task {
+                        _ = await PremiumFeatureGate.unlockExportWithRewardedAd()
+                    }
+                } label: {
+                    Label("Reklam İzle (geçici erişim)", systemImage: "play.rectangle.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("gate.watchAd")
 
                 if revenueCat.isConfigured, !revenueCat.hasPremiumAccess {
                     Button {

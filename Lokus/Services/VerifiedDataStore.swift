@@ -86,6 +86,7 @@ final class VerifiedDataStore {
             ("tcmb_province_prices", "TCMB il fiyatları", "tcmb_province_prices"),
             ("municipal_rayic_references", "Belediye rayiç cetveli", "municipal_rayic_references"),
             ("settlement_reference_prices", "Yerleşim referans fiyatları", "settlement_reference_prices"),
+            ("settlement_search_index", "Mahalle arama indeksi", "settlement_search_index"),
             ("turkey_public_facilities", "Hastane ve okullar", "turkey_public_facilities"),
             ("turkey_geography", "Türkiye coğrafyası", "turkey_geography"),
             ("water_landscape", "Su / manzara", "water_landscape"),

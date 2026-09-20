@@ -100,11 +100,11 @@ enum MarketPremiumStore {
         }()
 
         if let refTCMB, refTCMB > 0 {
-            return min(max(row.housePerM2 / refTCMB, 1.0), 3.5)
+            return min(max(row.housePerM2 / refTCMB, 0.55), 4.0)
         }
 
         guard tcmbHousePerM2 > 0 else { return nil }
-        return min(max(row.housePerM2 / tcmbHousePerM2, 1.0), 3.5)
+        return min(max(row.housePerM2 / tcmbHousePerM2, 0.55), 4.0)
     }
 
     /// Ham (ölçeksiz) ilçe referansı var mı.

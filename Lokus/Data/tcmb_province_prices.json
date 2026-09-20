@@ -1,0 +1,617 @@
+{
+  "version": "2026-06",
+  "lastUpdated": "2026-06-28",
+  "period": "2026-Q1",
+  "nationalAverage": 48291,
+  "source": "TCMB EVDS datagroup=bie_birimfiyat",
+  "provinces": {
+    "1": {
+      "plateNumber": 1,
+      "provinceName": "Adana",
+      "housePricePerM2": 38369,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ADANA"
+    },
+    "2": {
+      "plateNumber": 2,
+      "provinceName": "Adıyaman",
+      "housePricePerM2": 22743,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ADIYAMAN"
+    },
+    "3": {
+      "plateNumber": 3,
+      "provinceName": "Afyonkarahisar",
+      "housePricePerM2": 33333,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_AFYON"
+    },
+    "4": {
+      "plateNumber": 4,
+      "provinceName": "Ağrı",
+      "housePricePerM2": 19935,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_AGRI"
+    },
+    "5": {
+      "plateNumber": 5,
+      "provinceName": "Amasya",
+      "housePricePerM2": 34168,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_AMASYA"
+    },
+    "6": {
+      "plateNumber": 6,
+      "provinceName": "Ankara",
+      "housePricePerM2": 44036,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ANK"
+    },
+    "7": {
+      "plateNumber": 7,
+      "provinceName": "Antalya",
+      "housePricePerM2": 54443,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ANTALYA"
+    },
+    "8": {
+      "plateNumber": 8,
+      "provinceName": "Artvin",
+      "housePricePerM2": 30242,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ARTVIN"
+    },
+    "9": {
+      "plateNumber": 9,
+      "provinceName": "Aydın",
+      "housePricePerM2": 46081,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_AYDIN"
+    },
+    "10": {
+      "plateNumber": 10,
+      "provinceName": "Balıkesir",
+      "housePricePerM2": 45904,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BALIKESIR"
+    },
+    "11": {
+      "plateNumber": 11,
+      "provinceName": "Bilecik",
+      "housePricePerM2": 32500,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BILECIK"
+    },
+    "12": {
+      "plateNumber": 12,
+      "provinceName": "Bingöl",
+      "housePricePerM2": 28656,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BINGOL"
+    },
+    "13": {
+      "plateNumber": 13,
+      "provinceName": "Bitlis",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BITLIS"
+    },
+    "14": {
+      "plateNumber": 14,
+      "provinceName": "Bolu",
+      "housePricePerM2": 40323,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BOLU"
+    },
+    "15": {
+      "plateNumber": 15,
+      "provinceName": "Burdur",
+      "housePricePerM2": 33962,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BURDUR"
+    },
+    "16": {
+      "plateNumber": 16,
+      "provinceName": "Bursa",
+      "housePricePerM2": 39327,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BURSA"
+    },
+    "17": {
+      "plateNumber": 17,
+      "provinceName": "Çanakkale",
+      "housePricePerM2": 49164,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_CANAKKALE"
+    },
+    "18": {
+      "plateNumber": 18,
+      "provinceName": "Çankırı",
+      "housePricePerM2": 28696,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_CANKIRI"
+    },
+    "19": {
+      "plateNumber": 19,
+      "provinceName": "Çorum",
+      "housePricePerM2": 28951,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_CORUM"
+    },
+    "20": {
+      "plateNumber": 20,
+      "provinceName": "Denizli",
+      "housePricePerM2": 40428,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_DENIZLI"
+    },
+    "21": {
+      "plateNumber": 21,
+      "provinceName": "Diyarbakır",
+      "housePricePerM2": 34277,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_DIYARBAKIR"
+    },
+    "22": {
+      "plateNumber": 22,
+      "provinceName": "Edirne",
+      "housePricePerM2": 41361,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_EDIRNE"
+    },
+    "23": {
+      "plateNumber": 23,
+      "provinceName": "Elazığ",
+      "housePricePerM2": 28409,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ELAZIG"
+    },
+    "24": {
+      "plateNumber": 24,
+      "provinceName": "Erzincan",
+      "housePricePerM2": 32258,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ERZINCAN"
+    },
+    "25": {
+      "plateNumber": 25,
+      "provinceName": "Erzurum",
+      "housePricePerM2": 26245,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ERZURUM"
+    },
+    "26": {
+      "plateNumber": 26,
+      "provinceName": "Eskişehir",
+      "housePricePerM2": 37465,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ESKISEHIR"
+    },
+    "27": {
+      "plateNumber": 27,
+      "provinceName": "Gaziantep",
+      "housePricePerM2": 31170,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ANTEP"
+    },
+    "28": {
+      "plateNumber": 28,
+      "provinceName": "Giresun",
+      "housePricePerM2": 30519,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_GIRESUN"
+    },
+    "31": {
+      "plateNumber": 31,
+      "provinceName": "Hatay",
+      "housePricePerM2": 26923,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_HATAY"
+    },
+    "32": {
+      "plateNumber": 32,
+      "provinceName": "Isparta",
+      "housePricePerM2": 36207,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ISPARTA"
+    },
+    "33": {
+      "plateNumber": 33,
+      "provinceName": "Mersin",
+      "housePricePerM2": 37068,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_MERSIN"
+    },
+    "34": {
+      "plateNumber": 34,
+      "provinceName": "İstanbul",
+      "housePricePerM2": 79306,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_IST"
+    },
+    "35": {
+      "plateNumber": 35,
+      "provinceName": "İzmir",
+      "housePricePerM2": 52456,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_IZM"
+    },
+    "36": {
+      "plateNumber": 36,
+      "provinceName": "Kars",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KARS"
+    },
+    "37": {
+      "plateNumber": 37,
+      "provinceName": "Kastamonu",
+      "housePricePerM2": 36364,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KASTAMONU"
+    },
+    "38": {
+      "plateNumber": 38,
+      "provinceName": "Kayseri",
+      "housePricePerM2": 27879,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KAYSERI"
+    },
+    "39": {
+      "plateNumber": 39,
+      "provinceName": "Kırklareli",
+      "housePricePerM2": 40530,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KIRKLARELI"
+    },
+    "40": {
+      "plateNumber": 40,
+      "provinceName": "Kırşehir",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KIRSEHIR"
+    },
+    "41": {
+      "plateNumber": 41,
+      "provinceName": "Kocaeli",
+      "housePricePerM2": 42338,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KOCAELI"
+    },
+    "42": {
+      "plateNumber": 42,
+      "provinceName": "Konya",
+      "housePricePerM2": 34796,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KONYA"
+    },
+    "43": {
+      "plateNumber": 43,
+      "provinceName": "Kütahya",
+      "housePricePerM2": 30857,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KUTAHYA"
+    },
+    "44": {
+      "plateNumber": 44,
+      "provinceName": "Malatya",
+      "housePricePerM2": 24070,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_MALATYA"
+    },
+    "45": {
+      "plateNumber": 45,
+      "provinceName": "Manisa",
+      "housePricePerM2": 39555,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_MANISA"
+    },
+    "46": {
+      "plateNumber": 46,
+      "provinceName": "Kahramanmaraş",
+      "housePricePerM2": 27734,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_MARAS"
+    },
+    "47": {
+      "plateNumber": 47,
+      "provinceName": "Mardin",
+      "housePricePerM2": 21154,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_MARDIN"
+    },
+    "48": {
+      "plateNumber": 48,
+      "provinceName": "Muğla",
+      "housePricePerM2": 79110,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_MUGLA"
+    },
+    "49": {
+      "plateNumber": 49,
+      "provinceName": "Muş",
+      "housePricePerM2": 26396,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_MUS"
+    },
+    "50": {
+      "plateNumber": 50,
+      "provinceName": "Nevşehir",
+      "housePricePerM2": 33721,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_NEVSEHIR"
+    },
+    "51": {
+      "plateNumber": 51,
+      "provinceName": "Niğde",
+      "housePricePerM2": 30060,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_NIGDE"
+    },
+    "52": {
+      "plateNumber": 52,
+      "provinceName": "Ordu",
+      "housePricePerM2": 37239,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ORDU"
+    },
+    "53": {
+      "plateNumber": 53,
+      "provinceName": "Rize",
+      "housePricePerM2": 38462,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_RIZE"
+    },
+    "54": {
+      "plateNumber": 54,
+      "provinceName": "Sakarya",
+      "housePricePerM2": 39348,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_SAKARYA"
+    },
+    "55": {
+      "plateNumber": 55,
+      "provinceName": "Samsun",
+      "housePricePerM2": 34374,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_SAMSUN"
+    },
+    "56": {
+      "plateNumber": 56,
+      "provinceName": "Siirt",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_SIIRT"
+    },
+    "57": {
+      "plateNumber": 57,
+      "provinceName": "Sinop",
+      "housePricePerM2": 39091,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_SINOP"
+    },
+    "58": {
+      "plateNumber": 58,
+      "provinceName": "Sivas",
+      "housePricePerM2": 28169,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_SIVAS"
+    },
+    "59": {
+      "plateNumber": 59,
+      "provinceName": "Tekirdağ",
+      "housePricePerM2": 38997,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_TEKIRDAG"
+    },
+    "60": {
+      "plateNumber": 60,
+      "provinceName": "Tokat",
+      "housePricePerM2": 33173,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_TOKAT"
+    },
+    "61": {
+      "plateNumber": 61,
+      "provinceName": "Trabzon",
+      "housePricePerM2": 34866,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_TRABZON"
+    },
+    "63": {
+      "plateNumber": 63,
+      "provinceName": "Şanlıurfa",
+      "housePricePerM2": 25448,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_URFA"
+    },
+    "64": {
+      "plateNumber": 64,
+      "provinceName": "Uşak",
+      "housePricePerM2": 29596,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_USAK"
+    },
+    "65": {
+      "plateNumber": 65,
+      "provinceName": "Van",
+      "housePricePerM2": 34258,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_VAN"
+    },
+    "66": {
+      "plateNumber": 66,
+      "provinceName": "Yozgat",
+      "housePricePerM2": 25000,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_YOZGAT"
+    },
+    "67": {
+      "plateNumber": 67,
+      "provinceName": "Zonguldak",
+      "housePricePerM2": 38414,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_ZONGULDAK"
+    },
+    "68": {
+      "plateNumber": 68,
+      "provinceName": "Aksaray",
+      "housePricePerM2": 32258,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_AKSARAY"
+    },
+    "70": {
+      "plateNumber": 70,
+      "provinceName": "Karaman",
+      "housePricePerM2": 30328,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KARAMAN"
+    },
+    "71": {
+      "plateNumber": 71,
+      "provinceName": "Kırıkkale",
+      "housePricePerM2": 28387,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KIRIKKALE"
+    },
+    "72": {
+      "plateNumber": 72,
+      "provinceName": "Batman",
+      "housePricePerM2": 26836,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BATMAN"
+    },
+    "73": {
+      "plateNumber": 73,
+      "provinceName": "Şırnak",
+      "housePricePerM2": 23696,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_SIRNAK"
+    },
+    "74": {
+      "plateNumber": 74,
+      "provinceName": "Bartın",
+      "housePricePerM2": 44540,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_BARTIN"
+    },
+    "76": {
+      "plateNumber": 76,
+      "provinceName": "Iğdır",
+      "housePricePerM2": 28358,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_IGDIR"
+    },
+    "77": {
+      "plateNumber": 77,
+      "provinceName": "Yalova",
+      "housePricePerM2": 39338,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_YALOVA"
+    },
+    "78": {
+      "plateNumber": 78,
+      "provinceName": "Karabük",
+      "housePricePerM2": 35209,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KARABUK"
+    },
+    "79": {
+      "plateNumber": 79,
+      "provinceName": "Kilis",
+      "housePricePerM2": 26056,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_KILIS"
+    },
+    "80": {
+      "plateNumber": 80,
+      "provinceName": "Osmaniye",
+      "housePricePerM2": 24768,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_OSMANIYE"
+    },
+    "81": {
+      "plateNumber": 81,
+      "provinceName": "Düzce",
+      "housePricePerM2": 30488,
+      "period": "2026-Q1",
+      "source": "TCMB EVDS — Konut Birim Fiyatları",
+      "field": "TP_BIRIMFIYAT_DUZCE"
+    }
+  }
+}

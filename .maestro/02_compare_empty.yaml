@@ -1,0 +1,16 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Karşılaştır"
+    timeout: 15000
+- tapOn: "Karşılaştır"
+- assertVisible:
+    text: "Karşılaştırılacak bölge yok|Karşılaştırılacak favori yok|En fazla 3 bölge"
+- assertVisible:
+    text: "Keşfet’e git|Keşfet'e git"
+    optional: true
+- tapOn:
+    text: "Keşfet’e git|Keşfet'e git"
+    optional: true
+- takeScreenshot: compare_empty

@@ -44,6 +44,12 @@ enum DeepLinkHandler {
                 AppRouter.shared.openTapuGlossary()
             case "piyasa", "market":
                 AppRouter.shared.selectedTab = .market
+            case "karsilastir", "karşılaştır", "compare":
+                AppRouter.shared.openCompare()
+            case "belgeler", "documents":
+                AppRouter.shared.selectedTab = .documents
+            case "profil", "profile":
+                AppRouter.shared.selectedTab = .profile
             default:
                 AppRouter.shared.selectedTab = .explore
             }
@@ -58,6 +64,7 @@ enum DeepLinkHandler {
         case .explore: host = "kesfet"
         case .roi: host = "fizibilite"
         case .market: host = "piyasa"
+        case .compare: host = "karsilastir"
         case .documents: host = "belgeler"
         case .profile: host = "profil"
         }
@@ -69,5 +76,18 @@ enum DeepLinkHandler {
             URLQueryItem(name: "lon", value: String(format: "%.5f", coordinate.longitude))
         ]
         return components.url ?? URL(string: "lokus://kesfet")!
+    }
+
+    /// WhatsApp / paylaşım için kısa Türkçe metin + deep link.
+    static func shareMessage(
+        coordinate: CLLocationCoordinate2D,
+        placeName: String,
+        regionLine: String? = nil
+    ) -> String {
+        let url = shareURL(for: coordinate)
+        if let regionLine, !regionLine.isEmpty {
+            return "Lokus’ta \(placeName) (\(regionLine)) konum analizine bak: \(url.absoluteString)"
+        }
+        return "Lokus’ta \(placeName) konum analizine bak: \(url.absoluteString)"
     }
 }

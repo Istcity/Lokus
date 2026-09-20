@@ -93,7 +93,8 @@ enum RegionEstimator {
         district: DistrictIndex,
         province: ProvinceIndex,
         population: Int? = nil,
-        isSettlementNeighborhood: Bool = true
+        isSettlementNeighborhood: Bool = true,
+        settlementApiId: Int? = nil
     ) -> PriceEstimate {
         if let coordinate {
             return PriceEngine.estimateLocalized(
@@ -102,7 +103,8 @@ enum RegionEstimator {
                 district: district,
                 province: province,
                 population: population,
-                isSettlementNeighborhood: isSettlementNeighborhood
+                isSettlementNeighborhood: isSettlementNeighborhood,
+                settlementApiId: settlementApiId
             )
         }
         return PriceEngine.estimate(
@@ -111,7 +113,14 @@ enum RegionEstimator {
             district: district,
             province: province,
             population: population,
-            isSettlementNeighborhood: isSettlementNeighborhood
+            isSettlementNeighborhood: isSettlementNeighborhood,
+            settlementContext: PriceEngine.SettlementPricingContext(
+                districtId: district.apiId,
+                provincePlate: province.plateNumber,
+                settlementApiId: settlementApiId,
+                settlementName: settlementName,
+                coordinate: nil
+            )
         )
     }
 

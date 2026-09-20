@@ -1,0 +1,46 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "İleri|Başla|Allow|Allow Once|İzin Ver|Sonraki|Continue|Önemli Uyarı|Keşfet|Piyasa"
+    timeout: 25000
+- takeScreenshot: cold_start
+- runFlow:
+    when:
+      visible: "Allow|Allow Once|İzin Ver|Continue|Ask App Not to Track"
+    commands:
+      - tapOn:
+          text: "Allow|Allow Once|İzin Ver|Continue|Ask App Not to Track"
+          optional: true
+- runFlow:
+    when:
+      visible: "İleri"
+    commands:
+      - tapOn: "İleri"
+      - tapOn:
+          text: "İleri"
+          optional: true
+      - tapOn:
+          text: "İleri"
+          optional: true
+- runFlow:
+    when:
+      visible: "Başla"
+    commands:
+      - tapOn: "Başla"
+- takeScreenshot: after_onboarding
+- scroll
+- scroll
+- tapOn:
+    text: "Uygulamayı kullanarak.*"
+    optional: true
+- tapOn:
+    text: ".*kabul etmiş.*"
+    optional: true
+- tapOn:
+    text: "Anladım, Devam Et"
+    optional: true
+- takeScreenshot: after_disclaimer
+- assertVisible:
+    text: "Keşfet|Piyasa|Karşılaştır"

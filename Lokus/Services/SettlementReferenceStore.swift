@@ -79,6 +79,11 @@ enum SettlementReferenceStore {
 
     static func reloadCache() {
         cachedIndex = nil
+        searchLock.lock()
+        searchEntries = nil
+        searchBuckets = [:]
+        searchLoadTask = nil
+        searchLock.unlock()
     }
 
     /// Seçilen yerleşimin önceden hesaplanmış 3 referans ortalaması (veya en yakın kayıt).
@@ -292,6 +297,198 @@ enum SettlementReferenceStore {
             settlementName: settlementName,
             coordinate: nil
         )?.coordinate
+    }
+
+    struct SearchItem: Identifiable {
+        let id: Int
+        let name: String
+        let isVillage: Bool
+        let districtName: String
+        let provinceName: String
+        let coordinate: CLLocationCoordinate2D
+    }
+
+    private struct SearchIndexFile: Codable {
+        let version: String
+        let count: Int
+        let items: [SearchIndexRow]
+    }
+
+    private struct SearchIndexRow: Codable {
+        let id: Int
+        let name: String
+        let key: String
+        let district: String
+        let province: String
+        let village: Bool
+        let lat: Double
+        let lng: Double
+    }
+
+    private struct SearchEntry {
+        let id: Int
+        let name: String
+        let key: String
+        let isVillage: Bool
+        let districtName: String
+        let provinceName: String
+        let lat: Double
+        let lng: Double
+    }
+
+    private static var searchEntries: [SearchEntry]?
+    private static var searchBuckets: [String: [Int]] = [:]
+    private static var searchLoadTask: Task<Void, Never>?
+    private static let searchLock = NSLock()
+
+    /// Keşfet açılışında arama indeksini arka planda hazırlar (UI kilidi olmasın).
+    static func preloadSearchIndex() {
+        searchLock.lock()
+        let ready = searchEntries != nil
+        let loading = searchLoadTask != nil
+        searchLock.unlock()
+        guard !ready, !loading else { return }
+
+        let task = Task.detached(priority: .utility) {
+            _ = Self.loadSearchCatalog()
+        }
+        searchLock.lock()
+        searchLoadTask = task
+        searchLock.unlock()
+    }
+
+    /// Mahalle/köy adına göre hafif indeksle ara.
+    static func search(query: String, limit: Int = 40) -> [SearchItem] {
+        var cleaned = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lower = GeoUtils.turkishLowercased(cleaned)
+        for suffix in [" mahallesi", " mahalle", " mah.", " mh.", " mh", " köyü", " koyu", " köy", " koy"]
+        where lower.hasSuffix(suffix) {
+            cleaned = String(cleaned.dropLast(suffix.count)).trimmingCharacters(in: .whitespacesAndNewlines)
+            break
+        }
+        let key = GeoUtils.normalize(cleaned)
+        guard key.count >= 2 else { return [] }
+
+        guard let snapshot = searchSnapshot() else {
+            preloadSearchIndex()
+            return []
+        }
+        let catalog = snapshot.entries
+        let buckets = snapshot.buckets
+
+        let prefix = String(key.prefix(2))
+        let candidateIndices = buckets[prefix] ?? Array(catalog.indices)
+
+        var scored: [(SearchItem, Int)] = []
+        scored.reserveCapacity(min(limit * 4, 64))
+
+        for idx in candidateIndices {
+            let entry = catalog[idx]
+            let score: Int
+            if entry.key == key { score = 100 }
+            else if entry.key.hasPrefix(key) { score = 80 }
+            else if key.count >= 3, entry.key.contains(key) { score = 55 }
+            else { continue }
+
+            scored.append((
+                SearchItem(
+                    id: entry.id,
+                    name: entry.name,
+                    isVillage: entry.isVillage,
+                    districtName: entry.districtName,
+                    provinceName: entry.provinceName,
+                    coordinate: CLLocationCoordinate2D(latitude: entry.lat, longitude: entry.lng)
+                ),
+                score
+            ))
+        }
+
+        scored.sort {
+            if $0.1 != $1.1 { return $0.1 > $1.1 }
+            let metro0 = Self.metroBoost(province: $0.0.provinceName)
+            let metro1 = Self.metroBoost(province: $1.0.provinceName)
+            if metro0 != metro1 { return metro0 > metro1 }
+            return $0.0.name.count < $1.0.name.count
+        }
+
+        var seen = Set<Int>()
+        var result: [SearchItem] = []
+        for item in scored {
+            guard seen.insert(item.0.id).inserted else { continue }
+            result.append(item.0)
+            if result.count >= limit { break }
+        }
+        return result
+    }
+
+    private static func metroBoost(province: String) -> Int {
+        switch GeoUtils.normalize(province) {
+        case "istanbul": return 5
+        case "ankara", "izmir": return 4
+        case "bursa", "antalya", "mugla": return 3
+        default: return 0
+        }
+    }
+
+    private struct SearchSnapshot {
+        let entries: [SearchEntry]
+        let buckets: [String: [Int]]
+    }
+
+    private static func searchSnapshot() -> SearchSnapshot? {
+        if let ready = loadSearchCatalog() {
+            searchLock.lock()
+            let buckets = searchBuckets
+            searchLock.unlock()
+            return SearchSnapshot(entries: ready, buckets: buckets)
+        }
+        return nil
+    }
+
+    @discardableResult
+    private static func loadSearchCatalog() -> [SearchEntry]? {
+        searchLock.lock()
+        if let searchEntries {
+            searchLock.unlock()
+            return searchEntries
+        }
+        searchLock.unlock()
+
+        let data = VerifiedDataStore.shared.dataPreferringCache(
+            bundleResource: "settlement_search_index",
+            cacheKey: "settlement_search_index"
+        )
+        guard let data else { return nil }
+
+        guard let compact = try? JSONDecoder().decode(SearchIndexFile.self, from: data) else {
+            return nil
+        }
+        let entries = compact.items.map {
+            SearchEntry(
+                id: $0.id,
+                name: $0.name,
+                key: $0.key,
+                isVillage: $0.village,
+                districtName: $0.district,
+                provinceName: $0.province,
+                lat: $0.lat,
+                lng: $0.lng
+            )
+        }
+
+        var buckets: [String: [Int]] = [:]
+        buckets.reserveCapacity(512)
+        for (idx, entry) in entries.enumerated() {
+            let p = String(entry.key.prefix(2))
+            guard p.count == 2 else { continue }
+            buckets[p, default: []].append(idx)
+        }
+
+        searchLock.lock()
+        searchEntries = entries
+        searchBuckets = buckets
+        searchLock.unlock()
+        return entries
     }
 
     private static func loadIndex() -> Index? {

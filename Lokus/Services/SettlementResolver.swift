@@ -12,9 +12,17 @@ final class SettlementResolver: ObservableObject {
     private let apiClient = TurkiyeAPIClient.shared
     private let cache = SettlementCache.shared
 
+    /// Uçuştaki geocode isteğini iptal eder.
+    func cancel() {
+        locationAnalyzer.cancel()
+    }
+
     /// Koordinat için tam yerleşim profili üretir.
     func resolve(at coordinate: CLLocationCoordinate2D) async throws -> ResolvedSettlement {
+        try Task.checkCancellation()
         let location = try await locationAnalyzer.resolveLocation(coordinate)
+        try Task.checkCancellation()
+        // Paylaşılan VM yalnızca geçerli (iptal edilmemiş) sonuçta güncellenir.
         LocationViewModel.shared.update(from: location)
 
         guard let (province, district) = try adminStore.district(
@@ -156,10 +164,8 @@ final class SettlementResolver: ObservableObject {
         let match = adminStore.district(fromCenterKey: nearest.key) {
             district = match.1
             settlementName = location.villageName
-        } else if let fallback = province.districts.first {
-            district = fallback
-            settlementName = location.villageName
         } else {
+            // İlçe eşleşmezse sessizce ilk ilçeye (ör. Ankara) düşme — hata ver.
             throw LokusError.regionDataNotFound
         }
 

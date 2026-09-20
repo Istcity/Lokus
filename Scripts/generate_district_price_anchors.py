@@ -17,7 +17,58 @@ TCMB_PATH = os.path.join(ROOT, "Lokus/Data/tcmb_province_prices.json")
 RAYIC_PATH = os.path.join(ROOT, "Lokus/Data/municipal_rayic_references.json")
 
 MIN_MULTIPLIER = 0.55
-MAX_MULTIPLIER = 2.10
+MAX_MULTIPLIER = 2.80
+
+# İlçe adı (normalize) → çarpan. Heuristik/rayiç sonrası uygulanır; lüks ↔ uygun fiyat ayrışması için.
+NAMED_DISTRICT_MULTIPLIERS: dict[str, dict[str, float]] = {
+    "istanbul": {
+        "besiktas": 2.45, "sariyer": 2.35, "kadikoy": 2.15, "sisli": 2.05,
+        "bakirkoy": 1.95, "uskudar": 1.85, "atasehir": 1.75, "beyoglu": 1.80,
+        "fatih": 1.55, "maltepe": 1.45, "kartal": 1.35, "pendik": 1.20,
+        "umraniye": 1.25, "beykoz": 1.70, "adalar": 2.20, "basaksehir": 1.30,
+        "bahcelievler": 1.25, "kucukcekmece": 1.15, "avcilar": 1.05,
+        "buyukcekmece": 1.00, "beylikduzu": 0.95, "esenyurt": 0.78,
+        "sultangazi": 0.82, "sultanbeyli": 0.80, "sancaktepe": 0.88,
+        "arnavutkoy": 0.85, "silivri": 0.80, "catalca": 0.72, "sile": 1.10,
+        "gaziosmanpasa": 0.95, "eyupsultan": 1.15, "zeytinburnu": 1.20,
+        "bagcilar": 0.92, "esenler": 0.85, "bayrampasa": 1.00,
+    },
+    "ankara": {
+        "cankaya": 1.85, "yenimahalle": 1.25, "kecioren": 1.10, "mamak": 0.90,
+        "etimesgut": 1.15, "sincan": 0.85, "altindag": 1.05, "pursaklar": 0.88,
+        "golbasi": 1.20, "polatli": 0.75, "cubuk": 0.78,
+    },
+    "izmir": {
+        "konak": 1.70, "karsiyaka": 1.75, "bornova": 1.35, "bayrakli": 1.25,
+        "karabaglar": 1.05, "buca": 1.00, "cigli": 1.10, "gaziemir": 1.15,
+        "balcova": 1.45, "narlidere": 1.55, "guzelbahce": 1.60, "seferihisar": 1.25,
+        "urla": 1.70, "cesme": 2.10, "aliaga": 0.90, "bergama": 0.80,
+    },
+    "antalya": {
+        "muratpasa": 1.65, "konyaalti": 1.85, "kepez": 1.05, "aksu": 0.95,
+        "dosemealti": 1.15, "kumluca": 1.00, "alanya": 1.45, "manavgat": 1.20,
+        "kas": 1.90, "kemer": 1.55,
+    },
+    "bursa": {
+        "nilufer": 1.55, "osmangazi": 1.25, "yildirim": 0.95, "mudanya": 1.40,
+        "gemlik": 1.05, "inegol": 0.90,
+    },
+    "mugla": {
+        "bodrum": 2.40, "fethiye": 1.85, "marmaris": 1.90, "datca": 1.75,
+        "milas": 1.15, "mentese": 1.20, "koycegiz": 1.25,
+    },
+    "aydin": {"kusadasi": 1.80, "didim": 1.55, "efeler": 1.15, "soke": 0.95},
+    "balikesir": {"edremit": 1.35, "ayvalik": 1.55, "bandirma": 1.10, "erdek": 1.40},
+    "tekirdag": {"suleymanpasa": 1.15, "corlu": 1.05, "cerkezkoy": 0.95, "marmaraereglisi": 1.25},
+    "kocaeli": {"izmit": 1.25, "gebze": 1.15, "golcuk": 1.10, "basiskele": 1.20, "karamursel": 1.05},
+    "adana": {"seyhan": 1.35, "cukurova": 1.45, "yuregir": 0.95, "saricam": 1.05},
+    "mersin": {"yenisehir": 1.40, "mezitli": 1.35, "toroslar": 1.05, "akdeniz": 1.10, "erdemli": 1.20},
+    "gaziantep": {"sehitkamil": 1.30, "sahinbey": 1.20, "nizip": 0.85},
+    "konya": {"selcuklu": 1.25, "meram": 1.20, "karatay": 1.10},
+    "eskisehir": {"odunpazari": 1.25, "tepebasi": 1.30},
+    "trabzon": {"ortahisar": 1.25, "akcaabat": 1.05, "yomra": 1.10},
+    "samsun": {"ilkadin": 1.20, "atakum": 1.30, "canik": 1.00},
+}
 
 PROVINCE_CAPITALS = {
     1: (37.0000, 35.3213), 2: (37.7648, 38.2786), 3: (38.7507, 30.5567),
@@ -231,6 +282,20 @@ def blend_with_official_rayic(raw: dict[int, float], rayic: dict[int, float]) ->
     return blended
 
 
+def apply_named_multipliers(province: dict, raw: dict[int, float]) -> dict[int, float]:
+    """İsim bazlı prestij/uygun fiyat katmanlarını uygula (Türkiye geneli)."""
+    p = normalize(province["name"])
+    named = NAMED_DISTRICT_MULTIPLIERS.get(p)
+    if not named:
+        return raw
+    out = dict(raw)
+    for district in province["districts"]:
+        key = normalize(district["name"])
+        if key in named:
+            out[district["id"]] = named[key]
+    return out
+
+
 def main() -> None:
     with open(ADMIN_PATH, encoding="utf-8") as f:
         admin = json.load(f)
@@ -253,7 +318,17 @@ def main() -> None:
             for district in districts
         }
         raw_mults = blend_with_official_rayic(raw_mults, rayic_mults)
-        normalized = normalize_multipliers(province, districts, raw_mults)
+        # İsim katmanı: normalize sonrası ezilmesin diye doğrudan çarpan olarak yazılır.
+        named = apply_named_multipliers(province, {})
+        if named:
+            # Heuristik normalize + isim override karışımı
+            normalized = normalize_multipliers(province, districts, raw_mults)
+            for district in districts:
+                did = district["id"]
+                if did in named:
+                    normalized[did] = min(max(named[did], MIN_MULTIPLIER), MAX_MULTIPLIER)
+        else:
+            normalized = normalize_multipliers(province, districts, raw_mults)
 
         for district in districts:
             mult = normalized[district["id"]]
@@ -272,7 +347,7 @@ def main() -> None:
     payload = {
         "version": date.today().strftime("%Y-%m"),
         "lastUpdated": date.today().isoformat(),
-        "source": "Lokus Endeks — TCMB il ort. × profil + resmi rayiç cetveli (nüfus ort.=1.0)",
+        "source": "Lokus Endeks — TCMB il ort. × prestij katmanı + rayiç (nüfus ort.=1.0)",
         "anchors": anchors,
     }
 

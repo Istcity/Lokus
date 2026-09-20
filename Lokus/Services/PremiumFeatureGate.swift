@@ -9,9 +9,12 @@ enum PremiumFeatureGate {
     /// Harita analizi, fizibilite ve keşif — tüm kullanıcılara açık (App Store minimum işlevsellik).
     static var hasAnalysisAccess: Bool { true }
 
-    /// PDF, paylaşım, belge çıktısı — yalnızca Premium (veya test bypass).
+    /// PDF, paylaşım, belge çıktısı — Premium veya aktif ödüllü reklam kilidi.
     static var hasExportAccess: Bool {
-        PremiumAccess.hasPremium(isSubscribed: RevenueCatService.shared.isPremium)
+        PremiumAccess.hasFeatureAccess(
+            isSubscribed: RevenueCatService.shared.isPremium,
+            unlockedByAd: RewardedUnlockStatus.isActive
+        )
     }
 
     /// Geriye dönük: analiz erişimi.
@@ -21,9 +24,19 @@ enum PremiumFeatureGate {
     @discardableResult
     static func ensureAnalysisAccess() async -> Bool { true }
 
-    /// PDF / paylaşım için: yalnızca abonelik; reklam açmaz.
+    /// PDF / paylaşım için: abonelik veya aktif reklam kilidi.
     static func ensureExportAccess() async -> Bool {
         hasExportAccess
+    }
+
+    /// Ödüllü reklam gösterir; ödül kazanılırsa geçici PDF erişimi açar.
+    @discardableResult
+    static func unlockExportWithRewardedAd() async -> Bool {
+        if hasExportAccess { return true }
+        let earned = await AdMobService.shared.showRewardedAd()
+        guard earned else { return false }
+        RewardedUnlockStatus.recordUnlock()
+        return true
     }
 
     static var analysisDenialMessage: String {
@@ -31,7 +44,10 @@ enum PremiumFeatureGate {
     }
 
     static var exportDenialMessage: String {
-        "PDF rapor, paylaşım ve belge çıktısı yalnızca Lokus Premium (yıllık) ile kullanılabilir."
+        if let remaining = RewardedUnlockStatus.formattedRemaining {
+            return "Geçici reklam erişiminiz açık (\(remaining) kaldı). Süre bitince Premium veya yeni reklam gerekir."
+        }
+        return "PDF rapor, paylaşım ve belge çıktısı Lokus Premium (yıllık) ile veya kısa süreli ödüllü reklam izleyerek açılabilir."
     }
 
     /// Geriye dönük isimler.

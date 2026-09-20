@@ -88,10 +88,17 @@ final class MapViewModel: ObservableObject {
     @Published private(set) var highVoltageProximity: HighVoltageProximityReport?
     @Published var highVoltageLines: [HighVoltageLine] = []
     @Published var highVoltageCrossings: [HighVoltageCrossing] = []
+    @Published private(set) var dsiWaterReport: DSIWaterBasinReport?
+    @Published private(set) var housingFactorsReport: HousingFactorsReport?
     @Published var locationAnalysisResult: LocationAnalysisResult?
     @Published var showingCachedGeoData = false
+    /// Son başarılı analiz önbelleğinden gösteriliyor (çevrimdışı).
+    @Published var showingOfflineAnalysisCache = false
     @Published var activeOverlays: Set<MapOverlayType> = Set(MapOverlayType.allCases)
     @Published private(set) var rentalYieldMarkers: [DistrictRentalYield] = []
+    @Published private(set) var budgetMarkers: [DistrictRentalYield] = []
+    @Published var budgetFilterEnabled = BudgetFilterStore.isEnabled
+    @Published var budgetThresholdPerM2 = BudgetFilterStore.thresholdPerM2
     @Published var mapBaseStyle: MapBaseStyle = MapBaseStyle.loadSaved()
     @Published private(set) var geoLayerFeatures: [GeoLayerFeature] = []
     @Published private(set) var environmentProfile: RegionEnvironmentProfile?
@@ -99,6 +106,60 @@ final class MapViewModel: ObservableObject {
     @Published private(set) var priceEstimate: PriceEstimate?
     @Published private(set) var lokusScore: LokusScore?
     @Published private(set) var precipitationAlert: PrecipitationAlert?
+    /// Kullanıcı haritaya dokundu / adres aradı — ilk GPS turu bu seçimi ezmesin.
+    @Published private(set) var userOverrideActive = false
+    /// Haritada anında aktif seçim var mı (API yanıtını beklemeden pini anında çizer).
+    @Published private(set) var hasActiveSelection = false
+
+    /// Seçilen nokta üzerinde gösterilecek etiket:
+    /// Öncelik 1: TKGM Ada / Parsel (örn: "192/2")
+    /// Öncelik 2: Mahalle/Köy adı
+    var selectionParcelOrTitle: String? {
+        if let tkgm = tkgmParcelLookup, !tkgm.adaNo.isEmpty, !tkgm.parselNo.isEmpty {
+            return "\(tkgm.adaNo)/\(tkgm.parselNo)"
+        }
+        if let parcel = locationAnalysisResult?.parcel,
+           let ada = parcel.ada, !ada.isEmpty,
+           let parselNo = parcel.parsel, !parselNo.isEmpty {
+            return "\(ada)/\(parselNo)"
+        }
+        if let name = selectedVillage?.name, !name.isEmpty, name != "—", name != "..." {
+            return name
+        }
+        if isLoading {
+            return "Seçiliyor..."
+        }
+        return hasActiveSelection ? "Konum Seçildi" : nil
+    }
+
+    // MARK: - Gölge & Işık Analizi
+    /// Seçili mevsim (Yaz 21 Haz / Kış 21 Ara / Bahar Ekinoks). Varsayılan Bahar (Ekinoks).
+    @Published var solarSeason: SolarSeason = .equinox
+    /// Saat slider'ının değeri (0.0 – 23.99). Varsayılan öğlen.
+    @Published var shadowHour: Double = 12.0
+    /// Gerçekçi ana zemin gölge alanı poligonu (Umbra).
+    @Published private(set) var shadowPolygon: [CLLocationCoordinate2D]?
+    /// Yumuşak dış yarıgölge difüzyon alanı (Penumbra).
+    @Published private(set) var softPenumbraPolygon: [CLLocationCoordinate2D]?
+    /// Gerçekçi güneş aydınlatma huzmesi poligonu (aydınlık taraf).
+    @Published private(set) var illuminationPolygon: [CLLocationCoordinate2D]?
+    /// Gölge çizgisinin [başlangıç, bitiş] koordinatları. Gece veya güneş yoksa nil.
+    @Published private(set) var shadowPolyline: [CLLocationCoordinate2D]?
+    /// Güneşten parsele doğru uzanan ışık huzmesi hattı [güneşKonumu, hedefKonum].
+    @Published private(set) var sunRayPolyline: [CLLocationCoordinate2D]?
+    /// Harita üzerinde güneş ikonu konulacak koordinat (azimut yönü).
+    @Published private(set) var sunPosition: CLLocationCoordinate2D?
+    /// Güneş yüksekliği, cephe ve açı metrikleri.
+    @Published private(set) var solarMetrics: SolarShadowCalculator.SolarMetrics?
+
+    /// Seçili Emlak Kategorisi (Arsa / Tarla vs. Konut)
+    @Published var selectedCategory: PropertyCategory = .land
+
+    // MARK: - TKGM Parsel Sınırı
+    /// TKGM'den çekilen parsel poligon köşe koordinatları.
+    @Published private(set) var parcelBoundary: [CLLocationCoordinate2D]?
+    /// Parsel geometrisi arka planda yüklenirken true.
+    @Published private(set) var isLoadingParcelBoundary = false
 
     private let geoService = GeoQueryService.shared
     private let geoLayerService = GeoLayerService.shared
@@ -109,6 +170,10 @@ final class MapViewModel: ObservableObject {
     private let dataLoader = DataLoader()
     private var cancellables = Set<AnyCancellable>()
     private var hasReceivedInitialLocation = false
+    /// Programatik kamera hareketinden hemen sonra pan sanılmasın.
+    private var ignoreFollowBreakUntil: Date?
+    private var resolveTask: Task<Void, Never>?
+    private var resolveGeneration = 0
 
     init() {
         faultLines = (try? dataLoader.loadFaultLines()) ?? []
@@ -128,6 +193,7 @@ final class MapViewModel: ObservableObject {
             .sink { [weak self] _ in
                 self?.refreshGeoLayers()
                 self?.refreshRentalYieldMarkers()
+                self?.refreshBudgetMarkers()
             }
             .store(in: &cancellables)
 
@@ -137,13 +203,74 @@ final class MapViewModel: ObservableObject {
                 style.save()
             }
             .store(in: &cancellables)
+
+        refreshBudgetMarkers()
+
+        // Uygulama açılışında son seçilen/analiz edilen konumu otomatik geri yükle (Persistence)
+        if let cached = LastAnalysisCache.load() {
+            let lastCoord = cached.coordinate
+            lastTappedCoordinate = lastCoord
+            userOverrideActive = true
+            hasActiveSelection = true
+            selectedVillage = cached.village
+            nearestVillage = cached.village
+            locationAnalysisResult = cached.geoResult
+            
+            var districtId = 0
+            var provincePlate = 0
+            if let (province, district) = try? AdministrativeDataStore.shared.district(
+                provinceName: cached.provinceName,
+                districtName: cached.districtName
+            ) {
+                districtId = district.apiId
+                provincePlate = province.plateNumber
+            }
+            
+            resolvedSettlement = ResolvedSettlement(
+                village: cached.village,
+                provinceName: cached.provinceName,
+                districtName: cached.districtName,
+                settlementName: cached.settlementName,
+                districtId: districtId,
+                provincePlate: provincePlate,
+                dataSource: .estimated,
+                officialPopulation: nil,
+                isNeighborhood: true,
+                settlementApiId: nil
+            )
+            region = MKCoordinateRegion(
+                center: lastCoord,
+                span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+            )
+            mapPosition = .region(region)
+            pins = [MapPin(coordinate: lastCoord, title: cached.settlementName)]
+        }
     }
 
-    /// Harita bbox değişince katmanları yeniden yükler.
+    /// Harita bbox değişince katmanları yeniden yükler; kullanıcı pan ederse GPS takibini bırakır.
     func updateVisibleRegion(_ newRegion: MKCoordinateRegion) {
         region = newRegion
+        breakUserFollowIfPanned(to: newRegion)
         refreshGeoLayers()
         refreshRentalYieldMarkers()
+        refreshBudgetMarkers()
+    }
+
+    /// Konum butonu / ilk tur dışında gezinirken GPS kamerayı geri çekmesin.
+    private func breakUserFollowIfPanned(to newRegion: MKCoordinateRegion) {
+        guard isFollowingUser, !userOverrideActive else { return }
+        if let until = ignoreFollowBreakUntil, Date() < until { return }
+
+        guard let user = userCoordinate else {
+            isFollowingUser = false
+            return
+        }
+        let latDiff = abs(newRegion.center.latitude - user.latitude)
+        let lonDiff = abs(newRegion.center.longitude - user.longitude)
+        // ~250 m — kullanıcının bilinçli kaydırması
+        if latDiff > 0.0025 || lonDiff > 0.0025 {
+            isFollowingUser = false
+        }
     }
 
     func refreshGeoLayers() {
@@ -176,36 +303,27 @@ final class MapViewModel: ObservableObject {
 
     /// Haritada tek dokunuşla konum seçer (pin eklemez).
     func selectLocation(at coordinate: CLLocationCoordinate2D) {
-        isFollowingUser = false
-        locationManager.stopUpdating()
-        lastTappedCoordinate = coordinate
-        Task {
-            await resolveVillage(for: coordinate, addPin: false, updateSelection: true)
-        }
+        beginUserSelection(at: coordinate)
+        enqueueResolve(for: coordinate, addPin: false, updateSelection: true)
     }
 
     /// Long press sonrası pin ekler ve köy tespiti yapar.
     func addPin(at coordinate: CLLocationCoordinate2D) {
-        isFollowingUser = false
-        locationManager.stopUpdating()
-        lastTappedCoordinate = coordinate
-        Task {
-            await resolveVillage(for: coordinate, addPin: true, updateSelection: true)
-        }
+        beginUserSelection(at: coordinate)
+        enqueueResolve(for: coordinate, addPin: true, updateSelection: true)
     }
 
     /// Pin seçildiğinde bottom sheet için köyü ayarlar.
     func selectPin(_ pin: MapPin) {
-        isFollowingUser = false
-        locationManager.stopUpdating()
-        Task {
-            await resolveVillage(for: pin.coordinate, addPin: false, updateSelection: true)
-        }
+        beginUserSelection(at: pin.coordinate)
+        enqueueResolve(for: pin.coordinate, addPin: false, updateSelection: true)
     }
 
-    /// Kullanıcı konumuna geri döner.
+    /// Kullanıcı konumuna geri döner (bir kerelik; ardından serbest gezinme).
     func recenterToUser() async {
+        userOverrideActive = false
         isFollowingUser = true
+        ignoreFollowBreakUntil = Date().addingTimeInterval(1.0)
         pins = []
         selectedVillage = nil
         resolvedSettlement = nil
@@ -223,24 +341,56 @@ final class MapViewModel: ObservableObject {
             return
         }
 
-        if let coordinate = userCoordinate ?? locationManager.currentLocation {
-            region = MKCoordinateRegion(
-                center: coordinate,
-                span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
-            )
-            mapPosition = .region(region)
-            await resolveVillage(for: coordinate, addPin: false, updateSelection: true)
+        _ = await recenterToUserIfAvailable()
+        locationManager.startUpdating()
+    }
+
+    /// Konum varsa analizi başlatır; yoksa `false` (sessiz — sabit şehir fallback yok).
+    @discardableResult
+    func recenterToUserIfAvailable() async -> Bool {
+        // Kullanıcı haritada/arama ile seçim yaptıysa GPS turu ezmesin.
+        if userOverrideActive {
+            return selectedVillage != nil
         }
 
-        locationManager.startUpdating()
+        switch locationManager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse:
+            break
+        default:
+            return false
+        }
+
+        guard let coordinate = userCoordinate ?? locationManager.currentLocation else {
+            locationManager.requestSingleLocation()
+            locationManager.startUpdating()
+            return false
+        }
+
+        applyUserCamera(to: coordinate, keepFollowing: false)
+        await resolveVillage(for: coordinate, addPin: false, updateSelection: true)
+        return selectedVillage != nil
+    }
+
+    /// GPS / konum butonu kamerasını uygular. `keepFollowing` false ise bir kerelik gider, gezinmeye engel olmaz.
+    private func applyUserCamera(to coordinate: CLLocationCoordinate2D, keepFollowing: Bool) {
+        ignoreFollowBreakUntil = Date().addingTimeInterval(1.0)
+        isFollowingUser = keepFollowing
+        region = MKCoordinateRegion(
+            center: coordinate,
+            span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+        )
+        mapPosition = .region(region)
     }
 
     /// Seçimi temizler ve alt paneli kapatır.
     func clearSelection() {
+        cancelInFlightResolve()
+        hasActiveSelection = false
         selectedVillage = nil
         resolvedSettlement = nil
         locationAnalysisResult = nil
         showingCachedGeoData = false
+        showingOfflineAnalysisCache = false
         tkgmParcelLookup = nil
         environmentProfile = nil
         priceEstimate = nil
@@ -248,7 +398,90 @@ final class MapViewModel: ObservableObject {
         precipitationAlert = nil
         faultAnalysis = nil
         highVoltageProximity = nil
+        shadowPolyline = nil
+        shadowPolygon = nil
+        softPenumbraPolygon = nil
+        sunRayPolyline = nil
+        illuminationPolygon = nil
+        sunPosition = nil
+        solarMetrics = nil
+        parcelBoundary = nil
+        isLoadingParcelBoundary = false
         pins = []
+        isLoading = false
+    }
+
+    private func beginUserSelection(at coordinate: CLLocationCoordinate2D) {
+        userOverrideActive = true
+        isFollowingUser = false
+        locationManager.stopUpdating()
+        lastTappedCoordinate = coordinate
+        hasActiveSelection = true
+        // Uçuştaki GPS/önceki çözümü hemen iptal et — stale Ankara uygulanmasın.
+        cancelInFlightResolve()
+        clearAnalysisPresentation(keepPins: false)
+        hasActiveSelection = true
+        isLoading = true
+    }
+
+    private func clearAnalysisPresentation(keepPins: Bool) {
+        selectedVillage = nil
+        resolvedSettlement = nil
+        nearestVillage = nil
+        locationAnalysisResult = nil
+        showingCachedGeoData = false
+        showingOfflineAnalysisCache = false
+        tkgmParcelLookup = nil
+        environmentProfile = nil
+        priceEstimate = nil
+        lokusScore = nil
+        precipitationAlert = nil
+        faultAnalysis = nil
+        highVoltageProximity = nil
+        nearestFault = nil
+        shadowPolyline = nil
+        shadowPolygon = nil
+        softPenumbraPolygon = nil
+        sunRayPolyline = nil
+        illuminationPolygon = nil
+        sunPosition = nil
+        solarMetrics = nil
+        parcelBoundary = nil
+        isLoadingParcelBoundary = false
+        if !keepPins {
+            pins = []
+        }
+    }
+
+    private func cancelInFlightResolve() {
+        resolveGeneration += 1
+        resolveTask?.cancel()
+        resolveTask = nil
+        settlementResolver.cancel()
+    }
+
+    /// Yeni çözümlemeyi kuyruğa alır; önceki uçuştaki sonucu yok sayar.
+    private func enqueueResolve(
+        for coordinate: CLLocationCoordinate2D,
+        addPin: Bool,
+        updateSelection: Bool
+    ) {
+        resolveGeneration += 1
+        let generation = resolveGeneration
+        resolveTask?.cancel()
+        settlementResolver.cancel()
+        resolveTask = Task { @MainActor in
+            await self.performResolve(
+                for: coordinate,
+                addPin: addPin,
+                updateSelection: updateSelection,
+                generation: generation
+            )
+        }
+    }
+
+    private func isResolveCurrent(_ generation: Int) -> Bool {
+        generation == resolveGeneration && !Task.isCancelled
     }
 
     private func registerMissingOfficialQueries(
@@ -271,10 +504,19 @@ final class MapViewModel: ObservableObject {
     }
 
     private func fetchGeoAnalysis(at coordinate: CLLocationCoordinate2D) async -> LocationAnalysisResult? {
-        guard AppConfiguration.isGeoBackendConfigured else { return nil }
+        guard AppConfiguration.isGeoBackendConfigured else {
+            // Backend yoksa yalnızca aynı yaklaşık konumdaki geo sonucunu kullan.
+            if let nearby = LastAnalysisCache.loadNearby(coordinate: coordinate)?.geoResult {
+                showingCachedGeoData = true
+                showingOfflineAnalysisCache = true
+                return await enrichWithLocalPOI(nearby, coordinate: coordinate)
+            }
+            return nil
+        }
 
         do {
             showingCachedGeoData = false
+            showingOfflineAnalysisCache = false
             var result = try await geoService.queryLocation(
                 lat: coordinate.latitude,
                 lng: coordinate.longitude
@@ -285,6 +527,12 @@ final class MapViewModel: ObservableObject {
             if let cached = await geoService.cachedResult(for: coordinate) {
                 showingCachedGeoData = true
                 return await enrichWithLocalPOI(cached, coordinate: coordinate)
+            }
+            // Uzak konumun son analizini buraya taşıma — yanlış fiyat/parsel hissi yaratır.
+            if let nearby = LastAnalysisCache.loadNearby(coordinate: coordinate)?.geoResult {
+                showingCachedGeoData = true
+                showingOfflineAnalysisCache = true
+                return await enrichWithLocalPOI(nearby, coordinate: coordinate)
             }
             return nil
         }
@@ -354,9 +602,28 @@ final class MapViewModel: ObservableObject {
         addPin: Bool,
         updateSelection: Bool
     ) async {
+        if updateSelection {
+            lastTappedCoordinate = coordinate
+        }
+        enqueueResolve(for: coordinate, addPin: addPin, updateSelection: updateSelection)
+        await resolveTask?.value
+    }
+
+    private func performResolve(
+        for coordinate: CLLocationCoordinate2D,
+        addPin: Bool,
+        updateSelection: Bool,
+        generation: Int
+    ) async {
+        guard isResolveCurrent(generation) else { return }
+
         isLoading = true
         errorMessage = nil
-        defer { isLoading = false }
+        defer {
+            if generation == resolveGeneration {
+                isLoading = false
+            }
+        }
 
         if updateSelection {
             // Yarım detay sheet altta kalırken pin üst yarıda görünsün.
@@ -371,16 +638,33 @@ final class MapViewModel: ObservableObject {
             async let tkgmTask = fetchTKGMParcel(at: coordinate)
 
             let resolved = try await resolvedTask
-            locationAnalysisResult = await geoTask
-            if let geo = locationAnalysisResult {
-                locationAnalysisResult = enrichWithPublicFacilities(
+            guard isResolveCurrent(generation) else { return }
+
+            let geoRaw = await geoTask
+            guard isResolveCurrent(generation) else { return }
+
+            var geoResult = geoRaw
+            if let geo = geoResult {
+                geoResult = enrichWithPublicFacilities(
                     geo,
                     coordinate: coordinate,
                     provinceName: resolved.provinceName,
                     districtName: resolved.districtName
                 )
             }
-            tkgmParcelLookup = await tkgmTask
+            let tkgm = await tkgmTask
+            guard isResolveCurrent(generation) else { return }
+
+            locationAnalysisResult = geoResult
+            tkgmParcelLookup = tkgm
+
+            // Parsel sınır geometrisini arka planda çek — ana analiz akışını bloklamaz.
+            let capturedCoordinate = coordinate
+            if let tkgm {
+                Task { @MainActor in
+                    await self.fetchParcelBoundary(at: capturedCoordinate, tkgm: tkgm, generation: generation)
+                }
+            }
 
             registerMissingOfficialQueries(
                 at: coordinate,
@@ -397,6 +681,7 @@ final class MapViewModel: ObservableObject {
             nearestVillage = mergedVillage
             if updateSelection {
                 selectedVillage = mergedVillage
+                lastTappedCoordinate = coordinate
             }
 
             assessFaultDistance(at: coordinate)
@@ -417,8 +702,12 @@ final class MapViewModel: ObservableObject {
             )
 
             let weather = await weatherTask
+            guard isResolveCurrent(generation) else { return }
             let climateNormals = await climateNormalsTask
+            guard isResolveCurrent(generation) else { return }
             let precipitationAlert = await precipitationTask
+            guard isResolveCurrent(generation) else { return }
+
             if let weather {
                 profile = profile.with(currentWeather: weather)
             }
@@ -431,13 +720,15 @@ final class MapViewModel: ObservableObject {
                let province = index.provinces.first(where: { $0.plateNumber == resolved.provincePlate }),
                let district = province.districts.first(where: { $0.apiId == resolved.districtId }) {
                 await TCMBReferenceStore.shared.refreshIfNeeded(plate: resolved.provincePlate)
+                guard isResolveCurrent(generation) else { return }
                 priceEstimate = RegionEstimator.priceEstimate(
                     at: coordinate,
                     settlementName: resolved.settlementName,
                     district: district,
                     province: province,
                     population: resolved.officialPopulation,
-                    isSettlementNeighborhood: resolved.isNeighborhood
+                    isSettlementNeighborhood: resolved.isNeighborhood,
+                    settlementApiId: resolved.settlementApiId
                 )
             }
 
@@ -463,6 +754,14 @@ final class MapViewModel: ObservableObject {
             } else {
                 highVoltageProximity = nil
             }
+            dsiWaterReport = DSIWaterBasinService.analyze(at: coordinate)
+            housingFactorsReport = HousingIntelligenceEngine.analyze(
+                coordinate: coordinate,
+                settlement: resolved,
+                village: mergedVillage,
+                geo: locationAnalysisResult,
+                priceEstimate: priceEstimate
+            )
 
             let purchaseFactors = PurchaseDecisionInsightsService.build(
                 geographic: profile.geographicProximity,
@@ -477,6 +776,8 @@ final class MapViewModel: ObservableObject {
                 terrainFeatures: profile.terrainProximityFeatures
             )
             profile = profile.with(purchaseDecisionFactors: purchaseFactors)
+
+            guard isResolveCurrent(generation) else { return }
 
             environmentProfile = profile
 
@@ -493,32 +794,129 @@ final class MapViewModel: ObservableObject {
                 name: resolved.settlementName,
                 district: resolved.districtName,
                 province: resolved.provinceName,
-                housePrice: resolved.village.housePricePerM2,
+                housePrice: priceEstimate?.housePricePerM2 ?? resolved.village.housePricePerM2,
+                coordinate: coordinate,
+                lokusScore: lokusScore?.total,
+                lokusGrade: lokusScore?.grade
+            )
+
+            RecentLocationsStore.shared.record(
+                name: resolved.settlementName,
+                districtName: resolved.districtName,
+                provinceName: resolved.provinceName,
                 coordinate: coordinate
             )
+
+            LastAnalysisCache.save(
+                CachedLocationAnalysis(
+                    latitude: coordinate.latitude,
+                    longitude: coordinate.longitude,
+                    settlementName: resolved.settlementName,
+                    districtName: resolved.districtName,
+                    provinceName: resolved.provinceName,
+                    village: mergedVillage,
+                    geoResult: locationAnalysisResult,
+                    housePricePerM2: priceEstimate?.housePricePerM2,
+                    lokusScoreTotal: lokusScore?.total,
+                    lokusGrade: lokusScore?.grade,
+                    nearestFaultKm: nearestFault?.distanceKm,
+                    savedAt: Date()
+                )
+            )
+            showingOfflineAnalysisCache = false
 
             if addPin {
                 let pin = MapPin(coordinate: coordinate, title: resolved.settlementName)
                 pins = [pin]
             }
             // Detay Keşfet haritasında yarım sheet olarak kalır; Fizibiliteye yalnızca kullanıcı aktarır.
+        } catch is CancellationError {
+            // Yeni dokunuş iptal etti — UI’yi eski/yanlış sonuçla doldurma.
         } catch let error as LokusError {
+            guard isResolveCurrent(generation) else { return }
+            if applyOfflineCacheIfPossible(at: coordinate, updateSelection: updateSelection, addPin: addPin) {
+                return
+            }
             errorMessage = error.errorDescription
         } catch {
+            guard isResolveCurrent(generation) else { return }
+            if applyOfflineCacheIfPossible(at: coordinate, updateSelection: updateSelection, addPin: addPin) {
+                return
+            }
             errorMessage = LokusError.geocodingFailed.errorDescription
         }
+    }
+
+    /// Ağ/çözümleme hatasında yalnızca aynı yaklaşık konumdaki son analizi geri yükler.
+    /// Uzak konumun `LastAnalysisCache.load()` sonucunu asla kullanma — yanlış fiyat gösterir.
+    @discardableResult
+    private func applyOfflineCacheIfPossible(
+        at coordinate: CLLocationCoordinate2D,
+        updateSelection: Bool,
+        addPin: Bool
+    ) -> Bool {
+        guard let cached = LastAnalysisCache.loadNearby(coordinate: coordinate) else { return false }
+
+        showingCachedGeoData = true
+        showingOfflineAnalysisCache = true
+        locationAnalysisResult = cached.geoResult
+        let village = cached.village
+        nearestVillage = village
+
+        var districtId = 0
+        var provincePlate = 0
+        if let (province, district) = try? AdministrativeDataStore.shared.district(
+            provinceName: cached.provinceName,
+            districtName: cached.districtName
+        ) {
+            districtId = district.apiId
+            provincePlate = province.plateNumber
+            priceEstimate = RegionEstimator.priceEstimate(
+                at: cached.coordinate,
+                settlementName: cached.settlementName,
+                district: district,
+                province: province,
+                isSettlementNeighborhood: true
+            )
+        } else {
+            priceEstimate = nil
+        }
+
+        if updateSelection {
+            selectedVillage = village
+            lastTappedCoordinate = cached.coordinate
+            resolvedSettlement = ResolvedSettlement(
+                village: village,
+                provinceName: cached.provinceName,
+                districtName: cached.districtName,
+                settlementName: cached.settlementName,
+                districtId: districtId,
+                provincePlate: provincePlate,
+                dataSource: .estimated,
+                officialPopulation: nil,
+                isNeighborhood: true,
+                settlementApiId: nil
+            )
+        }
+        if let total = cached.lokusScoreTotal, let grade = cached.lokusGrade {
+            lokusScore = LokusScore(total: total, grade: grade, components: [])
+        }
+        if addPin {
+            pins = [MapPin(coordinate: cached.coordinate, title: cached.settlementName)]
+        }
+        focusCoordinateAboveSheet(cached.coordinate)
+        return true
     }
 
     private func handleUserLocationUpdate(_ coordinate: CLLocationCoordinate2D) async {
         userCoordinate = coordinate
 
         guard isFollowingUser else { return }
+        // Kullanıcı haritaya dokunduktan / pan ettikten sonra GPS kamerayı ezmesin.
+        guard !userOverrideActive else { return }
 
-        region = MKCoordinateRegion(
-            center: coordinate,
-            span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
-        )
-        mapPosition = .region(region)
+        // Bir kerelik kamera: sürekli GPS güncellemesi gezinirken konuma çekmesin.
+        applyUserCamera(to: coordinate, keepFollowing: false)
 
         if !hasReceivedInitialLocation {
             hasReceivedInitialLocation = true
@@ -576,8 +974,7 @@ final class MapViewModel: ObservableObject {
     }
 
     func handlePendingCoordinate(_ coordinate: CLLocationCoordinate2D) async {
-        isFollowingUser = false
-        locationManager.stopUpdating()
+        beginUserSelection(at: coordinate)
         await resolveVillage(for: coordinate, addPin: true, updateSelection: true)
     }
 
@@ -652,15 +1049,221 @@ final class MapViewModel: ObservableObject {
         }
     }
 
-    /// Alt yarıdaki detay sheet’e yer açmak için kamerayı hafif güneye kaydırır.
+    func setBudgetFilter(enabled: Bool, threshold: Double? = nil) {
+        budgetFilterEnabled = enabled
+        BudgetFilterStore.isEnabled = enabled
+        if let threshold {
+            budgetThresholdPerM2 = threshold
+            BudgetFilterStore.thresholdPerM2 = threshold
+        }
+        refreshBudgetMarkers()
+    }
+
+    func refreshBudgetMarkers() {
+        guard budgetFilterEnabled else {
+            budgetMarkers = []
+            return
+        }
+        let threshold = budgetThresholdPerM2
+        let span = region.span
+        let center = region.center
+        let minLat = center.latitude - span.latitudeDelta / 2
+        let maxLat = center.latitude + span.latitudeDelta / 2
+        let minLng = center.longitude - span.longitudeDelta / 2
+        let maxLng = center.longitude + span.longitudeDelta / 2
+
+        budgetMarkers = RentalYieldAnalyzer.districtYields().filter { marker in
+            marker.housePricePerM2 > 0
+                && marker.housePricePerM2 <= threshold
+                && marker.coordinate.latitude >= minLat && marker.coordinate.latitude <= maxLat
+                && marker.coordinate.longitude >= minLng && marker.coordinate.longitude <= maxLng
+        }
+    }
+
+    // MARK: - Kuş Bakışı Dalış (Diving In / Fly-In) Kamera Animasyonu
+
+    /// Kuş Bakışı Dalış (Diving In / Fly-In) animasyonu.
+    /// Doğrudan tepe noktasından aşağıya doğru inen sinematik 3D drone kamera hareketi uygular.
+    /// Hedef merkez tam olarak dokunulan koordinattır (kayma yapmaz).
+    func diveInCamera(
+        to coordinate: CLLocationCoordinate2D,
+        distance: Double = 420,
+        pitch: Double = 48,
+        heading: Double = 0,
+        animated: Bool = true
+    ) {
+        let camera = MapCamera(
+            centerCoordinate: coordinate,
+            distance: distance,
+            heading: heading,
+            pitch: pitch
+        )
+
+        if animated {
+            withAnimation(.spring(response: 1.1, dampingFraction: 0.84)) {
+                mapPosition = .camera(camera)
+            }
+        } else {
+            mapPosition = .camera(camera)
+        }
+    }
+
+    /// Seçilen noktanın alt sayfa (sheet) açıkken görünür harita alanının tam ortasında kalmasını sağlar.
     func focusCoordinateAboveSheet(_ coordinate: CLLocationCoordinate2D) {
-        let span = MKCoordinateSpan(latitudeDelta: 0.045, longitudeDelta: 0.045)
-        let adjusted = CLLocationCoordinate2D(
-            latitude: coordinate.latitude - span.latitudeDelta * 0.22,
+        // Alt sayfa ekranın alt %50'sini kapladığı için, dokunulan noktanın görünür alanda tam göz hizasında kalması için hafif enlem ofseti
+        let targetCenter = CLLocationCoordinate2D(
+            latitude: coordinate.latitude - 0.0011,
             longitude: coordinate.longitude
         )
-        region = MKCoordinateRegion(center: adjusted, span: span)
-        mapPosition = .region(region)
+        diveInCamera(to: targetCenter, distance: 380, pitch: 45, animated: true)
+    }
+
+    // MARK: - Gölge & Işık Analizi (Yaz / Kış / Bahar Desteği)
+
+    /// Mevsim seçimini değiştirir ve analizi günceller.
+    func setSolarSeason(_ season: SolarSeason) {
+        solarSeason = season
+        updateShadow(hour: shadowHour)
+    }
+
+    /// Slider değeri veya mevsim değiştiğinde çağrılır.
+    /// Seçili mevsimin astronomik referans tarihi üzerinden gerçekçi aydınlatma ve gölge alanlarını hesaplar.
+    func updateShadow(hour: Double) {
+        shadowHour = hour
+        let coordinate = lastTappedCoordinate
+        guard hasActiveSelection || selectedVillage != nil else {
+            shadowPolyline = nil
+            shadowPolygon = nil
+            softPenumbraPolygon = nil
+            sunRayPolyline = nil
+            illuminationPolygon = nil
+            sunPosition = nil
+            solarMetrics = nil
+            return
+        }
+
+        // Seçilen mevsime (Yaz 21 Haz / Kış 21 Ara / Bahar 21 Mar) göre referans tarih
+        let targetDate = solarSeason.targetDate(hour: hour)
+
+        if let metrics = SolarShadowCalculator.solarMetrics(at: coordinate, date: targetDate, season: solarSeason) {
+            solarMetrics = metrics
+
+            // 1. Gerçekçi Ana Zemin Gölgesi (Umbra)
+            let shadowEnd = SolarShadowCalculator.shadowEndPoint(
+                origin: coordinate,
+                azimuthDegrees: metrics.azimuth,
+                lengthMeters: metrics.shadowLengthMeters
+            )
+            shadowPolyline = [coordinate, shadowEnd]
+            shadowPolygon = SolarShadowCalculator.shadowCone(
+                origin: coordinate,
+                azimuthDegrees: metrics.azimuth,
+                lengthMeters: metrics.shadowLengthMeters,
+                baseWidthMeters: 20.0
+            )
+
+            // 2. Yumuşak Yarıgölge Difüzyon Katmanı (Penumbra)
+            softPenumbraPolygon = SolarShadowCalculator.softPenumbraCone(
+                origin: coordinate,
+                azimuthDegrees: metrics.azimuth,
+                lengthMeters: metrics.shadowLengthMeters,
+                baseWidthMeters: 30.0
+            )
+
+            // 3. Güneşin Konumu (Güneşin olduğu yön: azimuth)
+            let sunDistance = max(260.0, min(metrics.shadowLengthMeters * 0.85, 400.0))
+            let sunPos = SolarShadowCalculator.shadowEndPoint(
+                origin: coordinate,
+                azimuthDegrees: (metrics.azimuth + 180).truncatingRemainder(dividingBy: 360),
+                lengthMeters: sunDistance
+            )
+            sunPosition = sunPos
+
+            // 4. Gerçekçi Güneş Işığı Aydınlatma Konisi
+            sunRayPolyline = [sunPos, coordinate]
+            illuminationPolygon = SolarShadowCalculator.illuminationCone(
+                sunPosition: sunPos,
+                target: coordinate,
+                beamWidthMeters: 34.0
+            )
+        } else {
+            // Güneş ufkun altında (gece/alacakaranlık)
+            shadowPolyline = nil
+            shadowPolygon = nil
+            softPenumbraPolygon = nil
+            sunRayPolyline = nil
+            illuminationPolygon = nil
+            sunPosition = nil
+            solarMetrics = nil
+        }
+    }
+
+    // MARK: - TKGM Parsel Geometrisi
+
+    /// TKGM parsel sınır geometrisini koordinat üzerinden çeker.
+    /// Zaten çalışan koordinat-tabanlı TKGM endpoint'i kullanır (ada/parsel/mahalleId bağımlı değil).
+    /// Başarılı olursa `parcelBoundary` set edilir ve haritada 3D sinematik dalış (dive-in) yapılır.
+    private func fetchParcelBoundary(
+        at coordinate: CLLocationCoordinate2D,
+        tkgm: TKGMParcelResult,
+        generation: Int
+    ) async {
+        guard isResolveCurrent(generation) else { return }
+        isLoadingParcelBoundary = true
+        defer {
+            if generation == resolveGeneration {
+                isLoadingParcelBoundary = false
+            }
+        }
+
+        // Önce koordinat-tabanlı endpoint'ten geometry'yi dene (zaten çalışıyor)
+        let coords = await TKGMParcelGeometryService.shared.fetchGeometry(
+            at: coordinate,
+            fallbackParcel: tkgm
+        )
+        guard isResolveCurrent(generation) else { return }
+
+        if let coords, coords.count >= 3 {
+            parcelBoundary = coords
+            // Kısa gecikme: önce sheet odak animasyonu yumuşasın, ardından parsele 3D dalış uygula
+            try? await Task.sleep(nanoseconds: 350_000_000) // 0.35 sn
+            guard isResolveCurrent(generation) else { return }
+            zoomToParcelBounds(coords)
+        }
+        // Başarısız olursa sessizce geç (parcelBoundary = nil kalır)
+    }
+
+    /// Parsel poligonunun tüm köşelerini içeren alana tepe noktasından sinematik kuş bakışı dalış (diving in) yapar.
+    private func zoomToParcelBounds(_ coords: [CLLocationCoordinate2D]) {
+        guard !coords.isEmpty else { return }
+
+        // Poligon sınırlayıcı sınırlarını ve merkezini hesapla
+        var minLat = coords[0].latitude
+        var maxLat = coords[0].latitude
+        var minLng = coords[0].longitude
+        var maxLng = coords[0].longitude
+
+        for c in coords {
+            minLat = min(minLat, c.latitude)
+            maxLat = max(maxLat, c.latitude)
+            minLng = min(minLng, c.longitude)
+            maxLng = max(maxLng, c.longitude)
+        }
+
+        let center = CLLocationCoordinate2D(
+            latitude: (minLat + maxLat) / 2.0,
+            longitude: (minLng + maxLng) / 2.0
+        )
+
+        let latSpanMeters = (maxLat - minLat) * 111_000
+        let lngSpanMeters = (maxLng - minLng) * 111_000 * cos(center.latitude * .pi / 180)
+        let maxDimension = max(latSpanMeters, lngSpanMeters, 35.0)
+
+        // Parselin gerçek büyüklüğüne göre ideal drone irtifası (240m ile 750m arası sinematik yakınlık)
+        let targetDistance = max(250.0, min(maxDimension * 3.0, 750.0))
+
+        diveInCamera(to: center, distance: targetDistance, pitch: 50, animated: true)
     }
 
 }
+

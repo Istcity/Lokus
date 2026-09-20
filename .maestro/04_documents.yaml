@@ -1,0 +1,12 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Belgeler"
+    timeout: 15000
+# Özel sekme çubuğu — "Daha Fazla" yok
+- tapOn: "Belgeler"
+- assertVisible: "Belgeler"
+- assertVisible:
+    text: ".*Şablon.*|.*Belge.*|.*PDF.*|Metni Önizle|Premium|Belgeler"
+- takeScreenshot: documents

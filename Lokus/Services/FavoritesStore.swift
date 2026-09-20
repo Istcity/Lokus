@@ -54,11 +54,13 @@ final class FavoritesStore: ObservableObject {
         favorites.insert(saved, at: 0)
         persist()
         AppGroupManager.shared.saveLastViewedRegion(saved)
+        AppGroupManager.shared.refreshFavoriteWidgetSnapshot()
     }
 
     func remove(_ location: SavedLocation) {
         favorites.removeAll { $0.id == location.id }
         persist()
+        AppGroupManager.shared.refreshFavoriteWidgetSnapshot()
     }
 
     func contains(name: String, district: String) -> Bool {

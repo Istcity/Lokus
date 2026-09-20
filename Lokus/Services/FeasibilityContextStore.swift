@@ -4,7 +4,7 @@
 import CoreLocation
 import Foundation
 
-/// Keşfet → Fizibilite aktarım paketi (parsel + fiyat + imar).
+/// Keşfet → Fizibilite aktarım paketi (parsel + fiyat + imar + konut metrikleri).
 struct FeasibilityHandoff: Equatable {
     let coordinate: CLLocationCoordinate2D
     let village: Village
@@ -16,6 +16,11 @@ struct FeasibilityHandoff: Equatable {
     let landAreaM2: Double?
     let parcelLabel: String?
     let priceEstimate: PriceEstimate?
+    let grossAreaM2: Double?
+    let monthlyRent: Double?
+    let rentalYieldYears: Double?
+    let roomCount: String?
+    let buildingAge: Int?
     let createdAt: Date
 
     static func == (lhs: FeasibilityHandoff, rhs: FeasibilityHandoff) -> Bool {
@@ -48,7 +53,8 @@ enum FeasibilityContextStore {
         settlement: ResolvedSettlement?,
         tkgm: TKGMParcelResult?,
         geoParcel: GeoParcelInfo?,
-        priceEstimate: PriceEstimate?
+        priceEstimate: PriceEstimate?,
+        residentialProperty: ResidentialProperty? = nil
     ) -> FeasibilityHandoff {
         let area = ParcelPricingService.parseAreaM2(tkgm: tkgm, geoParcel: geoParcel)
         let parcelLabel: String? = {
@@ -70,6 +76,11 @@ enum FeasibilityContextStore {
             landAreaM2: area,
             parcelLabel: parcelLabel,
             priceEstimate: priceEstimate,
+            grossAreaM2: residentialProperty?.grossArea ?? 135.0,
+            monthlyRent: residentialProperty?.monthlyRentEstimate,
+            rentalYieldYears: residentialProperty?.rentalYieldYears,
+            roomCount: residentialProperty?.roomCount,
+            buildingAge: residentialProperty?.buildingAge,
             createdAt: Date()
         )
     }
@@ -81,7 +92,8 @@ enum FeasibilityContextStore {
         settlement: ResolvedSettlement?,
         tkgm: TKGMParcelResult?,
         geoParcel: GeoParcelInfo?,
-        priceEstimate: PriceEstimate?
+        priceEstimate: PriceEstimate?,
+        residentialProperty: ResidentialProperty? = nil
     ) {
         let handoff = build(
             coordinate: coordinate,
@@ -89,7 +101,8 @@ enum FeasibilityContextStore {
             settlement: settlement,
             tkgm: tkgm,
             geoParcel: geoParcel,
-            priceEstimate: priceEstimate
+            priceEstimate: priceEstimate,
+            residentialProperty: residentialProperty
         )
         publish(handoff)
         AppRouter.shared.openROI(at: coordinate)

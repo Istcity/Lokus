@@ -15,6 +15,13 @@ final class AdMobService: NSObject, ObservableObject {
     /// Son yükleme/gösterim hata mesajı (UI için).
     @Published private(set) var lastErrorMessage: String?
     @Published private(set) var lastBannerError: String?
+    @Published private(set) var bannerLoadState: BannerLoadState = .loading
+
+    enum BannerLoadState {
+        case loading
+        case loaded
+        case empty
+    }
 
     private var rewardedAd: GADRewardedAd?
     private var interstitialAd: GADInterstitialAd?
@@ -196,10 +203,18 @@ final class AdMobService: NSObject, ObservableObject {
 
     func noteBannerError(_ message: String) {
         lastBannerError = message
+        bannerLoadState = .empty
     }
 
     func clearBannerError() {
         lastBannerError = nil
+        bannerLoadState = .loaded
+    }
+
+    func noteBannerLoading() {
+        if bannerLoadState != .loaded {
+            bannerLoadState = .loading
+        }
     }
 
     private func finishRewarded(success: Bool) {

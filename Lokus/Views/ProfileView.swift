@@ -15,6 +15,7 @@ struct ProfileView: View {
     @ObservedObject private var revenueCat = RevenueCatService.shared
     @ObservedObject private var appleAuth = AppleAuthService.shared
     @ObservedObject private var adMob = AdMobService.shared
+    @AppStorage("appThemeMode") private var appThemeMode: AppThemeMode = .system
     @State private var syncToast: String?
     @State private var isSyncing = false
     @State private var showPurchaseAlert = false
@@ -28,6 +29,17 @@ struct ProfileView: View {
                 LokusBrandView(style: .header)
                     .frame(maxWidth: .infinity)
                     .listRowBackground(Color.clear)
+            }
+
+            Section("Görünüm & Tema") {
+                Picker("Tema", selection: $appThemeMode) {
+                    ForEach(AppThemeMode.allCases) { mode in
+                        Label(mode.title, systemImage: mode.iconName)
+                            .tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
             }
 
             Section("Uygulama") {
@@ -122,7 +134,7 @@ struct ProfileView: View {
                     }
                 }
 
-                Text("Harita analizi ve fizibilite ücretsizdir. Yıllık Premium: reklamsız deneyim, PDF rapor ve belge çıktısı.")
+                Text("Harita analizi ve fizibilite ücretsizdir. Yıllık Premium: reklamsız deneyim, PDF rapor ve belge çıktısı. Ödüllü reklam ile kısa süreli PDF erişimi de açılabilir.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 
@@ -179,6 +191,7 @@ struct ProfileView: View {
                     )
                 }
             }
+
 
             Section("Veri Senkronizasyonu") {
                 if let lastSync = verifiedStore.lastSyncDate {

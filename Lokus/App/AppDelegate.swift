@@ -7,17 +7,48 @@
 
 import UIKit
 import BackgroundTasks
+import UserNotifications
 
 /// SDK yaşam döngüsü delegesi — ağır SDK'lar lazy yüklenir.
-class AppDelegate: NSObject, UIApplicationDelegate {
+class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
         BackgroundDataRefreshScheduler.register()
         BackgroundDataRefreshScheduler.scheduleNext()
         BackgroundDataRefreshScheduler.runForegroundSyncIfStale()
-        Task { await FavoriteNotificationService.requestAuthorizationIfNeeded() }
+        Task {
+            await FavoriteNotificationService.requestAuthorizationIfNeeded()
+            await AutoCelebrationAndDictionaryNotificationService.shared.syncNotifications()
+        }
+
+        if let response = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
+            // Yerel bildirimler için response delegate kullanılır; burada remote yok.
+            _ = response
+        }
         return true
+    }
+
+    // Ön planda da banner göster.
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .sound, .badge])
+    }
+
+    // Favori fiyat bildirimine dokununca Keşfet konumunu aç.
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        Task { @MainActor in
+            _ = FavoriteNotificationService.handleNotificationResponse(response)
+            completionHandler()
+        }
     }
 }

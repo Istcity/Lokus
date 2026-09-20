@@ -86,13 +86,7 @@ struct ZoningInfo: Codable, Hashable {
     let status: ZoningStatus
 }
 
-/// İmar durumu kategorileri.
-enum ZoningStatus: String, Codable, Hashable {
-    case residential = "Konut"
-    case agricultural = "Tarım"
-    case commercial = "Ticari"
-    case undeveloped = "İmarsız"
-}
+
 
 /// Altyapı durumu.
 struct Infrastructure: Codable, Hashable {

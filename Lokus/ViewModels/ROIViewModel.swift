@@ -113,7 +113,12 @@ final class ROIViewModel: ObservableObject {
             applyMarketSnapshot(from: handoff.village)
         }
 
-        estimateMonthlyRent(force: true)
+        if let rent = handoff.monthlyRent, rent > 0 {
+            monthlyRent = rent
+            rentUsesAutoEstimate = false
+        } else {
+            estimateMonthlyRent(force: true)
+        }
 
         if santiyeAsistCosts != nil, costSource != .manual {
             costSource = .santiyeAsist

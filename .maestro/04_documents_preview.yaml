@@ -1,0 +1,11 @@
+appId: com.sinannergiz.lokus
+---
+- launchApp
+- tapOn: "Belgeler"
+- assertVisible: "Belgeler"
+- tapOn:
+    text: "Metni Önizle"
+    optional: true
+- assertVisible:
+    text: "Premium|PDF|Şablon|Belge"
+    optional: true

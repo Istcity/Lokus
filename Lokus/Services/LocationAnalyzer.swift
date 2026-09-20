@@ -13,16 +13,32 @@ import Foundation
 final class LocationAnalyzer: ObservableObject {
     private let geocoder = CLGeocoder()
 
+    /// Önceki reverse-geocode isteğini iptal eder (yeni dokunuş / yarış önleme).
+    func cancel() {
+        geocoder.cancelGeocode()
+    }
+
     /// Koordinatı il/ilçe/mahalle bilgisine çevirir.
     func resolveLocation(_ coordinate: CLLocationCoordinate2D) async throws -> LocationResult {
+        try Task.checkCancellation()
+        // CLGeocoder aynı anda tek istek; yenisi eskisini iptal eder.
+        geocoder.cancelGeocode()
+
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
 
         let placemarks: [CLPlacemark]
         do {
             placemarks = try await geocoder.reverseGeocodeLocation(location)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let error as CLError where error.code == .geocodeCanceled {
+            throw CancellationError()
         } catch {
+            try Task.checkCancellation()
             throw LokusError.geocodingFailed
         }
+
+        try Task.checkCancellation()
 
         guard let placemark = placemarks.first else {
             throw LokusError.geocodingFailed

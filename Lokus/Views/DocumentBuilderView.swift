@@ -50,8 +50,15 @@ struct DocumentBuilderView: View {
             } message: {
                 Text(viewModel.errorMessage ?? errorText)
             }
-            .alert("Premium gerekli", isPresented: $showPremiumExportAlert) {
+            .alert("Premium veya reklam", isPresented: $showPremiumExportAlert) {
                 Button("Tamam", role: .cancel) {}
+                Button("Reklam İzle") {
+                    Task {
+                        if await PremiumFeatureGate.unlockExportWithRewardedAd() {
+                            // erişim açıldı — kullanıcı tekrar PDF’e basabilir
+                        }
+                    }
+                }
                 if revenueCat.isConfigured {
                     Button("Premium Satın Al") { purchasePremium() }
                 }

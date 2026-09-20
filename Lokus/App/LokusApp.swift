@@ -7,15 +7,18 @@ import SwiftUI
 struct LokusApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @AppStorage("appThemeMode") private var appThemeMode: AppThemeMode = .system
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(appThemeMode.colorScheme)
                 .fullScreenCover(isPresented: Binding(
                     get: { !hasSeenOnboarding },
                     set: { if !$0 { hasSeenOnboarding = true } }
                 )) {
                     OnboardingView(hasSeenOnboarding: $hasSeenOnboarding)
+                        .preferredColorScheme(appThemeMode.colorScheme)
                 }
                 .onOpenURL { url in
                     _ = DeepLinkHandler.handle(url: url)

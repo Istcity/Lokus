@@ -6,13 +6,15 @@ import Foundation
 
 /// Seçili koordinattan statik coğrafi öğelere mesafe analizi.
 enum GeographicProximityAnalyzer {
+    /// Kategori başına arama yarıçapı (km). Çok dar olursa (eski 4 kıyı noktası gibi)
+    /// yanlış deniz/dağ eşleşmeleri oluşuyordu; artık en yakını her zaman bulmak için geniş.
     private static let categoryMaxKm: [GeographicFeature.Category: Double] = [
-        .coast: 120,
-        .lake: 80,
-        .river: 40,
-        .stream: 15,
-        .mountain: 100,
-        .forest: 60,
+        .coast: 350,
+        .lake: 250,
+        .river: 180,
+        .stream: 80,
+        .mountain: 250,
+        .forest: 200,
     ]
 
     static func analyze(at coordinate: CLLocationCoordinate2D) -> GeographicProximityReport? {
@@ -23,8 +25,19 @@ enum GeographicProximityAnalyzer {
 
         for category in GeographicFeature.Category.allCases {
             let features = GeographicReferenceStore.features(in: category)
-            let maxKm = categoryMaxKm[category] ?? 100
-            guard let best = nearestMatch(in: features, to: coordinate, maxKm: maxKm) else { continue }
+            // Önce sınırsız en yakını bul; çok uzaksa yalnızca makul yarıçap içinde göster.
+            let absoluteBest = nearestMatch(in: features, to: coordinate, maxKm: .infinity)
+            let maxKm = categoryMaxKm[category] ?? 200
+            let best: GeographicProximityMatch?
+            if let absoluteBest, absoluteBest.effectiveDistanceKm <= maxKm {
+                best = absoluteBest
+            } else if let absoluteBest, category == .coast || category == .mountain {
+                // Deniz/dağ her zaman gösterilsin — iç bölgelerde de anlamlı.
+                best = absoluteBest
+            } else {
+                best = nearestMatch(in: features, to: coordinate, maxKm: maxKm)
+            }
+            guard let best else { continue }
             nearestByCategory[category] = best
             allMatches.append(best)
         }
@@ -74,7 +87,8 @@ enum GeographicProximityAnalyzer {
         for feature in features {
             let point = CLLocationCoordinate2D(latitude: feature.lat, longitude: feature.lng)
             let raw = GeoUtils.haversineDistance(from: coordinate, to: point)
-            let effective = max(0, raw - (feature.radiusKm ?? 0))
+            // Kıyı/deniz noktalarında nokta doğrudan kıyı çizgisidir; suni yarıçap çıkarımı yapılmaz.
+            let effective = feature.category == .coast ? raw : max(0, raw - (feature.radiusKm ?? 0))
             guard effective <= maxKm else { continue }
             if best == nil || effective < best!.effectiveDistanceKm {
                 best = GeographicProximityMatch(

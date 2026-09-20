@@ -45,17 +45,20 @@
     {
       "key": "turkey_geography",
       "path": "turkey_geography.json",
-      "sha256": "dbcfe5be8df5fb4ad2617ecab9be9b77b8884db45640e139203d7c6f3ef54090"
+      "sha256": "0d49632b740a12791f226bdc69edcef7fd5fc576224421997ce6af929d89386e",
+      "bytes": 93006
     },
     {
       "key": "water_landscape",
       "path": "water_landscape.json",
-      "sha256": "9e2056e377ce315099c7f94575fd16b54b434174f9eaa03ee13d876927194c4c"
+      "sha256": "45df1ca2e3033a30b58316111c5ac29b0220bb964a8eae9063bdcf5e2ab8f56e",
+      "bytes": 48474
     },
     {
       "key": "district_centers",
       "path": "district_centers.json",
-      "sha256": "1c6a9b8c884157efc68c810880b797a6726f0304d8d402798a7459e607b33419"
+      "sha256": "0c729c1ef00607874104846834edcaf329cf22cf5427640e37c956e114725b1a",
+      "bytes": 108444
     },
     {
       "key": "regional_summary",
@@ -76,6 +79,12 @@
       "key": "market_premium_locations",
       "path": "market_premium_locations.json",
       "sha256": "b571681366038e0133bf20ae515aefcfaa95a2b473fbfc16b769f1a7c60c9937"
+    },
+    {
+      "key": "settlement_search_index",
+      "path": "settlement_search_index.json",
+      "sha256": "933253c8c0a8ea8c076c20312d8876c0e14403e3fdccb2650e238988cb52d3fb",
+      "bytes": 6933081
     }
   ]
 }

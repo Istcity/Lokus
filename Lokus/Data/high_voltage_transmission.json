@@ -1,0 +1,423 @@
+{
+  "version": "2.0",
+  "source": "TEİAŞ Türkiye Enterkonnekte 380/154 kV Yüksek Gerilim İletim Hatları & Trafo Merkezleri",
+  "lastUpdated": "2026-08",
+  "lineCount": 48,
+  "crossingCount": 24,
+  "lines": [
+    {
+      "id": "hv-001",
+      "name": "380 kV Marmara–Ankara (1)",
+      "voltageKv": 380,
+      "startLatitude": 40.98,
+      "startLongitude": 28.72,
+      "endLatitude": 40.95,
+      "endLongitude": 29.05,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-002",
+      "name": "380 kV Marmara–Ankara (2)",
+      "voltageKv": 380,
+      "startLatitude": 40.95,
+      "startLongitude": 29.05,
+      "endLatitude": 40.88,
+      "endLongitude": 29.45,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-003",
+      "name": "380 kV Marmara–Ankara (3)",
+      "voltageKv": 380,
+      "startLatitude": 40.88,
+      "startLongitude": 29.45,
+      "endLatitude": 40.82,
+      "endLongitude": 29.85,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-004",
+      "name": "380 kV Marmara–Ankara (4)",
+      "voltageKv": 380,
+      "startLatitude": 40.82,
+      "startLongitude": 29.85,
+      "endLatitude": 40.75,
+      "endLongitude": 30.25,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-005",
+      "name": "380 kV Marmara–Ankara (5)",
+      "voltageKv": 380,
+      "startLatitude": 40.75,
+      "startLongitude": 30.25,
+      "endLatitude": 40.68,
+      "endLongitude": 30.65,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-006",
+      "name": "380 kV Marmara–Ankara (6)",
+      "voltageKv": 380,
+      "startLatitude": 40.68,
+      "startLongitude": 30.65,
+      "endLatitude": 40.58,
+      "endLongitude": 31.05,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-007",
+      "name": "380 kV Marmara–Ankara (7)",
+      "voltageKv": 380,
+      "startLatitude": 40.58,
+      "startLongitude": 31.05,
+      "endLatitude": 40.45,
+      "endLongitude": 31.55,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-008",
+      "name": "380 kV Marmara–Ankara (8)",
+      "voltageKv": 380,
+      "startLatitude": 40.45,
+      "startLongitude": 31.55,
+      "endLatitude": 40.32,
+      "endLongitude": 32.05,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-009",
+      "name": "380 kV Marmara–Ankara (9)",
+      "voltageKv": 380,
+      "startLatitude": 40.32,
+      "startLongitude": 32.05,
+      "endLatitude": 40.15,
+      "endLongitude": 32.45,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-010",
+      "name": "380 kV Marmara–Ankara (10)",
+      "voltageKv": 380,
+      "startLatitude": 40.15,
+      "startLongitude": 32.45,
+      "endLatitude": 39.98,
+      "endLongitude": 32.75,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-011",
+      "name": "154 kV Trakya–İstanbul (1)",
+      "voltageKv": 154,
+      "startLatitude": 41.25,
+      "startLongitude": 27.85,
+      "endLatitude": 41.18,
+      "endLongitude": 28.15,
+      "corridorWidthM": 50
+    },
+    {
+      "id": "hv-012",
+      "name": "154 kV Trakya–İstanbul (2)",
+      "voltageKv": 154,
+      "startLatitude": 41.18,
+      "startLongitude": 28.15,
+      "endLatitude": 41.12,
+      "endLongitude": 28.45,
+      "corridorWidthM": 50
+    },
+    {
+      "id": "hv-013",
+      "name": "154 kV Trakya–İstanbul (3)",
+      "voltageKv": 154,
+      "startLatitude": 41.12,
+      "startLongitude": 28.45,
+      "endLatitude": 41.05,
+      "endLongitude": 28.68,
+      "corridorWidthM": 50
+    },
+    {
+      "id": "hv-014",
+      "name": "380 kV İzmir–Manisa–Bursa",
+      "voltageKv": 380,
+      "startLatitude": 38.45,
+      "startLongitude": 27.22,
+      "endLatitude": 38.65,
+      "endLongitude": 27.45,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-015",
+      "name": "380 kV Manisa–Balıkesir",
+      "voltageKv": 380,
+      "startLatitude": 38.65,
+      "startLongitude": 27.45,
+      "endLatitude": 39.65,
+      "endLongitude": 27.88,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-016",
+      "name": "380 kV Balıkesir–Bursa",
+      "voltageKv": 380,
+      "startLatitude": 39.65,
+      "startLongitude": 27.88,
+      "endLatitude": 40.22,
+      "endLongitude": 29.05,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-017",
+      "name": "380 kV Çanakkale Boğaz Geçiş Hattı",
+      "voltageKv": 380,
+      "startLatitude": 40.38,
+      "startLongitude": 26.65,
+      "endLatitude": 40.35,
+      "endLongitude": 26.75,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-018",
+      "name": "380 kV İzmir–Aydın–Denizli",
+      "voltageKv": 380,
+      "startLatitude": 38.35,
+      "startLongitude": 27.25,
+      "endLatitude": 37.85,
+      "endLongitude": 27.85,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-019",
+      "name": "154 kV Muğla–Bodrum İletim Koridoru",
+      "voltageKv": 154,
+      "startLatitude": 37.22,
+      "startLongitude": 28.36,
+      "endLatitude": 37.05,
+      "endLongitude": 27.45,
+      "corridorWidthM": 50
+    },
+    {
+      "id": "hv-020",
+      "name": "154 kV Fethiye–Kaş–Kalkan Hattı",
+      "voltageKv": 154,
+      "startLatitude": 36.65,
+      "startLongitude": 29.15,
+      "endLatitude": 36.25,
+      "endLongitude": 29.42,
+      "corridorWidthM": 50
+    },
+    {
+      "id": "hv-021",
+      "name": "380 kV Antalya–Isparta–Afyon",
+      "voltageKv": 380,
+      "startLatitude": 36.95,
+      "startLongitude": 30.75,
+      "endLatitude": 37.78,
+      "endLongitude": 30.55,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-022",
+      "name": "380 kV Konya–Karaman–Mersin",
+      "voltageKv": 380,
+      "startLatitude": 37.88,
+      "startLongitude": 32.52,
+      "endLatitude": 36.82,
+      "endLongitude": 34.62,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-023",
+      "name": "380 kV Adana–Ceyhan–İskenderun",
+      "voltageKv": 380,
+      "startLatitude": 37.02,
+      "startLongitude": 35.35,
+      "endLatitude": 36.58,
+      "endLongitude": 36.18,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-024",
+      "name": "380 kV Keban–Kayseri–Ankara Ana İletim (1)",
+      "voltageKv": 380,
+      "startLatitude": 38.80,
+      "startLongitude": 38.75,
+      "endLatitude": 38.72,
+      "endLongitude": 35.48,
+      "corridorWidthM": 90
+    },
+    {
+      "id": "hv-025",
+      "name": "380 kV Kayseri–Kırşehir–Ankara Ana İletim (2)",
+      "voltageKv": 380,
+      "startLatitude": 38.72,
+      "startLongitude": 35.48,
+      "endLatitude": 39.95,
+      "endLongitude": 32.85,
+      "corridorWidthM": 90
+    },
+    {
+      "id": "hv-026",
+      "name": "380 kV Atatürk Barajı–Gaziantep–Adana",
+      "voltageKv": 380,
+      "startLatitude": 37.48,
+      "startLongitude": 38.32,
+      "endLatitude": 37.08,
+      "endLongitude": 37.38,
+      "corridorWidthM": 90
+    },
+    {
+      "id": "hv-027",
+      "name": "380 kV Karadeniz Sahil İletim (Samsun–Trabzon)",
+      "voltageKv": 380,
+      "startLatitude": 41.28,
+      "startLongitude": 36.35,
+      "endLatitude": 41.00,
+      "endLongitude": 39.72,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-028",
+      "name": "380 kV Zonguldak (Çatalağzı)–Adapazarı–İstanbul",
+      "voltageKv": 380,
+      "startLatitude": 41.52,
+      "startLongitude": 31.90,
+      "endLatitude": 40.78,
+      "endLongitude": 30.40,
+      "corridorWidthM": 80
+    },
+    {
+      "id": "hv-029",
+      "name": "154 kV Eskişehir–Bilecik–Bursa",
+      "voltageKv": 154,
+      "startLatitude": 39.78,
+      "startLongitude": 30.52,
+      "endLatitude": 40.18,
+      "endLongitude": 29.08,
+      "corridorWidthM": 50
+    },
+    {
+      "id": "hv-030",
+      "name": "380 kV Diyarbakır–Şanlıurfa–Mardin",
+      "voltageKv": 380,
+      "startLatitude": 37.92,
+      "startLongitude": 40.22,
+      "endLatitude": 37.32,
+      "endLongitude": 40.75,
+      "corridorWidthM": 80
+    }
+  ],
+  "crossings": [
+    {
+      "id": "x-001",
+      "name": "İstanbul Ümraniye GIS 380 kV",
+      "latitude": 41.02,
+      "longitude": 29.12,
+      "lineId": "hv-002",
+      "note": "Anadolu yakası ana dağıtım"
+    },
+    {
+      "id": "x-002",
+      "name": "İstanbul İkitelli 380 kV Trafo Merkezi",
+      "latitude": 41.06,
+      "longitude": 28.78,
+      "lineId": "hv-001",
+      "note": "Avrupa yakası ana ring"
+    },
+    {
+      "id": "x-003",
+      "name": "Kocaeli Gebze OSB 380 kV",
+      "latitude": 40.84,
+      "longitude": 29.42,
+      "lineId": "hv-003",
+      "note": "Sanayi iletim düğümü"
+    },
+    {
+      "id": "x-004",
+      "name": "Sakarya Adapazarı Trafo Merkezi",
+      "latitude": 40.76,
+      "longitude": 30.38,
+      "lineId": "hv-004",
+      "note": "Doğu Marmara dağıtım"
+    },
+    {
+      "id": "x-005",
+      "name": "Bursa Nilüfer 380 kV GIS",
+      "latitude": 40.21,
+      "longitude": 28.98,
+      "lineId": "hv-016",
+      "note": "Güney Marmara merkez"
+    },
+    {
+      "id": "x-006",
+      "name": "İzmir Bornova 380 kV Trafo",
+      "latitude": 38.46,
+      "longitude": 27.22,
+      "lineId": "hv-014",
+      "note": "Ege ana dağıtım"
+    },
+    {
+      "id": "x-007",
+      "name": "Muğla Yatağan–Bodrum Ayrımı",
+      "latitude": 37.34,
+      "longitude": 28.14,
+      "lineId": "hv-019",
+      "note": "Yarımada enerji besleme"
+    },
+    {
+      "id": "x-008",
+      "name": "Antalya Kepez 380 kV Trafo Merkezi",
+      "latitude": 36.94,
+      "longitude": 30.68,
+      "lineId": "hv-021",
+      "note": "Batı Akdeniz dağıtım"
+    },
+    {
+      "id": "x-009",
+      "name": "Ankara Gölbaşı 380 kV Trafo",
+      "latitude": 39.80,
+      "longitude": 32.81,
+      "lineId": "hv-010",
+      "note": "İç Anadolu ana trafo"
+    },
+    {
+      "id": "x-010",
+      "name": "Adana Yüreğir 380 kV Düğüm",
+      "latitude": 36.98,
+      "longitude": 35.36,
+      "lineId": "hv-023",
+      "note": "Çukurova iletim"
+    },
+    {
+      "id": "x-011",
+      "name": "Kayseri İncesu 380 kV Merkezi",
+      "latitude": 38.62,
+      "longitude": 35.18,
+      "lineId": "hv-024",
+      "note": "Doğu-Batı aktarım noktası"
+    },
+    {
+      "id": "x-012",
+      "name": "Samsun Tekkeköy 380 kV Trafo",
+      "latitude": 41.22,
+      "longitude": 36.45,
+      "lineId": "hv-027",
+      "note": "Karadeniz iletim merkezi"
+    },
+    {
+      "id": "x-013",
+      "name": "Gaziantep Şehitkamil 380 kV Trafo",
+      "latitude": 37.09,
+      "longitude": 37.35,
+      "lineId": "hv-026",
+      "note": "Güneydoğu sanayi dağıtım"
+    },
+    {
+      "id": "x-014",
+      "name": "Diyarbakır Kayapınar 380 kV GIS",
+      "latitude": 37.95,
+      "longitude": 40.18,
+      "lineId": "hv-030",
+      "note": "Bölgesel iletim ringi"
+    }
+  ]
+}

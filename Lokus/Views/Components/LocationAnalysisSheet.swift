@@ -1,29 +1,41 @@
 // MIT License
 // Copyright (c) 2025 Sinan Nergiz — Lokus
 
+import CoreLocation
 import SwiftUI
+import UIKit
 
 /// Geo backend analiz sonucu bottom sheet.
 struct LocationAnalysisSheet: View {
     let data: LocationAnalysisResult
+    var category: PropertyCategory = .land
     var settlement: ResolvedSettlement?
     var coordinate: CLLocationCoordinate2D?
     var environmentProfile: RegionEnvironmentProfile?
     var village: Village?
+    /// Canlı çözüm yolundan gelen tahmin — yoksa ilçe adından yeniden hesaplanır.
+    var priceEstimate: PriceEstimate?
     var nearestFault: (fault: FaultLine, distanceKm: Double)?
     var faultAnalysis: FaultProximityReport?
     var tkgmLookup: TKGMParcelResult?
+    var dsiWaterReport: DSIWaterBasinReport?
+    var highVoltageProximity: HighVoltageProximityReport?
+    var housingFactorsReport: HousingFactorsReport?
     var onDismiss: (() -> Void)?
     var onZoningUpdated: (() -> Void)?
     var onRefresh: (() async -> Void)?
     var showCachedBanner: Bool = false
 
     @ObservedObject private var favorites = FavoritesStore.shared
+    @ObservedObject private var compareStore = CompareSelectionStore.shared
     @State private var syncToast: String?
     @State private var showARPreview = false
     @State private var showPremiumExportAlert = false
+    @State private var isWatchingAd = false
+    @State private var actionToast: String?
 
     private var resolvedPriceEstimate: PriceEstimate? {
+        if let priceEstimate { return priceEstimate }
         guard let settlement, let coordinate,
               let (province, district) = try? AdministrativeDataStore.shared.district(
                 provinceName: settlement.provinceName,
@@ -35,7 +47,8 @@ struct LocationAnalysisSheet: View {
             district: district,
             province: province,
             population: settlement.officialPopulation,
-            isSettlementNeighborhood: settlement.isNeighborhood
+            isSettlementNeighborhood: settlement.isNeighborhood,
+            settlementApiId: settlement.settlementApiId
         )
     }
 
@@ -51,15 +64,105 @@ struct LocationAnalysisSheet: View {
         )
     }
 
+    private var investmentRiskSummary: InvestmentRiskSummary {
+        let assessment: EarthquakeRiskAssessment? = {
+            guard let nearestFault else { return nil }
+            return EarthquakeRiskService.assess(
+                distanceKm: nearestFault.distanceKm,
+                fault: nearestFault.fault,
+                faultAnalysis: faultAnalysis,
+                geographic: environmentProfile?.geographicProximity,
+                terrainFeatures: environmentProfile?.terrainProximityFeatures ?? []
+            )
+        }()
+        return InvestmentRiskSummaryBuilder.build(
+            nearestFaultKm: nearestFault?.distanceKm,
+            faultAssessment: assessment,
+            zoning: village?.zoning,
+            geoZoning: data.zoning,
+            priceEstimate: resolvedPriceEstimate,
+            housePricePerM2: village?.housePricePerM2
+        )
+    }
+
     var body: some View {
         LokusVerticalScroll {
             VStack(alignment: .leading, spacing: 16) {
                 header
 
                 if showCachedBanner || data.cached == true {
-                    Label("Önbellek verisi gösteriliyor", systemImage: "clock.arrow.circlepath")
+                    Label("Önbellek / çevrimdışı veri gösteriliyor", systemImage: "clock.arrow.circlepath")
                         .font(.caption)
                         .foregroundStyle(Color("WarningAmber"))
+                        .accessibilityIdentifier("explore.cachedBanner")
+                }
+
+                // MARK: - Kategoriye Özel Dinamik Kart (Arsa/İmar Radarı vs. Konut/Getiri)
+                if let coordinate {
+                    if category == .land {
+                        let landProperty = PropertyMapper.makeLandProperty(
+                            coordinate: coordinate,
+                            locationName: settlement?.settlementName ?? village?.name ?? "Seçili Parsel",
+                            geo: data,
+                            village: village,
+                            settlement: settlement,
+                            tkgm: tkgmLookup,
+                            priceEstimate: resolvedPriceEstimate,
+                            parcelBoundary: nil
+                        )
+                        LandRadarSectionView(land: landProperty)
+                    } else {
+                        let resProperty = PropertyMapper.makeResidentialProperty(
+                            coordinate: coordinate,
+                            locationName: settlement?.settlementName ?? village?.name ?? "Seçili Konut",
+                            village: village,
+                            priceEstimate: resolvedPriceEstimate
+                        )
+                        ResidentialDetailSectionView(
+                            property: resProperty,
+                            onTransferToFeasibility: {
+                                if let targetVillage = village ?? (settlement.map { s in
+                                    Village(
+                                        name: s.settlementName,
+                                        housePricePerM2: resolvedPriceEstimate?.housePricePerM2 ?? 45000,
+                                        landPricePerM2: resolvedPriceEstimate?.landPricePerM2 ?? 30000,
+                                        zoning: ZoningInfo(taks: 0.3, kaks: 1.2, maxFloors: "4", status: .implementationPlan),
+                                        infrastructure: Infrastructure(electricity: true, water: true, naturalGas: true, road: true, internet: true, publicTransport: true, fiber: true),
+                                        notes: "Lokus yerleşim analizi"
+                                    )
+                                }) {
+                                    FeasibilityContextStore.transferToFeasibility(
+                                        coordinate: coordinate,
+                                        village: targetVillage,
+                                        settlement: settlement,
+                                        tkgm: tkgmLookup,
+                                        geoParcel: data.parcel,
+                                        priceEstimate: resolvedPriceEstimate,
+                                        residentialProperty: resProperty
+                                    )
+                                    onDismiss?()
+                                }
+                            }
+                        )
+                    }
+
+                    // MARK: - Yüksek Gerilim Hattı Uyarısı (Yakınsa)
+                    let resolvedHVReport = highVoltageProximity ?? HighVoltageProximityAnalyzer.analyze(at: coordinate)
+                    if let resolvedHVReport, resolvedHVReport.distanceKm <= 1.0 {
+                        HighVoltageProximityCardView(report: resolvedHVReport)
+                    }
+
+                    // MARK: - 11 Konut & Arsa Değerleme Faktörü (Kapanabilir Gruplar)
+                    let resolvedHousing = housingFactorsReport ?? HousingIntelligenceEngine.analyze(
+                        coordinate: coordinate,
+                        settlement: settlement,
+                        village: village,
+                        geo: data,
+                        priceEstimate: resolvedPriceEstimate
+                    )
+                    EnvironmentalDisasterCardGroupView(groupA: resolvedHousing.groupA)
+                    LivabilityTransitCardGroupView(groupB: resolvedHousing.groupB)
+                    LegalStructuralCardGroupView(groupC: resolvedHousing.groupC)
                 }
 
                 if let coordinate {
@@ -137,17 +240,30 @@ struct LocationAnalysisSheet: View {
                     }
                 }
 
+                // MARK: - Deprem ve Doğal Afet Riski (Fay Hattı + DSİ Su Havzası & Taşkın)
                 if let nearestFault {
-                    GeoSectionCard(title: "Deprem Riski", icon: "waveform.path.ecg") {
-                        EarthquakeRiskCard(
-                            assessment: EarthquakeRiskService.assess(
-                                distanceKm: nearestFault.distanceKm,
-                                fault: nearestFault.fault,
-                                faultAnalysis: faultAnalysis,
-                                geographic: environmentProfile?.geographicProximity,
-                                terrainFeatures: environmentProfile?.terrainProximityFeatures ?? []
+                    GeoSectionCard(title: "Deprem ve Doğal Afet Riski", icon: "waveform.path.ecg") {
+                        VStack(alignment: .leading, spacing: 12) {
+                            EarthquakeRiskCard(
+                                assessment: EarthquakeRiskService.assess(
+                                    distanceKm: nearestFault.distanceKm,
+                                    fault: nearestFault.fault,
+                                    faultAnalysis: faultAnalysis,
+                                    geographic: environmentProfile?.geographicProximity,
+                                    terrainFeatures: environmentProfile?.terrainProximityFeatures ?? []
+                                )
                             )
-                        )
+
+                            if let coordinate {
+                                let resolvedDSI = dsiWaterReport ?? DSIWaterBasinService.analyze(at: coordinate)
+                                DSIWaterBasinCardView(report: resolvedDSI)
+                            }
+                        }
+                    }
+                } else if let coordinate {
+                    GeoSectionCard(title: "Deprem ve Doğal Afet Riski", icon: "waveform.path.ecg") {
+                        let resolvedDSI = dsiWaterReport ?? DSIWaterBasinService.analyze(at: coordinate)
+                        DSIWaterBasinCardView(report: resolvedDSI)
                     }
                 }
 
@@ -176,7 +292,7 @@ struct LocationAnalysisSheet: View {
                 feasibilityTransferButton
 
                 if let estimate = resolvedPriceEstimate,
-                   let valuation = parcelValuation(estimate: estimate) {
+                   let _ = parcelValuation(estimate: estimate) {
                     Button {
                         showARPreview = true
                     } label: {
@@ -184,6 +300,11 @@ struct LocationAnalysisSheet: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
+                }
+
+                // MARK: - Yatırım Risk Özeti (Sayfanın En Altında)
+                GeoSectionCard(title: "Yatırım risk özeti", icon: "exclamationmark.shield") {
+                    InvestmentRiskSummaryCard(summary: investmentRiskSummary)
                 }
             }
             .padding()
@@ -204,10 +325,18 @@ struct LocationAnalysisSheet: View {
                 SyncFeedbackBanner(message: syncToast)
                     .padding(.top, 8)
                     .transition(.move(edge: .top).combined(with: .opacity))
+            } else if let actionToast {
+                SyncFeedbackBanner(message: actionToast)
+                    .padding(.top, 8)
+                    .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .alert("Premium gerekli", isPresented: $showPremiumExportAlert) {
+        .alert("Premium veya reklam", isPresented: $showPremiumExportAlert) {
             Button("Tamam", role: .cancel) {}
+            Button(isWatchingAd ? "Yükleniyor…" : "Reklam İzle") {
+                Task { await watchAdAndExport() }
+            }
+            .disabled(isWatchingAd)
         } message: {
             Text(PremiumFeatureGate.exportDenialMessage)
         }
@@ -283,12 +412,35 @@ struct LocationAnalysisSheet: View {
                 Text(settlement?.settlementName ?? data.parcel?.mahalle ?? "Konum Analizi")
                     .font(.title3.bold())
                 if let settlement {
-                    Text("\(settlement.districtName), \(settlement.provinceName)")
+                    Text("\(settlement.districtName) / \(settlement.provinceName)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("explore.settlement.region")
                 }
             }
             Spacer()
+            // Sıra: Karşılaştır → Link → PDF → Favori → Çıkış
+            if let settlement, let coordinate {
+                Button {
+                    addToCompare()
+                } label: {
+                    Image(systemName: isInCompare ? "arrow.left.arrow.right.circle.fill" : "arrow.left.arrow.right")
+                        .foregroundStyle(Color("AccentOrange"))
+                }
+                .opacity(!isInCompare && compareStore.isFull ? 0.4 : 1)
+                .accessibilityIdentifier("explore.addCompare")
+                .accessibilityLabel(compareAccessibilityLabel)
+            }
+            if let coordinate {
+                Button {
+                    shareLocationLink(coordinate: coordinate)
+                } label: {
+                    Image(systemName: "link")
+                        .foregroundStyle(Color("AccentOrange"))
+                }
+                .accessibilityIdentifier("explore.shareLink")
+                .accessibilityLabel("Konum linkini paylaş")
+            }
             Button {
                 Task {
                     guard await PremiumFeatureGate.ensureExportAccess() else {
@@ -301,11 +453,91 @@ struct LocationAnalysisSheet: View {
                 Image(systemName: "square.and.arrow.up")
                     .foregroundStyle(Color("AccentOrange"))
             }
+            .accessibilityIdentifier("explore.export")
+            if let settlement, let coordinate {
+                Button {
+                    toggleFavorite(settlement: settlement, coordinate: coordinate)
+                } label: {
+                    Image(systemName: isFavorite ? "star.fill" : "star")
+                        .foregroundStyle(Color("AccentOrange"))
+                }
+                .accessibilityIdentifier("explore.favorite")
+            }
             Button { onDismiss?() } label: {
                 Image(systemName: "xmark.circle.fill")
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    private func shareLocationLink(coordinate: CLLocationCoordinate2D) {
+        let url = DeepLinkHandler.shareURL(for: coordinate)
+        let name = settlement?.settlementName ?? data.parcel?.mahalle ?? "Seçili konum"
+        let regionLine = settlement.map { "\($0.districtName), \($0.provinceName)" } ?? ""
+        var shareParts: [String] = []
+        shareParts.append("📍 Lokus Konum Analizi: \(name) (\(regionLine))")
+        if let estimate = resolvedPriceEstimate {
+            shareParts.append("💰 Gösterge Konut m²: \(estimate.housePricePerM2.formatted()) ₺ | Arsa m²: \(estimate.landPricePerM2.formatted()) ₺")
+        }
+        let score = resolvedLokusScore
+        shareParts.append("⭐ Lokus Skoru: \(score.total)/100 (\(score.grade))")
+        shareParts.append("🔗 Detaylı İmar, Zemin, Deprem & Fiyat Raporunu İncele: \(url.absoluteString)")
+        let blurb = shareParts.joined(separator: "\n")
+        ActivitySharePresenter.present(items: [blurb, url])
+        UIPasteboard.general.string = blurb
+        withAnimation { actionToast = "Detaylı analiz paylaşıldı" }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            withAnimation { actionToast = nil }
+        }
+    }
+
+    private var isFavorite: Bool {
+        guard let settlement else { return false }
+        return favorites.contains(name: settlement.settlementName, district: settlement.districtName)
+    }
+
+    private var isInCompare: Bool {
+        guard let settlement else { return false }
+        return compareStore.contains(name: settlement.settlementName, district: settlement.districtName)
+    }
+
+    private var compareAccessibilityLabel: String {
+        if isInCompare {
+            return "Karşılaştırmada (\(compareStore.count)/\(CompareSelectionStore.maxCount))"
+        }
+        return "Karşılaştırmaya ekle (\(compareStore.count)/\(CompareSelectionStore.maxCount))"
+    }
+
+    private func addToCompare() {
+        guard let settlement, let coordinate else { return }
+        if isInCompare {
+            withAnimation { actionToast = "Zaten karşılaştırmada" }
+        } else if compareStore.isFull {
+            withAnimation { actionToast = "En fazla \(CompareSelectionStore.maxCount) bölge" }
+        } else if compareStore.add(from: settlement, coordinate: coordinate) {
+            withAnimation { actionToast = "Karşılaştırmaya eklendi" }
+        } else {
+            withAnimation { actionToast = "En fazla \(CompareSelectionStore.maxCount) bölge" }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            withAnimation { actionToast = nil }
+        }
+    }
+
+    private func toggleFavorite(settlement: ResolvedSettlement, coordinate: CLLocationCoordinate2D) {
+        if isFavorite { return }
+        favorites.add(from: settlement, coordinate: coordinate)
+        withAnimation { actionToast = "Favorilere eklendi" }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            withAnimation { actionToast = nil }
+        }
+    }
+
+    private func watchAdAndExport() async {
+        isWatchingAd = true
+        defer { isWatchingAd = false }
+        guard await PremiumFeatureGate.unlockExportWithRewardedAd() else { return }
+        await exportPDF()
     }
 
     private func recordAnalysisContext() {
@@ -335,6 +567,38 @@ struct LocationAnalysisSheet: View {
     private func exportPDF() async {
         guard let village else { return }
         do {
+            let resProperty = coordinate.map {
+                PropertyMapper.makeResidentialProperty(
+                    coordinate: $0,
+                    locationName: settlement?.settlementName ?? village.name,
+                    village: village,
+                    priceEstimate: resolvedPriceEstimate
+                )
+            }
+            let landProp = coordinate.map {
+                PropertyMapper.makeLandProperty(
+                    coordinate: $0,
+                    locationName: settlement?.settlementName ?? village.name,
+                    geo: data,
+                    village: village,
+                    settlement: settlement,
+                    tkgm: tkgmLookup,
+                    priceEstimate: resolvedPriceEstimate,
+                    parcelBoundary: nil
+                )
+            }
+            let resolvedHousing = housingFactorsReport ?? coordinate.map {
+                HousingIntelligenceEngine.analyze(
+                    coordinate: $0,
+                    settlement: settlement,
+                    village: village,
+                    geo: data,
+                    priceEstimate: resolvedPriceEstimate
+                )
+            }
+            let resolvedDSI = dsiWaterReport ?? coordinate.map { DSIWaterBasinService.analyze(at: $0) }
+            let resolvedHV: HighVoltageProximityReport? = highVoltageProximity ?? (coordinate.flatMap { HighVoltageProximityAnalyzer.analyze(at: $0) })
+
             let url = try await RegionReportGenerator().generateDetailReport(
                 village: village,
                 settlement: settlement,
@@ -343,7 +607,12 @@ struct LocationAnalysisSheet: View {
                 lokusScore: resolvedLokusScore,
                 environmentProfile: environmentProfile,
                 nearestFault: nearestFault,
-                faultAnalysis: faultAnalysis
+                faultAnalysis: faultAnalysis,
+                housingFactors: resolvedHousing,
+                dsiWaterReport: resolvedDSI,
+                highVoltageProximity: resolvedHV,
+                residentialProperty: resProperty,
+                landProperty: landProp
             )
             await Task.yield()
             ActivitySharePresenter.present(items: [url])

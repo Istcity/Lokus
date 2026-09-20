@@ -20,7 +20,7 @@ enum LocalGeoLayerLoader {
         let bbox = bbox(for: region)
         var all: [GeoLayerFeature] = []
 
-        for layer in active where layer != .faultLines && layer != .highVoltageLines {
+        for layer in active where layer != .faultLines && layer != .highVoltageLines && layer != .waterBasins && layer != .rentalYield {
             guard let fileName = fileNames[layer],
                   let url = Bundle.main.url(forResource: fileName, withExtension: "geojson", subdirectory: "GeoLayers")
                     ?? Bundle.main.url(forResource: fileName, withExtension: "geojson"),

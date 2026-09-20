@@ -1,0 +1,4068 @@
+{
+  "version": "3.1",
+  "source": "Lokus static geographic reference — Turkey",
+  "lastUpdated": "2026-08",
+  "featureCount": 406,
+  "features": [
+    {
+      "id": "coas-0001",
+      "name": "Karadeniz Kıyısı (41.87, 27.98)",
+      "category": "coast",
+      "lat": 41.87,
+      "lng": 27.98,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0002",
+      "name": "Karadeniz Kıyısı (41.78, 28.15)",
+      "category": "coast",
+      "lat": 41.78,
+      "lng": 28.15,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0003",
+      "name": "Karadeniz Kıyısı (41.78, 28.15)",
+      "category": "coast",
+      "lat": 41.78,
+      "lng": 28.15,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0004",
+      "name": "Karadeniz Kıyısı (41.65, 28.35)",
+      "category": "coast",
+      "lat": 41.65,
+      "lng": 28.35,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0005",
+      "name": "Karadeniz Kıyısı (41.65, 28.35)",
+      "category": "coast",
+      "lat": 41.65,
+      "lng": 28.35,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0006",
+      "name": "Karadeniz Kıyısı (41.45, 28.55)",
+      "category": "coast",
+      "lat": 41.45,
+      "lng": 28.55,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0007",
+      "name": "Karadeniz Kıyısı (41.45, 28.55)",
+      "category": "coast",
+      "lat": 41.45,
+      "lng": 28.55,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0008",
+      "name": "Karadeniz Kıyısı (41.33, 28.75)",
+      "category": "coast",
+      "lat": 41.33,
+      "lng": 28.75,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0009",
+      "name": "Karadeniz Kıyısı (41.33, 28.75)",
+      "category": "coast",
+      "lat": 41.33,
+      "lng": 28.75,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0010",
+      "name": "Karadeniz Kıyısı (41.25, 29.05)",
+      "category": "coast",
+      "lat": 41.25,
+      "lng": 29.05,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0011",
+      "name": "Karadeniz Kıyısı (41.25, 29.05)",
+      "category": "coast",
+      "lat": 41.25,
+      "lng": 29.05,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0012",
+      "name": "Karadeniz Kıyısı (41.18, 29.45)",
+      "category": "coast",
+      "lat": 41.18,
+      "lng": 29.45,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0013",
+      "name": "Karadeniz Kıyısı (41.18, 29.45)",
+      "category": "coast",
+      "lat": 41.18,
+      "lng": 29.45,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0014",
+      "name": "Karadeniz Kıyısı (41.15, 29.85)",
+      "category": "coast",
+      "lat": 41.15,
+      "lng": 29.85,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0015",
+      "name": "Karadeniz Kıyısı (41.15, 29.85)",
+      "category": "coast",
+      "lat": 41.15,
+      "lng": 29.85,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0016",
+      "name": "Karadeniz Kıyısı (41.17, 30.10)",
+      "category": "coast",
+      "lat": 41.175,
+      "lng": 30.1,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0017",
+      "name": "Karadeniz Kıyısı (41.20, 30.35)",
+      "category": "coast",
+      "lat": 41.2,
+      "lng": 30.35,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0018",
+      "name": "Karadeniz Kıyısı (41.20, 30.35)",
+      "category": "coast",
+      "lat": 41.2,
+      "lng": 30.35,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0019",
+      "name": "Karadeniz Kıyısı (41.23, 30.57)",
+      "category": "coast",
+      "lat": 41.22667,
+      "lng": 30.56667,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0020",
+      "name": "Karadeniz Kıyısı (41.25, 30.78)",
+      "category": "coast",
+      "lat": 41.25333,
+      "lng": 30.78333,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0021",
+      "name": "Karadeniz Kıyısı (41.28, 31.00)",
+      "category": "coast",
+      "lat": 41.28,
+      "lng": 31.0,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0022",
+      "name": "Karadeniz Kıyısı (41.28, 31.00)",
+      "category": "coast",
+      "lat": 41.28,
+      "lng": 31.0,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0023",
+      "name": "Karadeniz Kıyısı (41.31, 31.27)",
+      "category": "coast",
+      "lat": 41.315,
+      "lng": 31.275,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0024",
+      "name": "Karadeniz Kıyısı (41.35, 31.55)",
+      "category": "coast",
+      "lat": 41.35,
+      "lng": 31.55,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0025",
+      "name": "Karadeniz Kıyısı (41.35, 31.55)",
+      "category": "coast",
+      "lat": 41.35,
+      "lng": 31.55,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0026",
+      "name": "Karadeniz Kıyısı (41.39, 31.83)",
+      "category": "coast",
+      "lat": 41.385,
+      "lng": 31.825,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0027",
+      "name": "Karadeniz Kıyısı (41.42, 32.10)",
+      "category": "coast",
+      "lat": 41.42,
+      "lng": 32.1,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0028",
+      "name": "Karadeniz Kıyısı (41.42, 32.10)",
+      "category": "coast",
+      "lat": 41.42,
+      "lng": 32.1,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0029",
+      "name": "Karadeniz Kıyısı (41.46, 32.38)",
+      "category": "coast",
+      "lat": 41.46,
+      "lng": 32.375,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0030",
+      "name": "Karadeniz Kıyısı (41.50, 32.65)",
+      "category": "coast",
+      "lat": 41.5,
+      "lng": 32.65,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0031",
+      "name": "Karadeniz Kıyısı (41.50, 32.65)",
+      "category": "coast",
+      "lat": 41.5,
+      "lng": 32.65,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0032",
+      "name": "Karadeniz Kıyısı (41.54, 32.92)",
+      "category": "coast",
+      "lat": 41.54,
+      "lng": 32.925,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0033",
+      "name": "Karadeniz Kıyısı (41.58, 33.20)",
+      "category": "coast",
+      "lat": 41.58,
+      "lng": 33.2,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0034",
+      "name": "Karadeniz Kıyısı (41.58, 33.20)",
+      "category": "coast",
+      "lat": 41.58,
+      "lng": 33.2,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0035",
+      "name": "Karadeniz Kıyısı (41.61, 33.48)",
+      "category": "coast",
+      "lat": 41.615,
+      "lng": 33.475,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0036",
+      "name": "Karadeniz Kıyısı (41.65, 33.75)",
+      "category": "coast",
+      "lat": 41.65,
+      "lng": 33.75,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0037",
+      "name": "Karadeniz Kıyısı (41.65, 33.75)",
+      "category": "coast",
+      "lat": 41.65,
+      "lng": 33.75,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0038",
+      "name": "Karadeniz Kıyısı (41.69, 34.02)",
+      "category": "coast",
+      "lat": 41.685,
+      "lng": 34.025,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0039",
+      "name": "Karadeniz Kıyısı (41.72, 34.30)",
+      "category": "coast",
+      "lat": 41.72,
+      "lng": 34.3,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0040",
+      "name": "Karadeniz Kıyısı (41.72, 34.30)",
+      "category": "coast",
+      "lat": 41.72,
+      "lng": 34.3,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0041",
+      "name": "Karadeniz Kıyısı (41.75, 34.58)",
+      "category": "coast",
+      "lat": 41.75,
+      "lng": 34.575,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0042",
+      "name": "Karadeniz Kıyısı (41.78, 34.85)",
+      "category": "coast",
+      "lat": 41.78,
+      "lng": 34.85,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0043",
+      "name": "Karadeniz Kıyısı (41.78, 34.85)",
+      "category": "coast",
+      "lat": 41.78,
+      "lng": 34.85,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0044",
+      "name": "Karadeniz Kıyısı (41.81, 35.12)",
+      "category": "coast",
+      "lat": 41.815,
+      "lng": 35.125,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0045",
+      "name": "Karadeniz Kıyısı (41.85, 35.40)",
+      "category": "coast",
+      "lat": 41.85,
+      "lng": 35.4,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0046",
+      "name": "Karadeniz Kıyısı (41.85, 35.40)",
+      "category": "coast",
+      "lat": 41.85,
+      "lng": 35.4,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0047",
+      "name": "Karadeniz Kıyısı (41.88, 35.67)",
+      "category": "coast",
+      "lat": 41.875,
+      "lng": 35.675,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0048",
+      "name": "Karadeniz Kıyısı (41.90, 35.95)",
+      "category": "coast",
+      "lat": 41.9,
+      "lng": 35.95,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0049",
+      "name": "Karadeniz Kıyısı (41.90, 35.95)",
+      "category": "coast",
+      "lat": 41.9,
+      "lng": 35.95,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0050",
+      "name": "Karadeniz Kıyısı (41.92, 36.23)",
+      "category": "coast",
+      "lat": 41.925,
+      "lng": 36.225,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0051",
+      "name": "Karadeniz Kıyısı (41.95, 36.50)",
+      "category": "coast",
+      "lat": 41.95,
+      "lng": 36.5,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0052",
+      "name": "Karadeniz Kıyısı (41.95, 36.50)",
+      "category": "coast",
+      "lat": 41.95,
+      "lng": 36.5,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0053",
+      "name": "Karadeniz Kıyısı (41.97, 36.77)",
+      "category": "coast",
+      "lat": 41.965,
+      "lng": 36.775,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0054",
+      "name": "Karadeniz Kıyısı (41.98, 37.05)",
+      "category": "coast",
+      "lat": 41.98,
+      "lng": 37.05,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0055",
+      "name": "Karadeniz Kıyısı (41.98, 37.05)",
+      "category": "coast",
+      "lat": 41.98,
+      "lng": 37.05,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0056",
+      "name": "Karadeniz Kıyısı (41.97, 37.33)",
+      "category": "coast",
+      "lat": 41.965,
+      "lng": 37.325,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0057",
+      "name": "Karadeniz Kıyısı (41.95, 37.60)",
+      "category": "coast",
+      "lat": 41.95,
+      "lng": 37.6,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0058",
+      "name": "Karadeniz Kıyısı (41.95, 37.60)",
+      "category": "coast",
+      "lat": 41.95,
+      "lng": 37.6,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0059",
+      "name": "Karadeniz Kıyısı (41.92, 37.88)",
+      "category": "coast",
+      "lat": 41.915,
+      "lng": 37.875,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0060",
+      "name": "Karadeniz Kıyısı (41.88, 38.15)",
+      "category": "coast",
+      "lat": 41.88,
+      "lng": 38.15,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0061",
+      "name": "Karadeniz Kıyısı (41.88, 38.15)",
+      "category": "coast",
+      "lat": 41.88,
+      "lng": 38.15,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0062",
+      "name": "Karadeniz Kıyısı (41.83, 38.42)",
+      "category": "coast",
+      "lat": 41.83,
+      "lng": 38.425,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0063",
+      "name": "Karadeniz Kıyısı (41.78, 38.70)",
+      "category": "coast",
+      "lat": 41.78,
+      "lng": 38.7,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0064",
+      "name": "Karadeniz Kıyısı (41.78, 38.70)",
+      "category": "coast",
+      "lat": 41.78,
+      "lng": 38.7,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0065",
+      "name": "Karadeniz Kıyısı (41.72, 38.98)",
+      "category": "coast",
+      "lat": 41.715,
+      "lng": 38.975,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0066",
+      "name": "Karadeniz Kıyısı (41.65, 39.25)",
+      "category": "coast",
+      "lat": 41.65,
+      "lng": 39.25,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0067",
+      "name": "Karadeniz Kıyısı (41.65, 39.25)",
+      "category": "coast",
+      "lat": 41.65,
+      "lng": 39.25,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0068",
+      "name": "Karadeniz Kıyısı (41.58, 39.52)",
+      "category": "coast",
+      "lat": 41.575,
+      "lng": 39.525,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0069",
+      "name": "Karadeniz Kıyısı (41.50, 39.80)",
+      "category": "coast",
+      "lat": 41.5,
+      "lng": 39.8,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0070",
+      "name": "Karadeniz Kıyısı (41.50, 39.80)",
+      "category": "coast",
+      "lat": 41.5,
+      "lng": 39.8,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0071",
+      "name": "Karadeniz Kıyısı (41.42, 40.08)",
+      "category": "coast",
+      "lat": 41.425,
+      "lng": 40.075,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0072",
+      "name": "Karadeniz Kıyısı (41.35, 40.35)",
+      "category": "coast",
+      "lat": 41.35,
+      "lng": 40.35,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0073",
+      "name": "Karadeniz Kıyısı (41.35, 40.35)",
+      "category": "coast",
+      "lat": 41.35,
+      "lng": 40.35,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0074",
+      "name": "Karadeniz Kıyısı (41.28, 40.62)",
+      "category": "coast",
+      "lat": 41.275,
+      "lng": 40.625,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0075",
+      "name": "Karadeniz Kıyısı (41.20, 40.90)",
+      "category": "coast",
+      "lat": 41.2,
+      "lng": 40.9,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0076",
+      "name": "Karadeniz Kıyısı (41.20, 40.90)",
+      "category": "coast",
+      "lat": 41.2,
+      "lng": 40.9,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0077",
+      "name": "Karadeniz Kıyısı (41.05, 41.25)",
+      "category": "coast",
+      "lat": 41.05,
+      "lng": 41.25,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0078",
+      "name": "Karadeniz Kıyısı (41.05, 41.25)",
+      "category": "coast",
+      "lat": 41.05,
+      "lng": 41.25,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0079",
+      "name": "Karadeniz Kıyısı (41.22, 41.34)",
+      "category": "coast",
+      "lat": 41.22,
+      "lng": 41.335,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0080",
+      "name": "Karadeniz Kıyısı (41.39, 41.42)",
+      "category": "coast",
+      "lat": 41.39,
+      "lng": 41.42,
+      "radiusKm": 2.5,
+      "subcategory": "black_sea",
+      "region": "Karadeniz"
+    },
+    {
+      "id": "coas-0081",
+      "name": "Marmara Kıyısı (41.08, 28.05)",
+      "category": "coast",
+      "lat": 41.08,
+      "lng": 28.05,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0082",
+      "name": "Marmara Kıyısı (41.02, 28.25)",
+      "category": "coast",
+      "lat": 41.02,
+      "lng": 28.25,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0083",
+      "name": "Marmara Kıyısı (41.02, 28.25)",
+      "category": "coast",
+      "lat": 41.02,
+      "lng": 28.25,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0084",
+      "name": "Marmara Kıyısı (40.98, 28.55)",
+      "category": "coast",
+      "lat": 40.98,
+      "lng": 28.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0085",
+      "name": "Marmara Kıyısı (40.98, 28.55)",
+      "category": "coast",
+      "lat": 40.98,
+      "lng": 28.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0086",
+      "name": "Marmara Kıyısı (40.98, 28.79)",
+      "category": "coast",
+      "lat": 40.98,
+      "lng": 28.79,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0087",
+      "name": "Marmara Kıyısı (40.98, 28.79)",
+      "category": "coast",
+      "lat": 40.98,
+      "lng": 28.79,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0088",
+      "name": "Marmara Kıyısı (41.00, 28.95)",
+      "category": "coast",
+      "lat": 41.0,
+      "lng": 28.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0089",
+      "name": "Marmara Kıyısı (41.00, 28.95)",
+      "category": "coast",
+      "lat": 41.0,
+      "lng": 28.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0090",
+      "name": "Marmara Kıyısı (41.04, 29.01)",
+      "category": "coast",
+      "lat": 41.04,
+      "lng": 29.01,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0091",
+      "name": "Marmara Kıyısı (41.04, 29.01)",
+      "category": "coast",
+      "lat": 41.04,
+      "lng": 29.01,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0092",
+      "name": "Marmara Kıyısı (41.02, 29.15)",
+      "category": "coast",
+      "lat": 41.02,
+      "lng": 29.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0093",
+      "name": "Marmara Kıyısı (41.02, 29.15)",
+      "category": "coast",
+      "lat": 41.02,
+      "lng": 29.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0094",
+      "name": "Marmara Kıyısı (40.95, 29.35)",
+      "category": "coast",
+      "lat": 40.95,
+      "lng": 29.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0095",
+      "name": "Marmara Kıyısı (40.95, 29.35)",
+      "category": "coast",
+      "lat": 40.95,
+      "lng": 29.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0096",
+      "name": "Marmara Kıyısı (40.88, 29.55)",
+      "category": "coast",
+      "lat": 40.88,
+      "lng": 29.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0097",
+      "name": "Marmara Kıyısı (40.88, 29.55)",
+      "category": "coast",
+      "lat": 40.88,
+      "lng": 29.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0098",
+      "name": "Marmara Kıyısı (40.80, 29.75)",
+      "category": "coast",
+      "lat": 40.8,
+      "lng": 29.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0099",
+      "name": "Marmara Kıyısı (40.80, 29.75)",
+      "category": "coast",
+      "lat": 40.8,
+      "lng": 29.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0100",
+      "name": "Marmara Kıyısı (40.77, 29.92)",
+      "category": "coast",
+      "lat": 40.77,
+      "lng": 29.92,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0101",
+      "name": "Marmara Kıyısı (40.77, 29.92)",
+      "category": "coast",
+      "lat": 40.77,
+      "lng": 29.92,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0102",
+      "name": "Marmara Kıyısı (40.70, 29.75)",
+      "category": "coast",
+      "lat": 40.7,
+      "lng": 29.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0103",
+      "name": "Marmara Kıyısı (40.70, 29.75)",
+      "category": "coast",
+      "lat": 40.7,
+      "lng": 29.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0104",
+      "name": "Marmara Kıyısı (40.65, 29.55)",
+      "category": "coast",
+      "lat": 40.65,
+      "lng": 29.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0105",
+      "name": "Marmara Kıyısı (40.65, 29.55)",
+      "category": "coast",
+      "lat": 40.65,
+      "lng": 29.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0106",
+      "name": "Marmara Kıyısı (40.60, 29.35)",
+      "category": "coast",
+      "lat": 40.6,
+      "lng": 29.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0107",
+      "name": "Marmara Kıyısı (40.60, 29.35)",
+      "category": "coast",
+      "lat": 40.6,
+      "lng": 29.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0108",
+      "name": "Marmara Kıyısı (40.55, 29.15)",
+      "category": "coast",
+      "lat": 40.55,
+      "lng": 29.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0109",
+      "name": "Marmara Kıyısı (40.55, 29.15)",
+      "category": "coast",
+      "lat": 40.55,
+      "lng": 29.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0110",
+      "name": "Marmara Kıyısı (40.50, 28.95)",
+      "category": "coast",
+      "lat": 40.5,
+      "lng": 28.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0111",
+      "name": "Marmara Kıyısı (40.50, 28.95)",
+      "category": "coast",
+      "lat": 40.5,
+      "lng": 28.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0112",
+      "name": "Marmara Kıyısı (40.45, 28.75)",
+      "category": "coast",
+      "lat": 40.45,
+      "lng": 28.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0113",
+      "name": "Marmara Kıyısı (40.45, 28.75)",
+      "category": "coast",
+      "lat": 40.45,
+      "lng": 28.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0114",
+      "name": "Marmara Kıyısı (40.40, 28.55)",
+      "category": "coast",
+      "lat": 40.4,
+      "lng": 28.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0115",
+      "name": "Marmara Kıyısı (40.40, 28.55)",
+      "category": "coast",
+      "lat": 40.4,
+      "lng": 28.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0116",
+      "name": "Marmara Kıyısı (40.35, 28.35)",
+      "category": "coast",
+      "lat": 40.35,
+      "lng": 28.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0117",
+      "name": "Marmara Kıyısı (40.35, 28.35)",
+      "category": "coast",
+      "lat": 40.35,
+      "lng": 28.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0118",
+      "name": "Marmara Kıyısı (40.30, 28.15)",
+      "category": "coast",
+      "lat": 40.3,
+      "lng": 28.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0119",
+      "name": "Marmara Kıyısı (40.30, 28.15)",
+      "category": "coast",
+      "lat": 40.3,
+      "lng": 28.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0120",
+      "name": "Marmara Kıyısı (40.25, 27.95)",
+      "category": "coast",
+      "lat": 40.25,
+      "lng": 27.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0121",
+      "name": "Marmara Kıyısı (40.25, 27.95)",
+      "category": "coast",
+      "lat": 40.25,
+      "lng": 27.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0122",
+      "name": "Marmara Kıyısı (40.20, 27.75)",
+      "category": "coast",
+      "lat": 40.2,
+      "lng": 27.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0123",
+      "name": "Marmara Kıyısı (40.20, 27.75)",
+      "category": "coast",
+      "lat": 40.2,
+      "lng": 27.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0124",
+      "name": "Marmara Kıyısı (40.15, 27.55)",
+      "category": "coast",
+      "lat": 40.15,
+      "lng": 27.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0125",
+      "name": "Marmara Kıyısı (40.15, 27.55)",
+      "category": "coast",
+      "lat": 40.15,
+      "lng": 27.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0126",
+      "name": "Marmara Kıyısı (40.10, 27.35)",
+      "category": "coast",
+      "lat": 40.1,
+      "lng": 27.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0127",
+      "name": "Marmara Kıyısı (40.10, 27.35)",
+      "category": "coast",
+      "lat": 40.1,
+      "lng": 27.35,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0128",
+      "name": "Marmara Kıyısı (40.05, 27.15)",
+      "category": "coast",
+      "lat": 40.05,
+      "lng": 27.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0129",
+      "name": "Marmara Kıyısı (40.05, 27.15)",
+      "category": "coast",
+      "lat": 40.05,
+      "lng": 27.15,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0130",
+      "name": "Marmara Kıyısı (40.00, 26.95)",
+      "category": "coast",
+      "lat": 40.0,
+      "lng": 26.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0131",
+      "name": "Marmara Kıyısı (40.00, 26.95)",
+      "category": "coast",
+      "lat": 40.0,
+      "lng": 26.95,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0132",
+      "name": "Marmara Kıyısı (39.95, 26.75)",
+      "category": "coast",
+      "lat": 39.95,
+      "lng": 26.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0133",
+      "name": "Marmara Kıyısı (39.95, 26.75)",
+      "category": "coast",
+      "lat": 39.95,
+      "lng": 26.75,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0134",
+      "name": "Marmara Kıyısı (39.90, 26.55)",
+      "category": "coast",
+      "lat": 39.9,
+      "lng": 26.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0135",
+      "name": "Marmara Kıyısı (39.90, 26.55)",
+      "category": "coast",
+      "lat": 39.9,
+      "lng": 26.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0136",
+      "name": "Marmara Kıyısı (40.02, 26.48)",
+      "category": "coast",
+      "lat": 40.025,
+      "lng": 26.48,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0137",
+      "name": "Marmara Kıyısı (40.15, 26.41)",
+      "category": "coast",
+      "lat": 40.15,
+      "lng": 26.41,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0138",
+      "name": "Marmara Kıyısı (40.15, 26.41)",
+      "category": "coast",
+      "lat": 40.15,
+      "lng": 26.41,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0139",
+      "name": "Marmara Kıyısı (40.28, 26.54)",
+      "category": "coast",
+      "lat": 40.28,
+      "lng": 26.54,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0140",
+      "name": "Marmara Kıyısı (40.41, 26.67)",
+      "category": "coast",
+      "lat": 40.41,
+      "lng": 26.67,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0141",
+      "name": "Marmara Kıyısı (40.41, 26.67)",
+      "category": "coast",
+      "lat": 40.41,
+      "lng": 26.67,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0142",
+      "name": "Marmara Kıyısı (40.53, 26.76)",
+      "category": "coast",
+      "lat": 40.53,
+      "lng": 26.76,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0143",
+      "name": "Marmara Kıyısı (40.65, 26.85)",
+      "category": "coast",
+      "lat": 40.65,
+      "lng": 26.85,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0144",
+      "name": "Marmara Kıyısı (40.65, 26.85)",
+      "category": "coast",
+      "lat": 40.65,
+      "lng": 26.85,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0145",
+      "name": "Marmara Kıyısı (40.85, 27.05)",
+      "category": "coast",
+      "lat": 40.85,
+      "lng": 27.05,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0146",
+      "name": "Marmara Kıyısı (40.85, 27.05)",
+      "category": "coast",
+      "lat": 40.85,
+      "lng": 27.05,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0147",
+      "name": "Marmara Kıyısı (40.91, 27.30)",
+      "category": "coast",
+      "lat": 40.91,
+      "lng": 27.3,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0148",
+      "name": "Marmara Kıyısı (40.97, 27.55)",
+      "category": "coast",
+      "lat": 40.97,
+      "lng": 27.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0149",
+      "name": "Marmara Kıyısı (40.97, 27.55)",
+      "category": "coast",
+      "lat": 40.97,
+      "lng": 27.55,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0150",
+      "name": "Marmara Kıyısı (40.98, 27.85)",
+      "category": "coast",
+      "lat": 40.98,
+      "lng": 27.85,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": "Marmara"
+    },
+    {
+      "id": "coas-0151",
+      "name": "Ege Kıyısı (39.65, 26.20)",
+      "category": "coast",
+      "lat": 39.65,
+      "lng": 26.2,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0152",
+      "name": "Ege Kıyısı (39.45, 26.35)",
+      "category": "coast",
+      "lat": 39.45,
+      "lng": 26.35,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0153",
+      "name": "Ege Kıyısı (39.45, 26.35)",
+      "category": "coast",
+      "lat": 39.45,
+      "lng": 26.35,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0154",
+      "name": "Ege Kıyısı (39.25, 26.50)",
+      "category": "coast",
+      "lat": 39.25,
+      "lng": 26.5,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0155",
+      "name": "Ege Kıyısı (39.25, 26.50)",
+      "category": "coast",
+      "lat": 39.25,
+      "lng": 26.5,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0156",
+      "name": "Ege Kıyısı (39.05, 26.65)",
+      "category": "coast",
+      "lat": 39.05,
+      "lng": 26.65,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0157",
+      "name": "Ege Kıyısı (39.05, 26.65)",
+      "category": "coast",
+      "lat": 39.05,
+      "lng": 26.65,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0158",
+      "name": "Ege Kıyısı (38.85, 26.80)",
+      "category": "coast",
+      "lat": 38.85,
+      "lng": 26.8,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0159",
+      "name": "Ege Kıyısı (38.85, 26.80)",
+      "category": "coast",
+      "lat": 38.85,
+      "lng": 26.8,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0160",
+      "name": "Ege Kıyısı (38.65, 26.95)",
+      "category": "coast",
+      "lat": 38.65,
+      "lng": 26.95,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0161",
+      "name": "Ege Kıyısı (38.65, 26.95)",
+      "category": "coast",
+      "lat": 38.65,
+      "lng": 26.95,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0162",
+      "name": "Ege Kıyısı (38.45, 27.10)",
+      "category": "coast",
+      "lat": 38.45,
+      "lng": 27.1,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0163",
+      "name": "Ege Kıyısı (38.45, 27.10)",
+      "category": "coast",
+      "lat": 38.45,
+      "lng": 27.1,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0164",
+      "name": "Ege Kıyısı (38.25, 27.20)",
+      "category": "coast",
+      "lat": 38.25,
+      "lng": 27.2,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0165",
+      "name": "Ege Kıyısı (38.25, 27.20)",
+      "category": "coast",
+      "lat": 38.25,
+      "lng": 27.2,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0166",
+      "name": "Ege Kıyısı (38.05, 27.25)",
+      "category": "coast",
+      "lat": 38.05,
+      "lng": 27.25,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0167",
+      "name": "Ege Kıyısı (38.05, 27.25)",
+      "category": "coast",
+      "lat": 38.05,
+      "lng": 27.25,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0168",
+      "name": "Ege Kıyısı (37.85, 27.30)",
+      "category": "coast",
+      "lat": 37.85,
+      "lng": 27.3,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0169",
+      "name": "Ege Kıyısı (37.85, 27.30)",
+      "category": "coast",
+      "lat": 37.85,
+      "lng": 27.3,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0170",
+      "name": "Ege Kıyısı (37.65, 27.35)",
+      "category": "coast",
+      "lat": 37.65,
+      "lng": 27.35,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0171",
+      "name": "Ege Kıyısı (37.65, 27.35)",
+      "category": "coast",
+      "lat": 37.65,
+      "lng": 27.35,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0172",
+      "name": "Ege Kıyısı (37.45, 27.40)",
+      "category": "coast",
+      "lat": 37.45,
+      "lng": 27.4,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0173",
+      "name": "Ege Kıyısı (37.45, 27.40)",
+      "category": "coast",
+      "lat": 37.45,
+      "lng": 27.4,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0174",
+      "name": "Ege Kıyısı (37.25, 27.45)",
+      "category": "coast",
+      "lat": 37.25,
+      "lng": 27.45,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0175",
+      "name": "Ege Kıyısı (37.25, 27.45)",
+      "category": "coast",
+      "lat": 37.25,
+      "lng": 27.45,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0176",
+      "name": "Ege Kıyısı (37.05, 27.50)",
+      "category": "coast",
+      "lat": 37.05,
+      "lng": 27.5,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0177",
+      "name": "Ege Kıyısı (37.05, 27.50)",
+      "category": "coast",
+      "lat": 37.05,
+      "lng": 27.5,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0178",
+      "name": "Ege Kıyısı (36.85, 27.55)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 27.55,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0179",
+      "name": "Ege Kıyısı (36.85, 27.55)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 27.55,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0180",
+      "name": "Ege Kıyısı (36.65, 27.65)",
+      "category": "coast",
+      "lat": 36.65,
+      "lng": 27.65,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0181",
+      "name": "Ege Kıyısı (36.65, 27.65)",
+      "category": "coast",
+      "lat": 36.65,
+      "lng": 27.65,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0182",
+      "name": "Ege Kıyısı (36.45, 27.80)",
+      "category": "coast",
+      "lat": 36.45,
+      "lng": 27.8,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0183",
+      "name": "Ege Kıyısı (36.45, 27.80)",
+      "category": "coast",
+      "lat": 36.45,
+      "lng": 27.8,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0184",
+      "name": "Ege Kıyısı (36.25, 28.00)",
+      "category": "coast",
+      "lat": 36.25,
+      "lng": 28.0,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0185",
+      "name": "Ege Kıyısı (36.25, 28.00)",
+      "category": "coast",
+      "lat": 36.25,
+      "lng": 28.0,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0186",
+      "name": "Ege Kıyısı (36.05, 28.25)",
+      "category": "coast",
+      "lat": 36.05,
+      "lng": 28.25,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0187",
+      "name": "Ege Kıyısı (36.05, 28.25)",
+      "category": "coast",
+      "lat": 36.05,
+      "lng": 28.25,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0188",
+      "name": "Ege Kıyısı (35.85, 28.55)",
+      "category": "coast",
+      "lat": 35.85,
+      "lng": 28.55,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0189",
+      "name": "Ege Kıyısı (35.85, 28.55)",
+      "category": "coast",
+      "lat": 35.85,
+      "lng": 28.55,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0190",
+      "name": "Ege Kıyısı (36.03, 28.77)",
+      "category": "coast",
+      "lat": 36.025,
+      "lng": 28.775,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0191",
+      "name": "Ege Kıyısı (36.20, 29.00)",
+      "category": "coast",
+      "lat": 36.2,
+      "lng": 29.0,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0192",
+      "name": "Ege Kıyısı (36.20, 29.00)",
+      "category": "coast",
+      "lat": 36.2,
+      "lng": 29.0,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0193",
+      "name": "Ege Kıyısı (36.30, 29.20)",
+      "category": "coast",
+      "lat": 36.3,
+      "lng": 29.2,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0194",
+      "name": "Ege Kıyısı (36.40, 29.40)",
+      "category": "coast",
+      "lat": 36.4,
+      "lng": 29.4,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0195",
+      "name": "Ege Kıyısı (36.40, 29.40)",
+      "category": "coast",
+      "lat": 36.4,
+      "lng": 29.4,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0196",
+      "name": "Ege Kıyısı (36.55, 29.80)",
+      "category": "coast",
+      "lat": 36.55,
+      "lng": 29.8,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0197",
+      "name": "Ege Kıyısı (36.55, 29.80)",
+      "category": "coast",
+      "lat": 36.55,
+      "lng": 29.8,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0198",
+      "name": "Ege Kıyısı (36.65, 30.05)",
+      "category": "coast",
+      "lat": 36.65,
+      "lng": 30.05,
+      "radiusKm": 2.5,
+      "subcategory": "aegean",
+      "region": "Ege"
+    },
+    {
+      "id": "coas-0199",
+      "name": "Akdeniz Kıyısı (36.88, 30.70)",
+      "category": "coast",
+      "lat": 36.88,
+      "lng": 30.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0200",
+      "name": "Akdeniz Kıyısı (36.81, 30.90)",
+      "category": "coast",
+      "lat": 36.815,
+      "lng": 30.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0201",
+      "name": "Akdeniz Kıyısı (36.75, 31.10)",
+      "category": "coast",
+      "lat": 36.75,
+      "lng": 31.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0202",
+      "name": "Akdeniz Kıyısı (36.75, 31.10)",
+      "category": "coast",
+      "lat": 36.75,
+      "lng": 31.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0203",
+      "name": "Akdeniz Kıyısı (36.67, 31.30)",
+      "category": "coast",
+      "lat": 36.675,
+      "lng": 31.3,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0204",
+      "name": "Akdeniz Kıyısı (36.60, 31.50)",
+      "category": "coast",
+      "lat": 36.6,
+      "lng": 31.5,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0205",
+      "name": "Akdeniz Kıyısı (36.60, 31.50)",
+      "category": "coast",
+      "lat": 36.6,
+      "lng": 31.5,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0206",
+      "name": "Akdeniz Kıyısı (36.53, 31.70)",
+      "category": "coast",
+      "lat": 36.525,
+      "lng": 31.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0207",
+      "name": "Akdeniz Kıyısı (36.45, 31.90)",
+      "category": "coast",
+      "lat": 36.45,
+      "lng": 31.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0208",
+      "name": "Akdeniz Kıyısı (36.45, 31.90)",
+      "category": "coast",
+      "lat": 36.45,
+      "lng": 31.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0209",
+      "name": "Akdeniz Kıyısı (36.38, 32.10)",
+      "category": "coast",
+      "lat": 36.375,
+      "lng": 32.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0210",
+      "name": "Akdeniz Kıyısı (36.30, 32.30)",
+      "category": "coast",
+      "lat": 36.3,
+      "lng": 32.3,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0211",
+      "name": "Akdeniz Kıyısı (36.30, 32.30)",
+      "category": "coast",
+      "lat": 36.3,
+      "lng": 32.3,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0212",
+      "name": "Akdeniz Kıyısı (36.22, 32.50)",
+      "category": "coast",
+      "lat": 36.225,
+      "lng": 32.5,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0213",
+      "name": "Akdeniz Kıyısı (36.15, 32.70)",
+      "category": "coast",
+      "lat": 36.15,
+      "lng": 32.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0214",
+      "name": "Akdeniz Kıyısı (36.15, 32.70)",
+      "category": "coast",
+      "lat": 36.15,
+      "lng": 32.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0215",
+      "name": "Akdeniz Kıyısı (36.08, 32.90)",
+      "category": "coast",
+      "lat": 36.075,
+      "lng": 32.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0216",
+      "name": "Akdeniz Kıyısı (36.00, 33.10)",
+      "category": "coast",
+      "lat": 36.0,
+      "lng": 33.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0217",
+      "name": "Akdeniz Kıyısı (36.00, 33.10)",
+      "category": "coast",
+      "lat": 36.0,
+      "lng": 33.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0218",
+      "name": "Akdeniz Kıyısı (36.02, 33.30)",
+      "category": "coast",
+      "lat": 36.025,
+      "lng": 33.3,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0219",
+      "name": "Akdeniz Kıyısı (36.05, 33.50)",
+      "category": "coast",
+      "lat": 36.05,
+      "lng": 33.5,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0220",
+      "name": "Akdeniz Kıyısı (36.05, 33.50)",
+      "category": "coast",
+      "lat": 36.05,
+      "lng": 33.5,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0221",
+      "name": "Akdeniz Kıyısı (36.10, 33.70)",
+      "category": "coast",
+      "lat": 36.1,
+      "lng": 33.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0222",
+      "name": "Akdeniz Kıyısı (36.15, 33.90)",
+      "category": "coast",
+      "lat": 36.15,
+      "lng": 33.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0223",
+      "name": "Akdeniz Kıyısı (36.15, 33.90)",
+      "category": "coast",
+      "lat": 36.15,
+      "lng": 33.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0224",
+      "name": "Akdeniz Kıyısı (36.20, 34.10)",
+      "category": "coast",
+      "lat": 36.2,
+      "lng": 34.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0225",
+      "name": "Akdeniz Kıyısı (36.25, 34.30)",
+      "category": "coast",
+      "lat": 36.25,
+      "lng": 34.3,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0226",
+      "name": "Akdeniz Kıyısı (36.25, 34.30)",
+      "category": "coast",
+      "lat": 36.25,
+      "lng": 34.3,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0227",
+      "name": "Akdeniz Kıyısı (36.30, 34.50)",
+      "category": "coast",
+      "lat": 36.3,
+      "lng": 34.5,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0228",
+      "name": "Akdeniz Kıyısı (36.35, 34.70)",
+      "category": "coast",
+      "lat": 36.35,
+      "lng": 34.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0229",
+      "name": "Akdeniz Kıyısı (36.35, 34.70)",
+      "category": "coast",
+      "lat": 36.35,
+      "lng": 34.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0230",
+      "name": "Akdeniz Kıyısı (36.40, 34.90)",
+      "category": "coast",
+      "lat": 36.4,
+      "lng": 34.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0231",
+      "name": "Akdeniz Kıyısı (36.45, 35.10)",
+      "category": "coast",
+      "lat": 36.45,
+      "lng": 35.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0232",
+      "name": "Akdeniz Kıyısı (36.45, 35.10)",
+      "category": "coast",
+      "lat": 36.45,
+      "lng": 35.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0233",
+      "name": "Akdeniz Kıyısı (36.55, 35.35)",
+      "category": "coast",
+      "lat": 36.55,
+      "lng": 35.35,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0234",
+      "name": "Akdeniz Kıyısı (36.55, 35.35)",
+      "category": "coast",
+      "lat": 36.55,
+      "lng": 35.35,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0235",
+      "name": "Akdeniz Kıyısı (36.70, 35.45)",
+      "category": "coast",
+      "lat": 36.7,
+      "lng": 35.45,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0236",
+      "name": "Akdeniz Kıyısı (36.70, 35.45)",
+      "category": "coast",
+      "lat": 36.7,
+      "lng": 35.45,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0237",
+      "name": "Akdeniz Kıyısı (36.80, 35.55)",
+      "category": "coast",
+      "lat": 36.8,
+      "lng": 35.55,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0238",
+      "name": "Akdeniz Kıyısı (36.80, 35.55)",
+      "category": "coast",
+      "lat": 36.8,
+      "lng": 35.55,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0239",
+      "name": "Akdeniz Kıyısı (36.85, 35.70)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 35.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0240",
+      "name": "Akdeniz Kıyısı (36.85, 35.70)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 35.7,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0241",
+      "name": "Akdeniz Kıyısı (36.88, 35.90)",
+      "category": "coast",
+      "lat": 36.88,
+      "lng": 35.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0242",
+      "name": "Akdeniz Kıyısı (36.88, 35.90)",
+      "category": "coast",
+      "lat": 36.88,
+      "lng": 35.9,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0243",
+      "name": "Akdeniz Kıyısı (36.85, 36.05)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 36.05,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0244",
+      "name": "Akdeniz Kıyısı (36.85, 36.05)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 36.05,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0245",
+      "name": "Akdeniz Kıyısı (36.72, 36.15)",
+      "category": "coast",
+      "lat": 36.72,
+      "lng": 36.15,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0246",
+      "name": "Akdeniz Kıyısı (36.72, 36.15)",
+      "category": "coast",
+      "lat": 36.72,
+      "lng": 36.15,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0247",
+      "name": "Akdeniz Kıyısı (36.60, 36.20)",
+      "category": "coast",
+      "lat": 36.6,
+      "lng": 36.2,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0248",
+      "name": "Akdeniz Kıyısı (36.60, 36.20)",
+      "category": "coast",
+      "lat": 36.6,
+      "lng": 36.2,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0249",
+      "name": "Akdeniz Kıyısı (36.50, 36.15)",
+      "category": "coast",
+      "lat": 36.5,
+      "lng": 36.15,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0250",
+      "name": "Akdeniz Kıyısı (36.50, 36.15)",
+      "category": "coast",
+      "lat": 36.5,
+      "lng": 36.15,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0251",
+      "name": "Akdeniz Kıyısı (36.40, 36.10)",
+      "category": "coast",
+      "lat": 36.4,
+      "lng": 36.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0252",
+      "name": "Akdeniz Kıyısı (36.40, 36.10)",
+      "category": "coast",
+      "lat": 36.4,
+      "lng": 36.1,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0253",
+      "name": "Akdeniz Kıyısı (36.30, 36.05)",
+      "category": "coast",
+      "lat": 36.3,
+      "lng": 36.05,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0254",
+      "name": "Akdeniz Kıyısı (36.30, 36.05)",
+      "category": "coast",
+      "lat": 36.3,
+      "lng": 36.05,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0255",
+      "name": "Akdeniz Kıyısı (36.20, 36.00)",
+      "category": "coast",
+      "lat": 36.2,
+      "lng": 36.0,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0256",
+      "name": "Akdeniz Kıyısı (36.20, 36.00)",
+      "category": "coast",
+      "lat": 36.2,
+      "lng": 36.0,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0257",
+      "name": "Akdeniz Kıyısı (36.12, 35.95)",
+      "category": "coast",
+      "lat": 36.12,
+      "lng": 35.95,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0258",
+      "name": "Akdeniz Kıyısı (36.12, 35.95)",
+      "category": "coast",
+      "lat": 36.12,
+      "lng": 35.95,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0259",
+      "name": "Akdeniz Kıyısı (36.08, 36.17)",
+      "category": "coast",
+      "lat": 36.08,
+      "lng": 36.17,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0260",
+      "name": "Akdeniz Kıyısı (36.08, 36.17)",
+      "category": "coast",
+      "lat": 36.08,
+      "lng": 36.17,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0261",
+      "name": "Akdeniz Kıyısı (36.15, 36.25)",
+      "category": "coast",
+      "lat": 36.15,
+      "lng": 36.25,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0262",
+      "name": "Akdeniz Kıyısı (36.15, 36.25)",
+      "category": "coast",
+      "lat": 36.15,
+      "lng": 36.25,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0263",
+      "name": "Akdeniz Kıyısı (36.25, 36.35)",
+      "category": "coast",
+      "lat": 36.25,
+      "lng": 36.35,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0264",
+      "name": "Akdeniz Kıyısı (36.25, 36.35)",
+      "category": "coast",
+      "lat": 36.25,
+      "lng": 36.35,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0265",
+      "name": "Akdeniz Kıyısı (36.40, 36.45)",
+      "category": "coast",
+      "lat": 36.4,
+      "lng": 36.45,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0266",
+      "name": "Akdeniz Kıyısı (36.40, 36.45)",
+      "category": "coast",
+      "lat": 36.4,
+      "lng": 36.45,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0267",
+      "name": "Akdeniz Kıyısı (36.55, 36.55)",
+      "category": "coast",
+      "lat": 36.55,
+      "lng": 36.55,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0268",
+      "name": "Akdeniz Kıyısı (36.55, 36.55)",
+      "category": "coast",
+      "lat": 36.55,
+      "lng": 36.55,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0269",
+      "name": "Akdeniz Kıyısı (36.70, 36.65)",
+      "category": "coast",
+      "lat": 36.7,
+      "lng": 36.65,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0270",
+      "name": "Akdeniz Kıyısı (36.70, 36.65)",
+      "category": "coast",
+      "lat": 36.7,
+      "lng": 36.65,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0271",
+      "name": "Akdeniz Kıyısı (36.85, 36.75)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 36.75,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0272",
+      "name": "Akdeniz Kıyısı (36.85, 36.75)",
+      "category": "coast",
+      "lat": 36.85,
+      "lng": 36.75,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0273",
+      "name": "Akdeniz Kıyısı (36.95, 36.85)",
+      "category": "coast",
+      "lat": 36.95,
+      "lng": 36.85,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0274",
+      "name": "Akdeniz Kıyısı (36.95, 36.85)",
+      "category": "coast",
+      "lat": 36.95,
+      "lng": 36.85,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0275",
+      "name": "Akdeniz Kıyısı (37.05, 36.95)",
+      "category": "coast",
+      "lat": 37.05,
+      "lng": 36.95,
+      "radiusKm": 2.5,
+      "subcategory": "mediterranean",
+      "region": "Akdeniz"
+    },
+    {
+      "id": "coas-0276",
+      "name": "İstanbul Boğazı",
+      "category": "coast",
+      "lat": 41.045,
+      "lng": 29.01,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0277",
+      "name": "Çatalca Karadeniz Kıyısı",
+      "category": "coast",
+      "lat": 41.33,
+      "lng": 28.42,
+      "radiusKm": 2.0,
+      "subcategory": "black_sea",
+      "region": null
+    },
+    {
+      "id": "coas-0278",
+      "name": "Silivri Sahili",
+      "category": "coast",
+      "lat": 41.07,
+      "lng": 28.25,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0279",
+      "name": "Büyükçekmece Sahili",
+      "category": "coast",
+      "lat": 41.02,
+      "lng": 28.58,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0280",
+      "name": "Kadıköy Sahili",
+      "category": "coast",
+      "lat": 40.983,
+      "lng": 29.028,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0281",
+      "name": "Maltepe Sahili",
+      "category": "coast",
+      "lat": 40.935,
+      "lng": 29.13,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0282",
+      "name": "Kartal Sahili",
+      "category": "coast",
+      "lat": 40.888,
+      "lng": 29.185,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0283",
+      "name": "Tekirdağ Sahili",
+      "category": "coast",
+      "lat": 40.98,
+      "lng": 27.51,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0284",
+      "name": "Bandırma Sahili",
+      "category": "coast",
+      "lat": 40.35,
+      "lng": 27.97,
+      "radiusKm": 2.0,
+      "subcategory": "marmara",
+      "region": null
+    },
+    {
+      "id": "coas-0285",
+      "name": "Çeşme Sahili",
+      "category": "coast",
+      "lat": 38.32,
+      "lng": 26.3,
+      "radiusKm": 2.0,
+      "subcategory": "aegean",
+      "region": null
+    },
+    {
+      "id": "coas-0286",
+      "name": "Bodrum Sahili",
+      "category": "coast",
+      "lat": 37.03,
+      "lng": 27.43,
+      "radiusKm": 2.0,
+      "subcategory": "aegean",
+      "region": null
+    },
+    {
+      "id": "coas-0287",
+      "name": "Antalya Sahili",
+      "category": "coast",
+      "lat": 36.88,
+      "lng": 30.7,
+      "radiusKm": 2.0,
+      "subcategory": "mediterranean",
+      "region": null
+    },
+    {
+      "id": "coas-0288",
+      "name": "Mersin Sahili",
+      "category": "coast",
+      "lat": 36.8,
+      "lng": 34.63,
+      "radiusKm": 2.0,
+      "subcategory": "mediterranean",
+      "region": null
+    },
+    {
+      "id": "coas-0289",
+      "name": "Karataş Sahili",
+      "category": "coast",
+      "lat": 36.57,
+      "lng": 35.38,
+      "radiusKm": 2.0,
+      "subcategory": "mediterranean",
+      "region": null
+    },
+    {
+      "id": "coas-0290",
+      "name": "Yumurtalık Sahili",
+      "category": "coast",
+      "lat": 36.77,
+      "lng": 35.79,
+      "radiusKm": 2.0,
+      "subcategory": "mediterranean",
+      "region": null
+    },
+    {
+      "id": "coas-0291",
+      "name": "İskenderun Sahili",
+      "category": "coast",
+      "lat": 36.58,
+      "lng": 36.17,
+      "radiusKm": 2.0,
+      "subcategory": "mediterranean",
+      "region": null
+    },
+    {
+      "id": "coas-0292",
+      "name": "Samandağ Sahili",
+      "category": "coast",
+      "lat": 36.08,
+      "lng": 35.95,
+      "radiusKm": 2.0,
+      "subcategory": "mediterranean",
+      "region": null
+    },
+    {
+      "id": "coas-0293",
+      "name": "Trabzon Sahili",
+      "category": "coast",
+      "lat": 41.0,
+      "lng": 39.72,
+      "radiusKm": 2.0,
+      "subcategory": "black_sea",
+      "region": null
+    },
+    {
+      "id": "coas-0294",
+      "name": "Sinop Sahili",
+      "category": "coast",
+      "lat": 42.03,
+      "lng": 35.15,
+      "radiusKm": 2.0,
+      "subcategory": "black_sea",
+      "region": null
+    },
+    {
+      "id": "lake-0295",
+      "name": "Büyükçekmece Gölü",
+      "category": "lake",
+      "lat": 41.033,
+      "lng": 28.547,
+      "radiusKm": 14,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0296",
+      "name": "Küçükçekmece Gölü",
+      "category": "lake",
+      "lat": 41.002,
+      "lng": 28.785,
+      "radiusKm": 5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0297",
+      "name": "Terkos (Durusu) Gölü",
+      "category": "lake",
+      "lat": 41.235,
+      "lng": 28.67,
+      "radiusKm": 10,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0298",
+      "name": "Sazlıdere Baraj Gölü",
+      "category": "lake",
+      "lat": 41.105,
+      "lng": 28.555,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0299",
+      "name": "Ömerli Baraj Gölü",
+      "category": "lake",
+      "lat": 41.04,
+      "lng": 29.38,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0300",
+      "name": "Sapanca Gölü",
+      "category": "lake",
+      "lat": 40.69,
+      "lng": 30.27,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0301",
+      "name": "İznik Gölü",
+      "category": "lake",
+      "lat": 40.43,
+      "lng": 29.52,
+      "radiusKm": 10,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0302",
+      "name": "Ulubat Gölü",
+      "category": "lake",
+      "lat": 40.18,
+      "lng": 28.67,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0303",
+      "name": "Manyas Gölü",
+      "category": "lake",
+      "lat": 40.2,
+      "lng": 27.97,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0304",
+      "name": "Beyşehir Gölü",
+      "category": "lake",
+      "lat": 37.75,
+      "lng": 31.55,
+      "radiusKm": 18,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0305",
+      "name": "Eğirdir Gölü",
+      "category": "lake",
+      "lat": 37.88,
+      "lng": 30.85,
+      "radiusKm": 12,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0306",
+      "name": "Burdur Gölü",
+      "category": "lake",
+      "lat": 37.72,
+      "lng": 30.28,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0307",
+      "name": "Salda Gölü",
+      "category": "lake",
+      "lat": 37.55,
+      "lng": 29.68,
+      "radiusKm": 5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0308",
+      "name": "Van Gölü",
+      "category": "lake",
+      "lat": 38.65,
+      "lng": 43.0,
+      "radiusKm": 45,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0309",
+      "name": "Tuz Gölü",
+      "category": "lake",
+      "lat": 38.75,
+      "lng": 33.5,
+      "radiusKm": 25,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0310",
+      "name": "Akşehir Gölü",
+      "category": "lake",
+      "lat": 38.35,
+      "lng": 31.42,
+      "radiusKm": 10,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0311",
+      "name": "Hazar Gölü",
+      "category": "lake",
+      "lat": 38.5,
+      "lng": 39.42,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0312",
+      "name": "Keban Baraj Gölü",
+      "category": "lake",
+      "lat": 38.78,
+      "lng": 39.02,
+      "radiusKm": 20,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0313",
+      "name": "Atatürk Baraj Gölü",
+      "category": "lake",
+      "lat": 37.48,
+      "lng": 38.32,
+      "radiusKm": 25,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0314",
+      "name": "Abant Gölü",
+      "category": "lake",
+      "lat": 40.6,
+      "lng": 31.28,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0315",
+      "name": "Yedigöller",
+      "category": "lake",
+      "lat": 40.94,
+      "lng": 31.77,
+      "radiusKm": 5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0316",
+      "name": "Uzungöl",
+      "category": "lake",
+      "lat": 40.62,
+      "lng": 40.29,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0317",
+      "name": "Çıldır Gölü",
+      "category": "lake",
+      "lat": 41.0,
+      "lng": 43.38,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0318",
+      "name": "Gölcük (Isparta)",
+      "category": "lake",
+      "lat": 37.82,
+      "lng": 30.48,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0319",
+      "name": "Bafa Gölü",
+      "category": "lake",
+      "lat": 37.5,
+      "lng": 27.52,
+      "radiusKm": 6,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0320",
+      "name": "Kuş Gölü",
+      "category": "lake",
+      "lat": 40.2,
+      "lng": 28.05,
+      "radiusKm": 5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0321",
+      "name": "Sultan Sazlığı",
+      "category": "lake",
+      "lat": 38.25,
+      "lng": 35.18,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "lake-0322",
+      "name": "Narlı Göl",
+      "category": "lake",
+      "lat": 37.72,
+      "lng": 37.92,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0323",
+      "name": "Sakarya Nehri",
+      "category": "river",
+      "lat": 40.75,
+      "lng": 30.35,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0324",
+      "name": "Yeşilırmak",
+      "category": "river",
+      "lat": 41.0,
+      "lng": 35.5,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0325",
+      "name": "Kızılırmak",
+      "category": "river",
+      "lat": 40.5,
+      "lng": 34.0,
+      "radiusKm": 5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0326",
+      "name": "Fırat Nehri",
+      "category": "river",
+      "lat": 38.5,
+      "lng": 39.2,
+      "radiusKm": 5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0327",
+      "name": "Dicle Nehri",
+      "category": "river",
+      "lat": 37.9,
+      "lng": 40.2,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0328",
+      "name": "Gediz Nehri",
+      "category": "river",
+      "lat": 38.5,
+      "lng": 27.1,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0329",
+      "name": "Büyük Menderes",
+      "category": "river",
+      "lat": 37.85,
+      "lng": 27.85,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0330",
+      "name": "Küçük Menderes",
+      "category": "river",
+      "lat": 38.08,
+      "lng": 27.18,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0331",
+      "name": "Meriç Nehri",
+      "category": "river",
+      "lat": 41.0,
+      "lng": 26.5,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0332",
+      "name": "Çoruh Nehri",
+      "category": "river",
+      "lat": 41.02,
+      "lng": 41.72,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0333",
+      "name": "Aras Nehri",
+      "category": "river",
+      "lat": 40.5,
+      "lng": 43.65,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0334",
+      "name": "Asi Nehri",
+      "category": "river",
+      "lat": 36.2,
+      "lng": 36.15,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0335",
+      "name": "Manavgat Nehri",
+      "category": "river",
+      "lat": 36.78,
+      "lng": 31.44,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0336",
+      "name": "Seyhan Nehri",
+      "category": "river",
+      "lat": 36.99,
+      "lng": 35.32,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0337",
+      "name": "Ceyhan Nehri",
+      "category": "river",
+      "lat": 37.03,
+      "lng": 35.82,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0338",
+      "name": "Ceyhan (Osmaniye)",
+      "category": "river",
+      "lat": 37.1,
+      "lng": 36.1,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0339",
+      "name": "Aksu Çayı (Osmaniye)",
+      "category": "river",
+      "lat": 37.05,
+      "lng": 36.28,
+      "radiusKm": 2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0340",
+      "name": "Susurluk Çayı",
+      "category": "river",
+      "lat": 39.9,
+      "lng": 28.15,
+      "radiusKm": 2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0341",
+      "name": "Nilüfer Çayı",
+      "category": "river",
+      "lat": 40.2,
+      "lng": 28.95,
+      "radiusKm": 2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0342",
+      "name": "Melendiz Çayı",
+      "category": "river",
+      "lat": 38.35,
+      "lng": 34.72,
+      "radiusKm": 2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "rive-0343",
+      "name": "Tigris-Euphrates Birleşimi",
+      "category": "river",
+      "lat": 37.05,
+      "lng": 39.05,
+      "radiusKm": 4,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0344",
+      "name": "Sazlıdere",
+      "category": "stream",
+      "lat": 41.1,
+      "lng": 28.55,
+      "radiusKm": 1.2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0345",
+      "name": "Riva Deresi",
+      "category": "stream",
+      "lat": 41.2,
+      "lng": 29.22,
+      "radiusKm": 1.0,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0346",
+      "name": "Kağıthane Deresi",
+      "category": "stream",
+      "lat": 41.08,
+      "lng": 28.98,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0347",
+      "name": "Kurbağalıdere",
+      "category": "stream",
+      "lat": 40.98,
+      "lng": 29.04,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0348",
+      "name": "Göksu Deresi",
+      "category": "stream",
+      "lat": 41.02,
+      "lng": 29.02,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0349",
+      "name": "Elmalı Deresi",
+      "category": "stream",
+      "lat": 41.05,
+      "lng": 29.08,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0350",
+      "name": "Çatalca Deresi",
+      "category": "stream",
+      "lat": 41.15,
+      "lng": 28.48,
+      "radiusKm": 1.0,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0351",
+      "name": "Silivri Deresi",
+      "category": "stream",
+      "lat": 41.07,
+      "lng": 28.3,
+      "radiusKm": 1.0,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0352",
+      "name": "Menekşe Deresi",
+      "category": "stream",
+      "lat": 41.0,
+      "lng": 28.82,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0353",
+      "name": "Ayamama Deresi",
+      "category": "stream",
+      "lat": 41.02,
+      "lng": 28.85,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0354",
+      "name": "İstinye Deresi",
+      "category": "stream",
+      "lat": 41.11,
+      "lng": 29.05,
+      "radiusKm": 0.7,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0355",
+      "name": "Büyükçekmece Deresi",
+      "category": "stream",
+      "lat": 41.02,
+      "lng": 28.6,
+      "radiusKm": 1.0,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0356",
+      "name": "Ankara Çubuk Deresi",
+      "category": "stream",
+      "lat": 40.02,
+      "lng": 32.85,
+      "radiusKm": 1.5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0357",
+      "name": "Ankara İncesu",
+      "category": "stream",
+      "lat": 39.95,
+      "lng": 32.78,
+      "radiusKm": 1.2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0358",
+      "name": "İzmir Gediz Deltası Kanalı",
+      "category": "stream",
+      "lat": 38.45,
+      "lng": 27.08,
+      "radiusKm": 1.5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0359",
+      "name": "Antalya Düden Deresi",
+      "category": "stream",
+      "lat": 36.88,
+      "lng": 30.72,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0360",
+      "name": "Bursa Nilüfer Deresi",
+      "category": "stream",
+      "lat": 40.2,
+      "lng": 29.05,
+      "radiusKm": 1.0,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0361",
+      "name": "Trabzon Değirmendere",
+      "category": "stream",
+      "lat": 41.0,
+      "lng": 39.73,
+      "radiusKm": 0.8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0362",
+      "name": "Rize Fırtına Deresi",
+      "category": "stream",
+      "lat": 41.08,
+      "lng": 40.52,
+      "radiusKm": 1.2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0363",
+      "name": "Artvin Çoruh Kolu",
+      "category": "stream",
+      "lat": 41.18,
+      "lng": 41.82,
+      "radiusKm": 1.5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0364",
+      "name": "Van Bendimahi Çayı",
+      "category": "stream",
+      "lat": 38.65,
+      "lng": 43.05,
+      "radiusKm": 1.5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0365",
+      "name": "Diyarbakır Dicle Kolu",
+      "category": "stream",
+      "lat": 37.92,
+      "lng": 40.22,
+      "radiusKm": 1.5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0366",
+      "name": "Gaziantep Alleben Çayı",
+      "category": "stream",
+      "lat": 37.07,
+      "lng": 37.38,
+      "radiusKm": 1.0,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0367",
+      "name": "Adana Seyhan Kolu",
+      "category": "stream",
+      "lat": 36.99,
+      "lng": 35.3,
+      "radiusKm": 1.5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0368",
+      "name": "Samsun Mert Irmağı",
+      "category": "stream",
+      "lat": 41.28,
+      "lng": 36.33,
+      "radiusKm": 1.2,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "stre-0369",
+      "name": "Edirne Tunca",
+      "category": "stream",
+      "lat": 41.67,
+      "lng": 26.55,
+      "radiusKm": 1.5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0370",
+      "name": "Kaçkar Dağları",
+      "category": "mountain",
+      "lat": 40.85,
+      "lng": 41.15,
+      "radiusKm": 35,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0371",
+      "name": "Toros Dağları",
+      "category": "mountain",
+      "lat": 37.2,
+      "lng": 34.5,
+      "radiusKm": 80,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0372",
+      "name": "Uludağ",
+      "category": "mountain",
+      "lat": 40.12,
+      "lng": 29.22,
+      "radiusKm": 15,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0373",
+      "name": "Erciyes",
+      "category": "mountain",
+      "lat": 38.53,
+      "lng": 35.45,
+      "radiusKm": 20,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0374",
+      "name": "Ağrı Dağı",
+      "category": "mountain",
+      "lat": 39.7,
+      "lng": 44.3,
+      "radiusKm": 25,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0375",
+      "name": "Ilgaz Dağları",
+      "category": "mountain",
+      "lat": 41.08,
+      "lng": 33.77,
+      "radiusKm": 18,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0376",
+      "name": "Bolkar Dağları",
+      "category": "mountain",
+      "lat": 37.45,
+      "lng": 34.35,
+      "radiusKm": 20,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0377",
+      "name": "Honaz Dağı",
+      "category": "mountain",
+      "lat": 37.82,
+      "lng": 29.28,
+      "radiusKm": 12,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0378",
+      "name": "Kaz Dağları",
+      "category": "mountain",
+      "lat": 39.78,
+      "lng": 26.85,
+      "radiusKm": 15,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0379",
+      "name": "Yıldız Dağları",
+      "category": "mountain",
+      "lat": 41.95,
+      "lng": 27.4,
+      "radiusKm": 12,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0380",
+      "name": "Çatalca Yüksekleri",
+      "category": "mountain",
+      "lat": 41.25,
+      "lng": 28.55,
+      "radiusKm": 10,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0381",
+      "name": "Süphan Dağı",
+      "category": "mountain",
+      "lat": 38.92,
+      "lng": 42.83,
+      "radiusKm": 18,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0382",
+      "name": "Nemrut Dağı",
+      "category": "mountain",
+      "lat": 38.65,
+      "lng": 42.23,
+      "radiusKm": 12,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0383",
+      "name": "Beydağları",
+      "category": "mountain",
+      "lat": 36.55,
+      "lng": 30.45,
+      "radiusKm": 15,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0384",
+      "name": "Geyik Dağları",
+      "category": "mountain",
+      "lat": 37.05,
+      "lng": 31.55,
+      "radiusKm": 12,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0385",
+      "name": "Aladağlar",
+      "category": "mountain",
+      "lat": 37.55,
+      "lng": 35.05,
+      "radiusKm": 20,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0386",
+      "name": "Nur (Amanos) Dağları",
+      "category": "mountain",
+      "lat": 36.85,
+      "lng": 36.35,
+      "radiusKm": 25,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0387",
+      "name": "Gavur Dağları",
+      "category": "mountain",
+      "lat": 37.15,
+      "lng": 36.55,
+      "radiusKm": 18,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0388",
+      "name": "Mercan Dağları",
+      "category": "mountain",
+      "lat": 39.65,
+      "lng": 41.25,
+      "radiusKm": 18,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0389",
+      "name": "Kartepe",
+      "category": "mountain",
+      "lat": 40.68,
+      "lng": 30.08,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0390",
+      "name": "Sarıkamış",
+      "category": "mountain",
+      "lat": 40.33,
+      "lng": 42.58,
+      "radiusKm": 15,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "moun-0391",
+      "name": "Cilo Dağları",
+      "category": "mountain",
+      "lat": 37.45,
+      "lng": 44.08,
+      "radiusKm": 20,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0392",
+      "name": "Belgrad Ormanı",
+      "category": "forest",
+      "lat": 41.18,
+      "lng": 28.99,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0393",
+      "name": "Çatalca Ormanları",
+      "category": "forest",
+      "lat": 41.22,
+      "lng": 28.48,
+      "radiusKm": 15,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0394",
+      "name": "Istranca Ormanları",
+      "category": "forest",
+      "lat": 41.55,
+      "lng": 28.05,
+      "radiusKm": 25,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0395",
+      "name": "Kaz Dağları Ormanı",
+      "category": "forest",
+      "lat": 39.78,
+      "lng": 26.85,
+      "radiusKm": 12,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0396",
+      "name": "Yedigöller Ormanı",
+      "category": "forest",
+      "lat": 40.94,
+      "lng": 31.77,
+      "radiusKm": 8,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0397",
+      "name": "Olympos Ormanı",
+      "category": "forest",
+      "lat": 36.4,
+      "lng": 30.47,
+      "radiusKm": 10,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0398",
+      "name": "Kuzey Anadolu Ormanları",
+      "category": "forest",
+      "lat": 41.3,
+      "lng": 32.5,
+      "radiusKm": 40,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0399",
+      "name": "Karadeniz Kıyı Ormanları",
+      "category": "forest",
+      "lat": 41.0,
+      "lng": 39.5,
+      "radiusKm": 30,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0400",
+      "name": "Toros Ormanları",
+      "category": "forest",
+      "lat": 37.1,
+      "lng": 33.8,
+      "radiusKm": 35,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0401",
+      "name": "Sarıyer Kilyos Ormanı",
+      "category": "forest",
+      "lat": 41.25,
+      "lng": 29.03,
+      "radiusKm": 6,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0402",
+      "name": "Atatürk Arboretumu Bölgesi",
+      "category": "forest",
+      "lat": 41.18,
+      "lng": 29.02,
+      "radiusKm": 3,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0403",
+      "name": "Polonezköy Ormanı",
+      "category": "forest",
+      "lat": 41.12,
+      "lng": 29.22,
+      "radiusKm": 5,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0404",
+      "name": "Marmaris Ormanları",
+      "category": "forest",
+      "lat": 36.85,
+      "lng": 28.28,
+      "radiusKm": 12,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0405",
+      "name": "Fethiye Çam Ormanları",
+      "category": "forest",
+      "lat": 36.62,
+      "lng": 29.12,
+      "radiusKm": 10,
+      "subcategory": null,
+      "region": null
+    },
+    {
+      "id": "fore-0406",
+      "name": "Artvin Ormanları",
+      "category": "forest",
+      "lat": 41.18,
+      "lng": 41.82,
+      "radiusKm": 20,
+      "subcategory": null,
+      "region": null
+    }
+  ]
+}
