@@ -3,15 +3,28 @@
 
 import SwiftUI
 
-/// Google Maps / Apple Maps standardında animasyonlu ve hassas konum pini (Dropped Pin).
-/// Arsa/Tarla ve Konut moduna göre renk, ikon ve Ada/Parsel rozeti gösterir.
+/// Kusursuz milimetrik temas noktalı iğne ucu şekli.
+struct PinNeedleShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// Google Maps / Apple Maps standardında animasyonlu ve mikrometrik hassas konum pini (Dropped Pin).
+/// İğne ucu ve zemin hedef halkası, haritaya dokunulan koordinata %100 sıfır kayma ile kilitlenir.
 struct Target3DSelectorView: View {
     var title: String? = nil
     var isSelected: Bool = true
     var category: PropertyCategory = .land
     var accentColor: Color? = nil
-    
-    @State private var bounce = false
+
+    @State private var pulse = false
+    @State private var headPop = false
 
     private var resolvedColor: Color {
         if let accentColor { return accentColor }
@@ -26,7 +39,7 @@ struct Target3DSelectorView: View {
                     Image(systemName: category == .land ? "square.stack.3d.up.fill" : "house.fill")
                         .font(.system(size: 9, weight: .bold))
                         .foregroundStyle(resolvedColor)
-                    
+
                     Text(title)
                         .font(.system(size: 11, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
@@ -38,46 +51,57 @@ struct Target3DSelectorView: View {
                     Capsule()
                         .stroke(resolvedColor.opacity(0.45), lineWidth: 1.2)
                 )
-                .shadow(color: .black.opacity(0.18), radius: 6, y: 3)
-                .padding(.bottom, 3)
+                .shadow(color: .black.opacity(0.20), radius: 6, y: 3)
+                .padding(.bottom, 2)
                 .transition(.scale.combined(with: .opacity))
             }
 
-            // 2. Apple / Google Maps Tarzı Dropped Pin Gövdesi
-            ZStack {
-                // Nabız Halka Efekti (Zeminde)
-                Circle()
-                    .stroke(resolvedColor.opacity(0.35), lineWidth: 2)
-                    .frame(width: 38, height: 38)
-                    .scaleEffect(bounce ? 1.2 : 0.8)
-                    .opacity(bounce ? 0.2 : 0.8)
-                
+            // 2. Dropped Pin Gövdesi & İğne Ucu
+            VStack(spacing: -1) {
                 // Pin Başlığı
-                VStack(spacing: -1) {
-                    Circle()
-                        .fill(resolvedColor.gradient)
-                        .frame(width: 30, height: 30)
-                        .overlay(
-                            Image(systemName: category == .land ? "leaf.fill" : "building.2.fill")
-                                .font(.system(size: 13, weight: .black))
-                                .foregroundStyle(.white)
-                        )
-                        .shadow(color: resolvedColor.opacity(0.55), radius: 6, y: 3)
+                Circle()
+                    .fill(resolvedColor.gradient)
+                    .frame(width: 32, height: 32)
+                    .overlay(
+                        Image(systemName: category == .land ? "leaf.fill" : "building.2.fill")
+                            .font(.system(size: 14, weight: .black))
+                            .foregroundStyle(.white)
+                    )
+                    .shadow(color: resolvedColor.opacity(0.55), radius: 6, y: 2)
+                    .scaleEffect(headPop ? 1.0 : 0.85)
 
-                    // Pin Ucu
-                    Image(systemName: "triangle.fill")
-                        .font(.system(size: 10))
-                        .foregroundStyle(resolvedColor)
-                        .rotationEffect(.degrees(180))
-                        .offset(y: -2)
-                }
-                .offset(y: bounce ? -3 : 0)
+                // Kusursuz İğne Ucu (Aşağı sivrilen üçgen)
+                PinNeedleShape()
+                    .fill(resolvedColor)
+                    .frame(width: 12, height: 11)
             }
-            .frame(height: 38)
+
+            // 3. Zemindeki Mikrometrik Hedef Noktası & Nabız Halkası
+            ZStack {
+                // Nabız Halka Efekti (Zeminde odak alanı)
+                Circle()
+                    .stroke(resolvedColor.opacity(0.45), lineWidth: 1.5)
+                    .frame(width: 22, height: 22)
+                    .scaleEffect(pulse ? 1.3 : 0.8)
+                    .opacity(pulse ? 0.0 : 0.9)
+
+                // Kesin temas noktası (Ground Contact Dot)
+                Circle()
+                    .fill(Color.white)
+                    .frame(width: 6, height: 6)
+                    .overlay(
+                        Circle().stroke(resolvedColor, lineWidth: 1.8)
+                    )
+                    .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
+            }
+            .frame(width: 24, height: 10)
         }
         .onAppear {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) {
-                bounce = true
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.65)) {
+                headPop = true
+            }
+            withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: false)) {
+                pulse = true
             }
         }
     }

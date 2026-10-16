@@ -50,6 +50,31 @@ struct ProfileView: View {
                     .foregroundStyle(.tertiary)
             }
 
+            Section("Bildirimler & Anlık İletişim") {
+                LabeledContent("Otomatik Bildirimler", value: "Salı & Cuma 10:00")
+                LabeledContent("Milli & Dini Bayramlar", value: "Daimi Aktif (2026–2030)")
+                if let token = UserDefaults.standard.string(forKey: "lokus_apns_device_token") {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Anlık Bildirim (APNs) Cihaz Anahtarı")
+                            .font(.caption.bold())
+                        Text(token)
+                            .font(.system(size: 9.5, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                        Button {
+                            UIPasteboard.general.string = token
+                            syncToast = "APNs cihaz anahtarı panoya kopyalandı."
+                        } label: {
+                            Label("Anahtarı Kopyala", systemImage: "doc.on.doc")
+                                .font(.caption.bold())
+                        }
+                    }
+                    .padding(.vertical, 2)
+                } else {
+                    LabeledContent("Anlık Bildirim (APNs)", value: "İzin Verildiğinde Aktif")
+                }
+            }
+
             Section("Apple Hesabı") {
                 if appleAuth.isSignedIn {
                     Label(appleAuth.accountLabel, systemImage: "person.crop.circle.fill")

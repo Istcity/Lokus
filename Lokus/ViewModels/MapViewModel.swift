@@ -1,3 +1,63 @@
+/// 3D Bina Yüksekliği Presetleri
+enum BuildingHeightPreset: String, CaseIterable, Identifiable {
+    case detachedVilla = "Müstakil (7m)"
+    case standardApartment = "Apartman (16m)"
+    case highRise = "Yüksek (28m)"
+
+    var id: String { rawValue }
+    var heightMeters: Double {
+        switch self {
+        case .detachedVilla: return 7.0
+        case .standardApartment: return 16.0
+        case .highRise: return 28.0
+        }
+    }
+    var floorsLabel: String {
+        switch self {
+        case .detachedVilla: return "2 Kat"
+        case .standardApartment: return "5 Kat"
+        case .highRise: return "8+ Kat"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .detachedVilla: return "house.fill"
+        case .standardApartment: return "building.2.fill"
+        case .highRise: return "building.fill"
+        }
+    }
+}
+
+/// Topoğrafya / Yerşekli Yamaç Presetleri
+enum TerrainSlopePreset: String, CaseIterable, Identifiable {
+    case flat = "Düz Zemin"
+    case southSlope = "Güney Yamaç"
+    case northSlope = "Kuzey Yamaç"
+
+    var id: String { rawValue }
+    var slopeDegrees: Double {
+        switch self {
+        case .flat: return 0.0
+        case .southSlope: return 14.0
+        case .northSlope: return 14.0
+        }
+    }
+    var aspectDegrees: Double {
+        switch self {
+        case .flat: return 180.0
+        case .southSlope: return 180.0
+        case .northSlope: return 0.0
+        }
+    }
+    var icon: String {
+        switch self {
+        case .flat: return "square.fill"
+        case .southSlope: return "sun.max.trianglebadge.exclamationmark"
+        case .northSlope: return "mountain.2.fill"
+        }
+    }
+}
+
 // MIT License
 // Copyright (c) 2025 Sinan Nergiz — Lokus Gayrimenkul Konum Radarı
 
@@ -151,6 +211,12 @@ final class MapViewModel: ObservableObject {
     @Published private(set) var sunPosition: CLLocationCoordinate2D?
     /// Güneş yüksekliği, cephe ve açı metrikleri.
     @Published private(set) var solarMetrics: SolarShadowCalculator.SolarMetrics?
+    /// 3D Bina Yüksekliği Modu
+    /// 3D Bina kütlesi mimari taban izdüşümü poligonu.
+    @Published private(set) var buildingFootprintPolygon: [CLLocationCoordinate2D]?
+    @Published var buildingHeightMode: BuildingHeightPreset = .standardApartment
+    /// Topoğrafya / Yerşekli Modu
+    @Published var terrainSlopeMode: TerrainSlopePreset = .flat
 
     /// Seçili Emlak Kategorisi (Arsa / Tarla vs. Konut)
     @Published var selectedCategory: PropertyCategory = .land
@@ -651,6 +717,32 @@ final class MapViewModel: ObservableObject {
                     provinceName: resolved.provinceName,
                     districtName: resolved.districtName
                 )
+
+                // Karasal yerleşimde deniz imarı çelişkisini temizle (Tarım / Kırsal Alan modeline dönüştür)
+                if let zoning = geoResult?.zoning {
+                    let isSeaConflict = (zoning.yapilasmaTuru?.localizedCaseInsensitiveContains("deniz") == true)
+                        || (zoning.planNotu?.localizedCaseInsensitiveContains("deniz") == true)
+                    if isSeaConflict {
+                        let fallbackZoning = resolved.village.zoning
+                        let sanitizedZoning = GeoZoningInfo(
+                            planNotu: "1/25.000 Çevre Düzeni Planı Kapsamında — Tarım / Kırsal Yerleşim Alanı (Resmi imar çapı için belediyeye başvurunuz)",
+                            taks: fallbackZoning.taks,
+                            kaks: fallbackZoning.kaks,
+                            yapilasmaTuru: "Tarım / Kırsal Alan",
+                            maxKat: fallbackZoning.maxFloors,
+                            sonGuncelleme: ISO8601DateFormatter().string(from: Date()),
+                            confidenceLevel: .medium
+                        )
+                        geoResult = LocationAnalysisResult(
+                            parcel: geoResult?.parcel,
+                            zoning: sanitizedZoning,
+                            infrastructure: geoResult?.infrastructure ?? geo.infrastructure,
+                            poi: geoResult?.poi ?? geo.poi,
+                            dataSources: geoResult?.dataSources ?? geo.dataSources,
+                            cached: geoResult?.cached
+                        )
+                    }
+                }
             }
             let tkgm = await tkgmTask
             guard isResolveCurrent(generation) else { return }
@@ -1121,6 +1213,16 @@ final class MapViewModel: ObservableObject {
     // MARK: - Gölge & Işık Analizi (Yaz / Kış / Bahar Desteği)
 
     /// Mevsim seçimini değiştirir ve analizi günceller.
+    func setBuildingHeightMode(_ mode: BuildingHeightPreset) {
+        buildingHeightMode = mode
+        updateShadow(hour: shadowHour)
+    }
+
+    func setTerrainSlopeMode(_ mode: TerrainSlopePreset) {
+        terrainSlopeMode = mode
+        updateShadow(hour: shadowHour)
+    }
+
     func setSolarSeason(_ season: SolarSeason) {
         solarSeason = season
         updateShadow(hour: shadowHour)
@@ -1139,27 +1241,36 @@ final class MapViewModel: ObservableObject {
             illuminationPolygon = nil
             sunPosition = nil
             solarMetrics = nil
+            buildingFootprintPolygon = nil
             return
         }
 
         // Seçilen mevsime (Yaz 21 Haz / Kış 21 Ara / Bahar 21 Mar) göre referans tarih
         let targetDate = solarSeason.targetDate(hour: hour)
 
-        if let metrics = SolarShadowCalculator.solarMetrics(at: coordinate, date: targetDate, season: solarSeason) {
+        if let metrics = SolarShadowCalculator.solarMetrics(
+            at: coordinate,
+            date: targetDate,
+            season: solarSeason,
+            referenceBuildingHeightMeters: buildingHeightMode.heightMeters,
+            terrainSlopeDegrees: terrainSlopeMode.slopeDegrees,
+            terrainAspectDegrees: terrainSlopeMode.aspectDegrees
+        ) {
             solarMetrics = metrics
 
-            // 1. Gerçekçi Ana Zemin Gölgesi (Umbra)
+            // 1. Gerçekçi 3D Bina Zemin Gölgesi (3D Extruded Umbra)
             let shadowEnd = SolarShadowCalculator.shadowEndPoint(
                 origin: coordinate,
                 azimuthDegrees: metrics.azimuth,
                 lengthMeters: metrics.shadowLengthMeters
             )
             shadowPolyline = [coordinate, shadowEnd]
-            shadowPolygon = SolarShadowCalculator.shadowCone(
+            shadowPolygon = SolarShadowCalculator.building3DShadowCone(
                 origin: coordinate,
                 azimuthDegrees: metrics.azimuth,
                 lengthMeters: metrics.shadowLengthMeters,
-                baseWidthMeters: 20.0
+                buildingWidthMeters: max(18.0, buildingHeightMode.heightMeters * 1.15),
+                buildingDepthMeters: max(16.0, buildingHeightMode.heightMeters * 0.95)
             )
 
             // 2. Yumuşak Yarıgölge Difüzyon Katmanı (Penumbra)
@@ -1186,6 +1297,14 @@ final class MapViewModel: ObservableObject {
                 target: coordinate,
                 beamWidthMeters: 34.0
             )
+
+            // 5. 3D Bina Mimari Taban İzdüşümü
+            buildingFootprintPolygon = SolarShadowCalculator.buildingFootprintPolygon(
+                origin: coordinate,
+                azimuthDegrees: metrics.azimuth,
+                widthMeters: max(18.0, buildingHeightMode.heightMeters * 1.15),
+                depthMeters: max(16.0, buildingHeightMode.heightMeters * 0.95)
+            )
         } else {
             // Güneş ufkun altında (gece/alacakaranlık)
             shadowPolyline = nil
@@ -1195,6 +1314,7 @@ final class MapViewModel: ObservableObject {
             illuminationPolygon = nil
             sunPosition = nil
             solarMetrics = nil
+            buildingFootprintPolygon = nil
         }
     }
 

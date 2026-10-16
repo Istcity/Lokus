@@ -60,41 +60,117 @@ enum SolarShadowCalculator {
 
     // MARK: - Public API
 
-    struct SolarMetrics {
-        let azimuth: Double            // Güneş azimutu (0-360°, Kuzey=0°, Doğu=90°, Güney=180°, Batı=270°)
-        let elevation: Double          // Ufuktan yükseklik açısı (0°-90°)
-        let shadowLengthMeters: Double // Gerçekçi gölge uzunluğu (metre)
-        let cardinalDirection: String   // "Güney-Doğu", "Güney", "Batı" vb.
-        let isDaylight: Bool           // Güneş ufkun üzerinde mi
-        let season: SolarSeason        // Hangi mevsime göre hesaplandığı
+    struct SolarMetrics: Equatable {
+        let azimuth: Double                     // Güneş azimutu (0-360°, Kuzey=0°, Doğu=90°, Güney=180°, Batı=270°)
+        let elevation: Double                   // Astronomik ufuk açısı (0°-90°)
+        let effectiveElevation: Double          // Yerşekilleri / topoğrafya açısına göre efektif geliş açısı
+        let shadowLengthMeters: Double          // Haritada görselleştirilen 3D gölge uzunluğu (metre)
+        let physicalShadowLengthMeters: Double  // Gerçek fiziksel gölge boyu (metre)
+        let buildingHeightMeters: Double        // 3D Bina yüksekliği (metre)
+        let terrainSlopeDegrees: Double         // Yamaç eğim açısı
+        let terrainAspect: String               // "Güney Yamaç (Bol Işık)", "Kuzey Yamaç (Gölge)", "Düz Zemin"
+        let cardinalDirection: String           // "Güney", "Güney-Batı" vb.
+        let isDaylight: Bool                    // Gündüz / aktif güneş
+        let season: SolarSeason                 // Mevsim referansı
+
+        var shadowRatioText: String {
+            String(format: "%.1f× Bina Boyu", shadowLengthMeters / max(buildingHeightMeters, 1.0))
+        }
+
+        var illuminationStatus: String {
+            if effectiveElevation >= 55.0 {
+                return "Tepe Güneşi · Minimum Gölge · Yüksek Işık"
+            } else if effectiveElevation >= 30.0 {
+                return "Açık Gün Işığı · Dengeli Gölge"
+            } else if effectiveElevation >= 15.0 {
+                return "Yatay Işık · Uzayan 3D Bina Gölgesi"
+            } else {
+                return "Alacakaranlık / Ufuk Hattı Gölgesi"
+            }
+        }
     }
 
-    /// Verilen mevsim/tarih ve koordinat için tüm güneş ve gölge metriklerini hesaplar.
+    /// Yerşekilleri ve 3D bina yüksekliğini hesaba katan gelişmiş güneş & gölge metrikleri
     static func solarMetrics(
         at coordinate: CLLocationCoordinate2D,
         date: Date,
         season: SolarSeason = .equinox,
-        referenceBuildingHeightMeters: Double = 10.0
+        referenceBuildingHeightMeters: Double = 16.0,
+        terrainSlopeDegrees: Double = 0.0,
+        terrainAspectDegrees: Double = 180.0
     ) -> SolarMetrics? {
-        let (elevation, azimuth) = sunPosition(coordinate: coordinate, date: date)
-        guard elevation > 0.5 else { return nil } // Ufkun altı veya gün batımı
+        let (rawElevation, azimuth) = sunPosition(coordinate: coordinate, date: date)
+        guard rawElevation > 0.5 else { return nil }
 
-        // Fiziksel gölge boyu: L = H / tan(elevation)
-        let elevRad = max(0.08, elevation * .pi / 180.0)
-        let rawShadowLength = referenceBuildingHeightMeters / tan(elevRad)
-        // Harita görsel ölçeği için yumuşak sınırlandırma (35m - 450m)
-        let scaledShadowLength = max(35.0, min(rawShadowLength * 8.5, 450.0))
+        // Yerşekli (Topoğrafya) etkisi:
+        // Güneş yönü ile yamaç bakı yönü arasındaki açı farkı
+        let angleDiff = abs(azimuth - terrainAspectDegrees)
+        let slopeFactor = cos(angleDiff * .pi / 180.0) * sin(terrainSlopeDegrees * .pi / 180.0)
+        let effectiveElevation = max(1.5, min(88.0, rawElevation + (slopeFactor * 180.0 / .pi)))
+
+        // 3D Bina Yüksekliği (H) üzerinden fiziksel gölge boyu: L = H / tan(effectiveElevation)
+        let elevRad = max(0.04, effectiveElevation * .pi / 180.0)
+        let physicalShadowLength = referenceBuildingHeightMeters / tan(elevRad)
+
+        // Harita görünürlüğü ve görsel netlik için ölçekli gölge uzunluğu (24m - 520m)
+        let scaledShadowLength = max(24.0, min(physicalShadowLength * 5.2, 520.0))
 
         let cardinal = cardinalDirection(from: azimuth)
+        let terrainLabel = terrainAspectLabel(aspectDegrees: terrainAspectDegrees, slopeDegrees: terrainSlopeDegrees)
 
         return SolarMetrics(
             azimuth: azimuth,
-            elevation: elevation,
+            elevation: rawElevation,
+            effectiveElevation: effectiveElevation,
             shadowLengthMeters: scaledShadowLength,
+            physicalShadowLengthMeters: physicalShadowLength,
+            buildingHeightMeters: referenceBuildingHeightMeters,
+            terrainSlopeDegrees: terrainSlopeDegrees,
+            terrainAspect: terrainLabel,
             cardinalDirection: cardinal,
             isDaylight: true,
             season: season
         )
+    }
+
+    private static func terrainAspectLabel(aspectDegrees: Double, slopeDegrees: Double) -> String {
+        guard slopeDegrees > 3.0 else { return "Düz Zemin / Plato" }
+        let normalized = aspectDegrees.truncatingRemainder(dividingBy: 360.0)
+        switch normalized {
+        case 315.0...360.0, 0.0..<45.0: return "Kuzey Yamaç (Gölge Alan)"
+        case 45.0..<135.0: return "Doğu Yamaç (Sabah Güneşi)"
+        case 135.0..<225.0: return "Güney Yamaç (Bol Güneş Alan)"
+        case 225.0..<315.0: return "Batı Yamaç (Öğleden Sonra Işığı)"
+        default: return "Eğimli Zemin"
+        }
+    }
+
+    /// 3D Bina prizmasından zemine vuran gerçekçi 3D gölge zarfı poligonu (Bina tabanı + çatı köşe izdüşümü)
+    static func building3DShadowCone(
+        origin: CLLocationCoordinate2D,
+        azimuthDegrees: Double,
+        lengthMeters: Double,
+        buildingWidthMeters: Double = 20.0,
+        buildingDepthMeters: Double = 16.0
+    ) -> [CLLocationCoordinate2D] {
+        let shadowBearing = (azimuthDegrees + 180.0).truncatingRemainder(dividingBy: 360.0)
+
+        // 1. Bina Ön Taban Köşeleri
+        let frontLeft = destination(from: origin, bearing: (shadowBearing - 90).truncatingRemainder(dividingBy: 360), distance: buildingWidthMeters / 2.0)
+        let frontRight = destination(from: origin, bearing: (shadowBearing + 90).truncatingRemainder(dividingBy: 360), distance: buildingWidthMeters / 2.0)
+
+        // 2. Bina Arka Taban Köşeleri
+        let backCenter = destination(from: origin, bearing: shadowBearing, distance: buildingDepthMeters)
+        let backLeft = destination(from: backCenter, bearing: (shadowBearing - 90).truncatingRemainder(dividingBy: 360), distance: buildingWidthMeters / 2.0)
+        let backRight = destination(from: backCenter, bearing: (shadowBearing + 90).truncatingRemainder(dividingBy: 360), distance: buildingWidthMeters / 2.0)
+
+        // 3. Çatı ve Tepe İzdüşümü (Gölge Ucu)
+        let tipCenter = destination(from: origin, bearing: shadowBearing, distance: lengthMeters)
+        let tipWidth = buildingWidthMeters * 1.35
+        let tipLeft = destination(from: tipCenter, bearing: (shadowBearing - 90).truncatingRemainder(dividingBy: 360), distance: tipWidth / 2.0)
+        let tipRight = destination(from: tipCenter, bearing: (shadowBearing + 90).truncatingRemainder(dividingBy: 360), distance: tipWidth / 2.0)
+
+        return [frontLeft, frontRight, backRight, tipRight, tipLeft, backLeft]
     }
 
     /// Gerçekçi zemin gölge alanı poligonu (karanlık umbra & penumbra konisi).
@@ -104,17 +180,13 @@ enum SolarShadowCalculator {
         lengthMeters: Double,
         baseWidthMeters: Double = 22.0
     ) -> [CLLocationCoordinate2D] {
-        let shadowBearing = (azimuthDegrees + 180.0).truncatingRemainder(dividingBy: 360.0)
-        let originLeft = destination(from: origin, bearing: (shadowBearing - 90).truncatingRemainder(dividingBy: 360), distance: baseWidthMeters / 2.0)
-        let originRight = destination(from: origin, bearing: (shadowBearing + 90).truncatingRemainder(dividingBy: 360), distance: baseWidthMeters / 2.0)
-
-        // Uca doğru hafifçe difüzyona uğrayarak genişleyen gölge ucu
-        let endCenter = destination(from: origin, bearing: shadowBearing, distance: lengthMeters)
-        let endWidth = baseWidthMeters * 1.5
-        let endLeft = destination(from: endCenter, bearing: (shadowBearing - 90).truncatingRemainder(dividingBy: 360), distance: endWidth / 2.0)
-        let endRight = destination(from: endCenter, bearing: (shadowBearing + 90).truncatingRemainder(dividingBy: 360), distance: endWidth / 2.0)
-
-        return [originLeft, originRight, endRight, endLeft]
+        building3DShadowCone(
+            origin: origin,
+            azimuthDegrees: azimuthDegrees,
+            lengthMeters: lengthMeters,
+            buildingWidthMeters: baseWidthMeters,
+            buildingDepthMeters: baseWidthMeters * 0.8
+        )
     }
 
     /// Gerçekçi yumuşak dış yarıgölge (Penumbra) difüzyon poligonu.
@@ -316,5 +388,21 @@ enum SolarShadowCalculator {
             latitude: lat2 * 180 / .pi,
             longitude: lon2 * 180 / .pi
         )
+    }
+
+    // MARK: - 3D Building Base Footprint
+
+    /// 3D yapının zemin üzerindeki mimari taban izdüşüm sınırını döner.
+    static func buildingFootprintPolygon(
+        origin: CLLocationCoordinate2D,
+        azimuthDegrees: Double,
+        widthMeters: Double = 20.0,
+        depthMeters: Double = 16.0
+    ) -> [CLLocationCoordinate2D] {
+        let frontLeft = destination(from: origin, bearing: (azimuthDegrees - 90).truncatingRemainder(dividingBy: 360), distance: widthMeters / 2.0)
+        let frontRight = destination(from: origin, bearing: (azimuthDegrees + 90).truncatingRemainder(dividingBy: 360), distance: widthMeters / 2.0)
+        let backRight = destination(from: frontRight, bearing: (azimuthDegrees + 180).truncatingRemainder(dividingBy: 360), distance: depthMeters)
+        let backLeft = destination(from: frontLeft, bearing: (azimuthDegrees + 180).truncatingRemainder(dividingBy: 360), distance: depthMeters)
+        return [frontLeft, frontRight, backRight, backLeft]
     }
 }

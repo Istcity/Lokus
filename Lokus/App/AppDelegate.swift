@@ -22,6 +22,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         Task {
             await FavoriteNotificationService.requestAuthorizationIfNeeded()
             await AutoCelebrationAndDictionaryNotificationService.shared.syncNotifications()
+            await MainActor.run {
+                application.registerForRemoteNotifications()
+            }
         }
 
         if let response = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
@@ -50,5 +53,39 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             _ = FavoriteNotificationService.handleNotificationResponse(response)
             completionHandler()
         }
+    }
+
+    // MARK: - APNs Remote Push Notifications
+
+    func application(
+        _ application: UIApplication,
+        didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
+    ) {
+        let tokenParts = deviceToken.map { data in String(format: "%02.2hhx", data) }
+        let token = tokenParts.joined()
+        UserDefaults.standard.set(token, forKey: "lokus_apns_device_token")
+        #if DEBUG
+        print("📲 [APNs] Device token registered: \(token)")
+        #endif
+    }
+
+    func application(
+        _ application: UIApplication,
+        didFailToRegisterForRemoteNotificationsWithError error: Error
+    ) {
+        #if DEBUG
+        print("⚠️ [APNs] Registration failed: \(error.localizedDescription)")
+        #endif
+    }
+
+    func application(
+        _ application: UIApplication,
+        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+        fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+    ) {
+        #if DEBUG
+        print("📨 [APNs] Received push payload: \(userInfo)")
+        #endif
+        completionHandler(.newData)
     }
 }

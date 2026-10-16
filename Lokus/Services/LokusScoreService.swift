@@ -23,9 +23,24 @@ struct LokusScore: Equatable {
         if total >= 50 { return "WarningAmber" }
         return "DangerRed"
     }
+
+    var shortGrade: String {
+        grade.components(separatedBy: " · ").first ?? grade
+    }
+
+    var statusDescription: String {
+        switch total {
+        case 85...100: return "Kurumsal A Sınıfı Yatırım Lokasyonu"
+        case 75..<85: return "Yüksek Prim ve Güvenlik Potansiyeli"
+        case 65..<75: return "Dengeli ve Güçlü Yatırım Bölgesi"
+        case 50..<65: return "Orta Seviye / Gelişmekte Olan Lokasyon"
+        case 35..<50: return "Temkinli Değerlendirme Gerektiren Bölge"
+        default: return "Yüksek Afet veya Altyapı Riski"
+        }
+    }
 }
 
-/// Konum için bileşik Lokus skoru (100 üzerinden).
+/// Konum için kurumsal standartta 5 sütunlu bileşik Lokus skoru (100 üzerinden).
 enum LokusScoreService {
     static let maxTotal = 100
 
@@ -40,54 +55,27 @@ enum LokusScoreService {
         var components: [LokusScoreComponent] = []
         var total = 0
 
-        let priceMax = 32
+        // 1. SÜTUN: Fiyat & Değerleme Güveni (25 Puan)
+        let priceMax = 25
         let priceScore: Int
         switch priceEstimate?.confidence {
-        case .high: priceScore = 32
-        case .medium: priceScore = 22
-        case .low, .none: priceScore = 11
+        case .high: priceScore = 25
+        case .medium: priceScore = 18
+        case .low, .none: priceScore = 10
         }
         components.append(LokusScoreComponent(
             id: "price",
-            title: "Fiyat güveni",
+            title: "Fiyat & Piyasa Güveni",
             score: priceScore,
             maxScore: priceMax,
             note: priceEstimate?.confidence.rawValue ?? "Veri yok",
-            explanation: "TCMB resmi m² fiyatı, ilçe çapası ve idari indeks kaynaklarının uyumuna göre hesaplanır. Yüksek güven, kaynakların birbirine yakın olduğunu gösterir."
+            explanation: "TCMB resmi m² endeksi, belediye rayiç cetveli ve ilçe çapalarının çapraz uyumuna göre hesaplanır. Yüksek uyum, fiyat tahmininin kurumsal kesinliğini gösterir."
         ))
         total += priceScore
 
-        let verifyMax = 26
-        let metricCount = max(verification?.metrics.count ?? 0, 1)
-        let verifiedCount = verification?.verifiedCount ?? 0
-        let envScore = min(Int((Double(verifiedCount) / Double(metricCount)) * Double(verifyMax)), verifyMax)
-        components.append(LokusScoreComponent(
-            id: "verification",
-            title: "Veri teyidi",
-            score: envScore,
-            maxScore: verifyMax,
-            note: "\(verifiedCount)/\(metricCount) alan teyitli",
-            explanation: "Fiyat, iklim, deprem riski, yerleşim, parsel/imar ve anlık hava verilerinin çok kaynaklı doğrulama oranıdır. Detaylar Profil → Veri Teyidi bölümündedir."
-        ))
-        total += envScore
-
-        let infraMax = 22
-        var infraScore = 4
-        if let infrastructure {
-            infraScore = min(Int((Double(infrastructure.activeCount) / 7.0) * Double(infraMax)), infraMax)
-        }
-        components.append(LokusScoreComponent(
-            id: "infra",
-            title: "Altyapı",
-            score: infraScore,
-            maxScore: infraMax,
-            note: infrastructure.map { "\($0.activeCount)/7 hizmet mevcut" } ?? "Tahmini",
-            explanation: "Elektrik, su, doğalgaz, karayolu, fiber hat, toplu taşıma ve genişbant internet erişimine göre değerlendirilir. Her aktif hizmet puana katkı sağlar."
-        ))
-        total += infraScore
-
+        // 2. SÜTUN: Afet Riski & Zemin Jeolojisi (20 Puan)
         let faultMax = 20
-        var faultScore = 16
+        var faultScore = 14
         let soil = EarthquakeRiskService.soilAssessment(
             geographic: geographic,
             terrainFeatures: terrainFeatures
@@ -100,10 +88,10 @@ enum LokusScoreService {
         if let km = effectiveKm {
             if km >= 120 { faultScore = 20 }
             else if km >= 100 { faultScore = 17 }
-            else if km >= 75 { faultScore = 12 }
-            else if km >= 50 { faultScore = 8 }
-            else if km >= 20 { faultScore = 5 }
-            else { faultScore = 2 }
+            else if km >= 75 { faultScore = 14 }
+            else if km >= 50 { faultScore = 10 }
+            else if km >= 25 { faultScore = 6 }
+            else { faultScore = 3 }
         }
         let distanceNote: String = {
             guard let raw = nearestFaultKm, let effective = effectiveKm else { return "Bilinmiyor" }
@@ -117,22 +105,75 @@ enum LokusScoreService {
         }()
         components.append(LokusScoreComponent(
             id: "fault",
-            title: "Deprem riski",
+            title: "Deprem & Zemin Güvenliği",
             score: faultScore,
             maxScore: faultMax,
             note: distanceNote,
-            explanation: "Aktif fay mesafesi ile coğrafi zemin çarpanı birleştirilir. Yumuşak/alüvyon zemin etkin mesafeyi kısaltır (risk artar); sert zemin azaltır. <50 km yüksek, 50–100 km orta, ≥100 km düşük."
+            explanation: "MTA diri fay hattına mesafe ile zemin formasyonu katsayısı birleştirilir. Kaya zemin sarsıntıyı sönümlerken alüvyon/yumuşak zemin etkin mesafeyi kısaltır."
         ))
         total += faultScore
 
+        // 3. SÜTUN: Kentsel Altyapı & Şebeke (20 Puan)
+        let infraMax = 20
+        var infraScore = 8
+        if let infrastructure {
+            infraScore = min(Int(round((Double(infrastructure.activeCount) / 7.0) * Double(infraMax))), infraMax)
+        }
+        components.append(LokusScoreComponent(
+            id: "infra",
+            title: "Kentsel Altyapı & Erişim",
+            score: infraScore,
+            maxScore: infraMax,
+            note: infrastructure.map { "\($0.activeCount)/7 hizmet mevcut" } ?? "Tahmini altyapı",
+            explanation: "Elektrik, şebeke suyu, doğalgaz, asfalt karayolu, fiber optik, toplu taşıma ve genişbant internet erişiminin tamamlanma derecesidir."
+        ))
+        total += infraScore
+
+        // 4. SÜTUN: Resmi Veri & Tapu Doğrulaması (20 Puan)
+        let verifyMax = 20
+        let metricCount = max(verification?.metrics.count ?? 0, 1)
+        let verifiedCount = verification?.verifiedCount ?? 0
+        let envScore = min(Int(round((Double(verifiedCount) / Double(metricCount)) * Double(verifyMax))), verifyMax)
+        components.append(LokusScoreComponent(
+            id: "verification",
+            title: "Resmi Veri Teyidi",
+            score: envScore,
+            maxScore: verifyMax,
+            note: "\(verifiedCount)/\(metricCount) resmi kaynak onaylı",
+            explanation: "TKGM parsel geometrisi, belediye rayici, TurkiyeAPI yerleşim nüfusu ve iklim verilerinin kurumsal kurumlarla doğrulanma oranıdır."
+        ))
+        total += envScore
+
+        // 5. SÜTUN: Çevre Standartları & Yaşam Kalitesi (15 Puan)
+        let envMax = 15
+        var livingScore = 12
+        if let geo = geographic {
+            if let dist = geo.nearestCoast?.distanceKm, dist < 5.0 { livingScore += 2 }
+            if let dist = geo.nearestLake?.distanceKm, dist < 8.0 { livingScore += 1 }
+            if let dist = geo.nearestForest?.distanceKm, dist < 3.0 { livingScore += 1 }
+        }
+        livingScore = min(livingScore, envMax)
+        components.append(LokusScoreComponent(
+            id: "environment",
+            title: "Çevre & Yaşam Standartları",
+            score: livingScore,
+            maxScore: envMax,
+            note: "Doğal çevre ve mikroklima",
+            explanation: "Doğal topoğrafya, deniz/kıyı mesafesi, orman/yeşil doku erişimi ve yüksek gerilim hatlarından uzaklık gibi konfor faktörlerini analiz eder."
+        ))
+        total += livingScore
+
+        let finalTotal = min(total, maxTotal)
         let grade: String
-        switch total {
-        case 80...: grade = "A"
-        case 65..<80: grade = "B"
-        case 50..<65: grade = "C"
-        default: grade = "D"
+        switch finalTotal {
+        case 85...: grade = "AAA · Birinci Sınıf"
+        case 75..<85: grade = "AA · Yüksek Güven"
+        case 65..<75: grade = "A · Dengeli Prim"
+        case 50..<65: grade = "BBB · Orta Seviye"
+        case 35..<50: grade = "BB · Temkinli"
+        default: grade = "C · Riskli"
         }
 
-        return LokusScore(total: min(total, maxTotal), grade: grade, components: components)
+        return LokusScore(total: finalTotal, grade: grade, components: components)
     }
 }

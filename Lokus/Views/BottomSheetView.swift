@@ -187,8 +187,15 @@ struct BottomSheetView: View {
                     LokusScoreCard(score: resolvedLokusScore)
                 }
 
-                sectionCard(title: "İmar Durumu", icon: "building.2") {
-                    ZoningInfoRow(zoning: village.zoning, showDisclaimer: true, embedded: true)
+                sectionCard(title: "İmar Durumu & Parsel Alanı", icon: "building.2") {
+                    let dsi = dsiWaterReport ?? DSIWaterBasinService.analyze(at: coordinate)
+                    ZoningInfoRow(
+                        zoning: village.zoning,
+                        parcelArea: PropertyMapper.parseArea(tkgmLookup?.alan),
+                        dsiReport: dsi,
+                        showDisclaimer: true,
+                        embedded: true
+                    )
                 }
 
                 sectionCard(title: "Altyapı", icon: "bolt.fill") {
@@ -650,6 +657,8 @@ struct PriceCard: View {
 /// İmar bilgisi satırı — TAKS/KAKS açılımlarıyla.
 struct ZoningInfoRow: View {
     let zoning: ZoningInfo
+    var parcelArea: Double? = nil
+    var dsiReport: DSIWaterBasinReport? = nil
     var showDisclaimer = false
     var embedded = false
 
@@ -705,6 +714,104 @@ struct ZoningInfoRow: View {
                     fullName: ZoningInfo.kaksFullName,
                     value: zoning.kaks
                 )
+            }
+
+            if let area = parcelArea, area > 0 {
+                VStack(spacing: 6) {
+                    HStack {
+                        Text("Parsel Yüzölçümü")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("\(Int(area).formatted()) m²")
+                            .font(.caption.bold())
+                    }
+                    HStack {
+                        Text("Taban Oturumu (TAKS \(String(format: "%.2f", zoning.taks)))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("≈ \(Int(area * zoning.taks).formatted()) m²")
+                            .font(.caption.bold())
+                            .foregroundStyle(Color("AccentOrange"))
+                    }
+                    HStack {
+                        Text("Toplam İnşaat Alanı (Emsal/KAKS \(String(format: "%.2f", zoning.kaks)))")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("≈ \(Int(area * zoning.kaks).formatted()) m²")
+                            .font(.caption.bold())
+                            .foregroundStyle(Color("SuccessGreen"))
+                    }
+                }
+                .padding(10)
+                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
+            }
+
+            // DSİ Su Havzası & Dere Taşkın Koruma Durumu
+            if let dsi = dsiReport {
+                Divider()
+                    .padding(.vertical, 4)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 6) {
+                        Image(systemName: dsi.protectionLevel.systemImage)
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(dsi.protectionLevel.color)
+                        Text("DSİ Su Havzası & Dere Taşkın Koruma")
+                            .font(.caption.bold())
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Text(dsi.protectionLevel.shortLabel)
+                            .font(.caption2.bold())
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2.5)
+                            .background(dsi.protectionLevel.color.opacity(0.15), in: Capsule())
+                            .foregroundStyle(dsi.protectionLevel.color)
+                    }
+
+                    Text(dsi.protectionLevel.buildingPermissionNote)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+
+                    HStack(spacing: 12) {
+                        if let stream = dsi.nearestStreamName, let dist = dsi.distanceToStreamM {
+                            HStack(spacing: 4) {
+                                Image(systemName: "water.waves")
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(dsi.isFloodRiskPresent ? .red : .cyan)
+                                Text("\(stream): \(Int(dist))m")
+                                    .font(.caption2.bold())
+                                    .foregroundStyle(dsi.isFloodRiskPresent ? .red : .secondary)
+                            }
+                        }
+                        if let basin = dsi.nearestBasinName, let dist = dsi.distanceToBasinKm {
+                            HStack(spacing: 4) {
+                                Image(systemName: "drop.fill")
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(.cyan)
+                                Text("\(basin): \(dist) km")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+
+                    if dsi.isFloodRiskPresent {
+                        HStack(spacing: 6) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.caption.bold())
+                                .foregroundStyle(.red)
+                            Text("Taşkın Riski: Dere yatağı 50m emniyet şeridi içinde yapılaşma yasaktır (2006/27 Başbakanlık Genelgesi).")
+                                .font(.caption2.bold())
+                                .foregroundStyle(.red)
+                        }
+                        .padding(6)
+                        .background(Color.red.opacity(0.1), in: RoundedRectangle(cornerRadius: 6))
+                    }
+                }
             }
 
             if showDisclaimer {

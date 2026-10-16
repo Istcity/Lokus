@@ -21,13 +21,13 @@ struct MapRadarView: View {
     @State private var isShadowPanelExpanded = false
     @State private var showSolarPaywall = false
     @ObservedObject private var solarLimits = SolarLimitManager.shared
+    @AppStorage("lokus_minimal_mode") private var isMinimalMode = false
 
     var body: some View {
         NavigationStack {
             MapReader { proxy in
                 mapContent
                     .mapStyle(resolvedMapStyle(for: viewModel.mapBaseStyle))
-                    .ignoresSafeArea()
                     .onTapGesture { screenPoint in
                         AdMobService.shared.recordUserInteraction()
                         dismissAddressSearch()
@@ -43,20 +43,26 @@ struct MapRadarView: View {
                         presentInfoSheet()
                     }
             }
+            .ignoresSafeArea()
             .overlay(alignment: .top) {
-                // Üstte banner, hemen altında logo + [Arsa/Konut] Seçici + piyasa
+                // Üstte banner, hemen altında logo + [Arsa/Konut] Seçici + piyasa + sadeleştirme butonu
                 VStack(spacing: 8) {
                     AdBannerStrip(transparentBackground: true)
                     mapTopChrome
-                    if !recentLocations.locations.isEmpty && !showInfoSheet {
+                    if !isMinimalMode && !recentLocations.locations.isEmpty && !showInfoSheet {
                         recentLocationsRow
+                            .transition(.move(edge: .top).combined(with: .opacity))
                     }
                 }
                 .safeAreaPadding(.top, 4)
+                .animation(.spring(response: 0.38, dampingFraction: 0.8), value: isMinimalMode)
             }
             .overlay(alignment: .top) {
-                topBadges
-                    .safeAreaPadding(.top, recentLocations.locations.isEmpty ? 120 : 168)
+                if !isMinimalMode {
+                    topBadges
+                        .safeAreaPadding(.top, recentLocations.locations.isEmpty ? 120 : 168)
+                        .transition(.opacity)
+                }
             }
             .overlay(alignment: .bottom) {
                 mapControls
@@ -267,6 +273,24 @@ struct MapRadarView: View {
                     .shadow(radius: 2)
             }
             .accessibilityLabel("Piyasa Panorama")
+
+            // Ekranı sadeleştir / Odak Modu butonu
+            Button {
+                withAnimation(.spring(response: 0.36, dampingFraction: 0.78)) {
+                    isMinimalMode.toggle()
+                    let haptic = UIImpactFeedbackGenerator(style: .medium)
+                    haptic.prepare()
+                    haptic.impactOccurred()
+                }
+            } label: {
+                Image(systemName: isMinimalMode ? "arrow.up.left.and.arrow.down.right" : "eye.slash")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(isMinimalMode ? Color("AccentOrange") : .secondary)
+                    .frame(width: controlSize, height: controlSize)
+                    .background(.ultraThinMaterial, in: Circle())
+                    .shadow(radius: 2)
+            }
+            .accessibilityLabel(isMinimalMode ? "Panelleri Göster" : "Sade Harita Modu")
         }
         .padding(.horizontal, 14)
     }
@@ -301,6 +325,23 @@ struct MapRadarView: View {
                     .accessibilityIdentifier("explore.recent.\(item.id.uuidString)")
                     .accessibilityLabel("Son konum \(item.chipTitle)")
                 }
+
+                Button {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                        recentLocations.clearAll()
+                        let haptic = UIImpactFeedbackGenerator(style: .light)
+                        haptic.prepare()
+                        haptic.impactOccurred()
+                    }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(.secondary)
+                        .padding(8)
+                        .background(.ultraThinMaterial, in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Son konumları kapat")
             }
             .padding(.horizontal, 14)
         }
@@ -424,9 +465,12 @@ struct MapRadarView: View {
             highVoltageOverlays
             waterBasinOverlays
             pinAnnotations
+            selectedPointWaterFeatureOverlay
             illuminationConeOverlay
             softPenumbraOverlay
             shadowConeOverlay
+            buildingFootprintOverlay
+            sunRayOverlay
             sunAnnotation
             parcelBoundaryOverlay
         }
@@ -478,6 +522,33 @@ struct MapRadarView: View {
                         startPoint: .top,
                         endPoint: .bottom
                     )
+                )
+        }
+    }
+
+    /// 3D Bina kütlesi mimari taban izdüşümü (ayak izi ve derinlik konturu).
+    @MapContentBuilder
+    private var buildingFootprintOverlay: some MapContent {
+        if let footprint = viewModel.buildingFootprintPolygon, footprint.count >= 3 {
+            MapPolygon(coordinates: footprint)
+                .foregroundStyle(Color.cyan.opacity(0.18))
+            MapPolyline(coordinates: footprint + [footprint[0]])
+                .stroke(Color.cyan.opacity(0.75), lineWidth: 1.5)
+        }
+    }
+
+    /// Güneşten yapıya uzanan altın sarısı rehber ışık demeti.
+    @MapContentBuilder
+    private var sunRayOverlay: some MapContent {
+        if let ray = viewModel.sunRayPolyline, ray.count >= 2 {
+            MapPolyline(coordinates: ray)
+                .stroke(
+                    LinearGradient(
+                        colors: [Color.yellow.opacity(0.85), Color.orange.opacity(0.25)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ),
+                    style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])
                 )
         }
     }
@@ -702,22 +773,111 @@ struct MapRadarView: View {
     @MapContentBuilder
     private var waterBasinOverlays: some MapContent {
         if viewModel.activeOverlays.contains(.waterBasins) {
-            // 1. Dere Yatakları ve Taşkın Hatları (Vurgulu Camgöbeği Akış Aksı)
+            // 1. Dere Yatakları ve Taşkın Hatları (Tüm Koordinat Vektörleri)
             ForEach(DSIWaterBasinService.streamBeds) { stream in
-                MapPolyline(coordinates: [stream.startCoordinate, stream.endCoordinate])
+                MapPolyline(coordinates: stream.coordinates)
                     .stroke(Color.cyan.opacity(0.85), lineWidth: 4)
-                Annotation(stream.name, coordinate: stream.startCoordinate) {
-                    HStack(spacing: 2) {
-                        Image(systemName: "water.waves")
+                if let first = stream.coordinates.first {
+                    Annotation(stream.name, coordinate: first) {
+                        HStack(spacing: 2) {
+                            Image(systemName: "water.waves")
+                                .font(.system(size: 9))
+                                .foregroundStyle(.white)
+                            Text(stream.name)
+                                .font(.system(size: 8, weight: .bold))
+                                .foregroundStyle(.white)
+                        }
+                        .padding(.horizontal, 4)
+                        .padding(.vertical, 2)
+                        .background(Color.cyan.opacity(0.8), in: Capsule())
+                    }
+                }
+            }
+
+            // 2. Baraj ve İçme Suyu Havzaları
+            ForEach(DSIWaterBasinService.basins) { basin in
+                Annotation(basin.name, coordinate: basin.center) {
+                    HStack(spacing: 3) {
+                        Image(systemName: "drop.fill")
                             .font(.system(size: 9))
-                            .foregroundStyle(.white)
-                        Text("Dere Yatağı (50m)")
+                            .foregroundStyle(.cyan)
+                        Text(basin.name)
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(.white)
                     }
-                    .padding(.horizontal, 4)
-                    .padding(.vertical, 2)
-                    .background(Color.cyan.opacity(0.8), in: Capsule())
+                    .padding(.horizontal, 5)
+                    .padding(.vertical, 2.5)
+                    .background(Color.blue.opacity(0.85), in: Capsule())
+                }
+            }
+        }
+    }
+
+    /// Haritada bir nokta seçildiğinde o alandaki su havzası, dere yatağı ve taşkın koridorlarını görsel olarak gösterir.
+    @MapContentBuilder
+    private var selectedPointWaterFeatureOverlay: some MapContent {
+        if let dsi = viewModel.dsiWaterReport, (viewModel.hasActiveSelection || viewModel.selectedVillage != nil) {
+            // 1. Yakındaki Dere Yatağı ve 50m Taşkın Emniyet Koridoru (4 km içindeyse)
+            if let streamCoords = dsi.streamBedCoordinates, let distM = dsi.distanceToStreamM, distM <= 4000.0 {
+                // 50m Taşkın emniyet koridoru bandı (şeffaf camgöbeği geniş koridor)
+                MapPolyline(coordinates: streamCoords)
+                    .stroke(Color.cyan.opacity(0.28), lineWidth: 18)
+
+                // Dere akış omurgası
+                MapPolyline(coordinates: streamCoords)
+                    .stroke(
+                        LinearGradient(
+                            colors: [Color.blue, Color.cyan, Color.blue],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        ),
+                        lineWidth: 3.8
+                    )
+
+                // Parselden dere yatağına dik mesafe rehber kılavuz çizgisi
+                if let closest = dsi.closestStreamCoordinate {
+                    MapPolyline(coordinates: [viewModel.lastTappedCoordinate, closest])
+                        .stroke(
+                            dsi.isFloodRiskPresent ? Color.red.opacity(0.9) : Color.cyan.opacity(0.85),
+                            style: StrokeStyle(lineWidth: 1.5, dash: [4, 4])
+                        )
+
+                    // Dere üzerindeki kesişim rozeti
+                    Annotation("Dere Taşkın Koridoru", coordinate: closest, anchor: .center) {
+                        HStack(spacing: 3.5) {
+                            Image(systemName: "water.waves")
+                                .font(.system(size: 8.5, weight: .bold))
+                                .foregroundStyle(.white)
+                            Text("\(dsi.nearestStreamName ?? "Dere Yatağı") · \(Int(distM))m (50m Taşkın Bandı)")
+                                .font(.system(size: 8.5, weight: .heavy))
+                                .foregroundStyle(.white)
+                        }
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 3)
+                        .background(
+                            Capsule()
+                                .fill(dsi.isFloodRiskPresent ? Color.red.opacity(0.92) : Color.cyan.opacity(0.88))
+                        )
+                        .shadow(color: .black.opacity(0.35), radius: 3)
+                    }
+                }
+            }
+
+            // 2. İçme Suyu Havza Koruma Kuşağı İşareti (Havza içinde veya yakınındaysa)
+            if dsi.protectionLevel != .freeZone, let center = dsi.basinCenter {
+                Annotation("Su Havzası", coordinate: center, anchor: .bottom) {
+                    HStack(spacing: 4) {
+                        Image(systemName: dsi.protectionLevel.systemImage)
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(.white)
+                        Text("\(dsi.nearestBasinName ?? "Su Havzası") (\(dsi.protectionLevel.shortLabel))")
+                            .font(.system(size: 8.5, weight: .bold))
+                            .foregroundStyle(.white)
+                    }
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3.5)
+                    .background(dsi.protectionLevel.color.opacity(0.88), in: Capsule())
+                    .shadow(color: .black.opacity(0.3), radius: 3)
                 }
             }
         }

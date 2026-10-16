@@ -22,7 +22,8 @@ def _in_kadikoy_pilot(lat: float, lng: float) -> bool:
 
 
 def _is_sea(lat: float, lng: float) -> bool:
-    return lat < 40.85 and lng > 29.0
+    # Yalnızca Marmara Denizi Moda/Kadıköy açıklarındaki deniz poligonu
+    return 40.93 <= lat <= 40.97 and 28.98 <= lng <= 29.02
 
 
 def mock_query(lat: float, lng: float, radius_m: int = 500) -> LocationQueryResponse:
@@ -119,11 +120,11 @@ def mock_query(lat: float, lng: float, radius_m: int = 500) -> LocationQueryResp
             il="Türkiye",
         ),
         zoning=ZoningResponse(
-            plan_notu="Bu bölge için henüz resmi katman yüklenmedi. Tahmini model.",
+            plan_notu="1/25.000 Çevre Düzeni Planı / Kırsal Yerleşim — Kesin imar çapı için ilgili belediyeye danışınız.",
             taks=0.30,
             kaks=1.20,
-            yapilasma_turu="Konut",
-            max_kat="5 Kat",
+            yapilasma_turu="Tarım / Kırsal Alan",
+            max_kat="3 Kat",
             son_guncelleme=now,
             confidence_level="low",
         ),

@@ -42,7 +42,7 @@ final class BannerAdContainerView: UIView, GADBannerViewDelegate {
     private var refreshWorkItem: DispatchWorkItem?
 
     /// Başarılı gösterimden sonra yeniden yükleme aralığı (sn).
-    private let successRefreshSeconds: TimeInterval = 55
+    private let successRefreshSeconds: TimeInterval = 45
     private let maxBackoffSeconds: TimeInterval = 60
 
     override init(frame: CGRect) {
@@ -138,9 +138,10 @@ final class BannerAdContainerView: UIView, GADBannerViewDelegate {
         failureCount += 1
         AdMobService.shared.noteBannerError(error.localizedDescription)
         #if DEBUG
-        print("AdMob banner failed: \(error.localizedDescription)")
+        print("AdMob banner failed: \(error.localizedDescription) — will retry")
         #endif
-        let delay = min(maxBackoffSeconds, pow(2.0, Double(min(failureCount, 5))) * 2.0)
+        // Kesintisiz reklam akışı için 12-20 sn aralıkla sürekli otomatik deneme
+        let delay: TimeInterval = failureCount <= 2 ? 12.0 : 20.0
         scheduleRetry(after: delay)
     }
 
@@ -252,23 +253,24 @@ struct AdBannerStrip: View {
             if adMob.bannerLoadState == .loading {
                 ProgressView()
                     .controlSize(.small)
-                Text("Reklam yükleniyor…")
-                    .font(.caption)
+                    .tint(Color("AccentOrange"))
+                Text("Sponsor alanı hazırlanıyor…")
+                    .font(.caption2.weight(.medium))
                     .foregroundStyle(.secondary)
             } else {
-                Image(systemName: "rectangle.slash")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text("Reklam şu an yok")
-                    .font(.caption)
+                Image(systemName: "sparkles")
+                    .font(.caption2)
+                    .foregroundStyle(Color("AccentOrange"))
+                Text("Lokus · Akıllı Konum & Değerleme Radarı")
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity)
         .background(
             transparentBackground
-                ? Color(.systemBackground).opacity(0.55)
-                : Color(.tertiarySystemFill)
+                ? Color(.systemBackground).opacity(0.40)
+                : Color(.tertiarySystemFill).opacity(0.70)
         )
     }
 }

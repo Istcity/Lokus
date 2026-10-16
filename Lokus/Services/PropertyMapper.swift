@@ -7,6 +7,23 @@ import CoreLocation
 /// Ham analiz verilerini (Backend Geo, TKGM, Bölgesel Fiyat) LandProperty veya ResidentialProperty modellerine dönüştürür.
 enum PropertyMapper {
 
+    /// Türkçe metin/sayı formatlarına duyarlı alan (m²) çözümleyici
+    static func parseArea(_ raw: String?) -> Double? {
+        guard let raw = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else { return nil }
+        var clean = raw.replacingOccurrences(of: "m²", with: "")
+            .replacingOccurrences(of: "m2", with: "")
+            .replacingOccurrences(of: "M2", with: "")
+            .replacingOccurrences(of: " ", with: "")
+        if clean.contains(",") && clean.contains(".") {
+            clean = clean.replacingOccurrences(of: ".", with: "")
+            clean = clean.replacingOccurrences(of: ",", with: ".")
+        } else if clean.contains(",") {
+            clean = clean.replacingOccurrences(of: ",", with: ".")
+        }
+        return Double(clean)
+    }
+
+
     /// Arsa / Tarla modeli üretir
     static func makeLandProperty(
         coordinate: CLLocationCoordinate2D,
@@ -30,11 +47,11 @@ enum PropertyMapper {
         let plate = settlement?.provincePlate
         let zoning = ZoningStatus.infer(from: rawZoningText, isNeighborhood: isNeighborhood, provincePlate: plate)
 
-        // Alan hesaplama (TKGM veya Geo veya varsayılan 1.200 m²)
+        // Alan hesaplama (TKGM, Geo veya gerçekçi parsel tabanı)
         let totalArea: Double = {
             if let yuzolcum = geo?.parcel?.yuzolcum, yuzolcum > 0 { return yuzolcum }
-            if let alanStr = tkgm?.alan, let alan = Double(alanStr.replacingOccurrences(of: ",", with: ".")), alan > 0 { return alan }
-            return 1200.0
+            if let alan = parseArea(tkgm?.alan), alan > 0 { return alan }
+            return 850.0
         }()
 
         // Ada / Parsel no

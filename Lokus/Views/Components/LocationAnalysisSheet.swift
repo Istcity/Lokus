@@ -192,13 +192,21 @@ struct LocationAnalysisSheet: View {
                     LokusScoreCard(score: resolvedLokusScore)
                 }
 
+                let sheetParcelArea: Double? = {
+                    if let yuzolcum = data.parcel?.yuzolcum, yuzolcum > 0 { return yuzolcum }
+                    if let alan = PropertyMapper.parseArea(tkgmLookup?.alan), alan > 0 { return alan }
+                    return nil
+                }()
+
+                let sheetDSI = dsiWaterReport ?? coordinate.map { DSIWaterBasinService.analyze(at: $0) }
+
                 if let zoning = data.zoning {
-                    GeoSectionCard(title: "İmar Durumu", icon: "building.2") {
-                        GeoZoningDetailView(zoning: zoning)
+                    GeoSectionCard(title: "İmar Durumu & Parsel Alanı", icon: "building.2") {
+                        GeoZoningDetailView(zoning: zoning, parcelArea: sheetParcelArea, dsiReport: sheetDSI)
                     }
                 } else if let village {
-                    GeoSectionCard(title: "İmar Durumu", icon: "building.2") {
-                        ZoningInfoRow(zoning: village.zoning, showDisclaimer: true, embedded: true)
+                    GeoSectionCard(title: "İmar Durumu & Parsel Alanı", icon: "building.2") {
+                        ZoningInfoRow(zoning: village.zoning, parcelArea: sheetParcelArea, dsiReport: sheetDSI, showDisclaimer: true, embedded: true)
                     }
                 }
 
@@ -642,29 +650,52 @@ struct GeoSectionCard<Content: View>: View {
 
 struct GeoZoningDetailView: View {
     let zoning: GeoZoningInfo
+    var parcelArea: Double? = nil
+    var dsiReport: DSIWaterBasinReport? = nil
+
+    private var isSeaConflict: Bool {
+        (zoning.yapilasmaTuru?.localizedCaseInsensitiveContains("deniz") == true)
+        || (zoning.planNotu?.localizedCaseInsensitiveContains("deniz") == true)
+    }
+
+    private var resolvedPlanNotu: String? {
+        if isSeaConflict {
+            return "1/25.000 Çevre Düzeni Planı Kapsamında — Kadastro parseli karasal alandadır. Plansız Alanlar İmar Yönetmeliği şartları (TAKS: 0.05, KAKS: 0.10, 2 Kat) geçerlidir. Resmi çap için ilgili belediyeye danışınız."
+        }
+        return zoning.planNotu
+    }
+
+    private var resolvedYapilasmaTuru: String? {
+        if isSeaConflict {
+            return "Tarım / Kırsal Alan"
+        }
+        return zoning.yapilasmaTuru
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if let level = zoning.confidenceLevel, level == .low {
+        VStack(alignment: .leading, spacing: 10) {
+            if let level = zoning.confidenceLevel, level == .low && !isSeaConflict {
                 ConfidenceBadge(level: level)
             }
-            if let note = zoning.planNotu {
+            if let note = resolvedPlanNotu {
                 Text(note)
                     .font(.footnote)
             }
             HStack {
-                if let taks = zoning.taks {
+                let effectiveTaks = isSeaConflict ? (zoning.taks ?? 0.05) : zoning.taks
+                if let taks = effectiveTaks {
                     VStack(alignment: .leading) {
-                        Text("TAKS \(taks, format: .number.precision(.fractionLength(2)))")
+                        Text("TAKS " + String(format: "%.2f", taks))
                             .font(.footnote.bold())
                         Text(ZoningInfo.taksFullName)
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
                 }
-                if let kaks = zoning.kaks {
+                let effectiveKaks = isSeaConflict ? (zoning.kaks ?? 0.10) : zoning.kaks
+                if let kaks = effectiveKaks {
                     VStack(alignment: .leading) {
-                        Text("KAKS \(kaks, format: .number.precision(.fractionLength(2)))")
+                        Text("KAKS " + String(format: "%.2f", kaks))
                             .font(.footnote.bold())
                         Text(ZoningInfo.kaksFullName)
                             .font(.caption2)
@@ -672,13 +703,114 @@ struct GeoZoningDetailView: View {
                     }
                 }
             }
-            if let tur = zoning.yapilasmaTuru {
-                Text("Tür: \(tur)")
+            if let tur = resolvedYapilasmaTuru {
+                Text("Tür: " + tur)
                     .font(.caption)
             }
-            if let kat = zoning.maxKat {
+            let effectiveKat = isSeaConflict ? (zoning.maxKat ?? "2 Kat (Maks. 6.50m)") : zoning.maxKat
+            if let kat = effectiveKat {
                 Text(kat)
                     .font(.caption.bold())
+            }
+
+            if let area = parcelArea, area > 0 {
+                let currentTaks = isSeaConflict ? (zoning.taks ?? 0.05) : (zoning.taks ?? 0.30)
+                let currentKaks = isSeaConflict ? (zoning.kaks ?? 0.10) : (zoning.kaks ?? 1.20)
+                VStack(spacing: 6) {
+                    HStack {
+                        Text("Parsel Yüzölçümü")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("\(Int(area).formatted()) m²")
+                            .font(.caption.bold())
+                    }
+                    HStack {
+                        Text("Taban Oturumu (TAKS " + String(format: "%.2f", currentTaks) + ")")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("≈ \(Int(area * currentTaks).formatted()) m²")
+                            .font(.caption.bold())
+                            .foregroundStyle(Color("AccentOrange"))
+                    }
+                    HStack {
+                        Text("Toplam İnşaat Alanı (KAKS " + String(format: "%.2f", currentKaks) + ")")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Text("≈ \(Int(area * currentKaks).formatted()) m²")
+                            .font(.caption.bold())
+                            .foregroundStyle(Color("SuccessGreen"))
+                    }
+                }
+                .padding(10)
+                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10))
+            }
+
+            // DSİ Su Havzası & Dere Taşkın Koruma Durumu
+            if let dsi = dsiReport {
+                Divider()
+                    .padding(.vertical, 4)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 6) {
+                        Image(systemName: dsi.protectionLevel.systemImage)
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(dsi.protectionLevel.color)
+                        Text("DSİ Su Havzası & Dere Taşkın Koruma")
+                            .font(.caption.bold())
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Text(dsi.protectionLevel.shortLabel)
+                            .font(.caption2.bold())
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2.5)
+                            .background(dsi.protectionLevel.color.opacity(0.15), in: Capsule())
+                            .foregroundStyle(dsi.protectionLevel.color)
+                    }
+
+                    Text(dsi.protectionLevel.buildingPermissionNote)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+
+                    HStack(spacing: 12) {
+                        if let stream = dsi.nearestStreamName, let dist = dsi.distanceToStreamM {
+                            HStack(spacing: 4) {
+                                Image(systemName: "water.waves")
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(dsi.isFloodRiskPresent ? .red : .cyan)
+                                Text("\(stream): \(Int(dist))m")
+                                    .font(.caption2.bold())
+                                    .foregroundStyle(dsi.isFloodRiskPresent ? .red : .secondary)
+                            }
+                        }
+                        if let basin = dsi.nearestBasinName, let dist = dsi.distanceToBasinKm {
+                            HStack(spacing: 4) {
+                                Image(systemName: "drop.fill")
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(.cyan)
+                                Text("\(basin): \(dist) km")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+
+                    if dsi.isFloodRiskPresent {
+                        HStack(spacing: 6) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.caption.bold())
+                                .foregroundStyle(.red)
+                            Text("Taşkın Riski: Dere yatağı 50m emniyet şeridi içinde yapılaşma yasaktır (2006/27 Başbakanlık Genelgesi).")
+                                .font(.caption2.bold())
+                                .foregroundStyle(.red)
+                        }
+                        .padding(6)
+                        .background(Color.red.opacity(0.1), in: RoundedRectangle(cornerRadius: 6))
+                    }
+                }
             }
         }
     }

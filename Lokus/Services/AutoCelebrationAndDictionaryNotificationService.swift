@@ -165,6 +165,26 @@ final class AutoCelebrationAndDictionaryNotificationService {
                 title: "🇹🇷 29 Ekim Cumhuriyet Bayramı",
                 body: "Cumhuriyetimizin \(republicYear). kuruluş yıl dönümü kutlu olsun! Başta Gazi Mustafa Kemal Atatürk olmak üzere istiklal kahramanlarımızı saygıyla anıyoruz. Yaşasın Cumhuriyet!"
             ))
+
+            // 8. 18 Mart Çanakkale Zaferi ve Şehitleri Anma Günü
+            list.append(HolidayEvent(
+                id: "canakkale_zaferi",
+                year: year,
+                month: 3,
+                day: 18,
+                title: "🇹🇷 18 Mart Çanakkale Zaferi",
+                body: "Çanakkale Zaferi'nin yıl dönümünde Gazi Mustafa Kemal Atatürk ve vatanımız uğruna can veren tüm kahramanlarımızı saygı, rahmet ve minnetle anıyoruz."
+            ))
+
+            // 9. 10 Kasım Atatürk'ü Anma Günü
+            list.append(HolidayEvent(
+                id: "ataturk_anma",
+                year: year,
+                month: 11,
+                day: 10,
+                title: "🇹🇷 10 Kasım Atatürk'ü Anma Günü",
+                body: "Cumhuriyetimizin kurucusu Gazi Mustafa Kemal Atatürk'ü ebediyete intikalinin yıl dönümünde derin saygı, rahmet ve minnetle anıyoruz."
+            ))
         }
 
         // Dini Bayramlar (2026 - 2030 Diyanet Astronomik Takvim Verileri)
@@ -202,7 +222,7 @@ final class AutoCelebrationAndDictionaryNotificationService {
         return list
     }
 
-    // MARK: - 2. Haftada 2 Gün "Tapu & Gayrimenkul Sözlüğü" (Salı & Cuma — Sabah 10:00)
+    // MARK: - 2. Haftada 2 Gün "Tapu & Gayrimenkul Sözlüğü" (Salı & Cuma — Sabah 10:00 Döngüsü)
 
     private struct TapuDictionaryMessage {
         let term: String
@@ -275,54 +295,138 @@ final class AutoCelebrationAndDictionaryNotificationService {
             tuesdayBody: "Belediyelerce belirlenen asgari vergi değeridir; tapu harçları bu tutarın altında beyan edilemez. Başarılı bir hafta dileriz!",
             fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Değerleme Esasları",
             fridayBody: "Piyasa değeri ile belediye rayici farklıdır; tapu satışında gerçek alım-satım değerini beyan etmek cezai riskleri önler. Mutlu hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Hisseli Tapuda Rızai Taksim",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Rızai Taksim",
+            tuesdayBody: "Hisseli arazilerde tüm ortakların noterde imzaladığı kullanım paylaşım sözleşmesidir. Huzurlu ve verimli bir hafta dileriz!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Fiili Taksim Güvencesi",
+            fridayBody: "Rızai taksim krokisi bulunan hisseli parsellerde her ortağın kullanacağı yer sınırlandırılmış olur, ihtilafları önler. İyi hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Tarımsal Sit & Koruma Havzası",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Tarımsal Sit Alanı",
+            tuesdayBody: "Büyük ova koruma alanlarında kalan parsellerde yapılaşma ve ifraz katı tarım kanunlarına tabidir. İyi haftalar dileriz!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Tarım Arazisi İpuçları",
+            fridayBody: "Tarla alırken il/ilçe tarım müdürlüğü izinlerini kontrol etmek, imar dışı arazi yatırımlarında mağduriyeti engeller. Mutlu hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Tapu Şerhleri ve Beyanlar",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Tapu Şerhi Nedir?",
+            tuesdayBody: "Mülkiyet hakkını kısıtlayan haciz, ipotek, intifa veya aile konutu gibi kayıtların tapu kütüğüne işlenmesidir. Kolaylıklar dileriz!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Temiz Kütük Kontrolü",
+            fridayBody: "Satın alma öncesinde Tapu ve Kadastro WebTapu üzerinden takyidat belgesi incelemek en temel güvenlik adımıdır. İyi hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Ecrimisil (Haksız İşgal)",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Ecrimisil",
+            tuesdayBody: "Bir taşınmazı hak sahibinin rızası olmaksızın kullanan kişiden geriye dönük talep edilen haksız işgal tazminatıdır. Başarılı haftalar!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: İşgal Tazminatı",
+            fridayBody: "Hisseli mülklerde bir paydaş diğer paydaşların kullanımını engellerse ecrimisil talep edilebilir. Huzur dolu bir hafta sonu dileriz!"
+        ),
+        TapuDictionaryMessage(
+            term: "Yapı Kayıt Belgesi & İmar Barışı",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Yapı Kayıt Belgesi",
+            tuesdayBody: "Ruhsatsız binalar için geçici kullanım izni sağlayan belgedir; kalıcı kat mülkiyeti için cins tashihi şarttır. İyi haftalar!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Yapı Kayıt Denetimi",
+            fridayBody: "Yapı kayıt belgesinin iptal edilip edilmediğini belediye ve Çevre Şehircilik kayıtlarından sorgulamak kritiktir. Keyifli hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Yola Terk ve Düzenleme Ortaklık Payı (DOP)",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Yola Terk & DOP",
+            tuesdayBody: "İmar uygulaması sırasında kamuya yol, park ve okul alanı için parselden yapılan yasal kesintidir. Başarılı bir hafta dileriz!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Net Parsel Alanı",
+            fridayBody: "Ham parsel satın alırken imar planındaki terk oranları net inşaat alanınızı belirler. Mutlu bir hafta sonu dileriz!"
+        ),
+        TapuDictionaryMessage(
+            term: "Enerji Kimlik Belgesi (EKB)",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Enerji Kimlik Belgesi",
+            tuesdayBody: "Binaların enerji tüketimi ve yalıtım sınıfını (A-G) belgeleyen resmi rapordur; satış ve kiralamada zorunludur. İyi haftalar!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Düşük Fatura Konforu",
+            fridayBody: "Yüksek EKB sınıfına sahip konutlar kışın ısıtma, yazın soğutma giderlerinde %40'a varan tasarruf sağlar. Huzurlu hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Tapu Güvenli Ödeme Sistemi",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Güvenli Ödeme",
+            tuesdayBody: "Tapu devri ile satış bedelinin banka emanet hesabında eşzamanlı takasını sağlayan güvenli sistemdir. Kolaylıklar dileriz!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Sıfır Riskli Devir",
+            fridayBody: "Nakit taşıma riskini ve sahteciliği tamamen ortadan kaldıran Tapu Takas/Güvenli Ödeme sistemi tüm bankalarda aktiftir. İyi hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Kira Çarpanı ve Amortisman Süresi",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Amortisman Süresi",
+            tuesdayBody: "Bir mülkün satın alma bedelinin kaç yılda biriken kira getirisiyle amorti edileceğini gösteren yatırım metriğidir. İyi haftalar!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Doğru Kira Getirisi",
+            fridayBody: "Türkiye ortalamasında 15-18 yıl arası kira amortismanı başarılı bir konut yatırımı göstergesidir. Keyifli hafta sonları!"
+        ),
+        TapuDictionaryMessage(
+            term: "Aplikasyon & Sınır Tespiti",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Aplikasyon Krokisi",
+            tuesdayBody: "Tapu kütüğündeki tescilli parsel sınırlarının LİHKAB mühendislerince araziye kazıklarla çakılması işlemidir. İyi haftalar!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Doğru Yeri Satın Alın",
+            fridayBody: "Arsa veya tarla alırken gösterilen yer ile tapudaki koordinatların uyumu aplikasyonla kesinleşir. Güvenli hafta sonları dileriz!"
+        ),
+        TapuDictionaryMessage(
+            term: "Geçit Hakkı (İrtifak)",
+            tuesdayHeader: "📖 Haftanın Tapu Terimi: Geçit Hakkı",
+            tuesdayBody: "Genel yola çıkışı bulunmayan bir taşınmaz malikinin komşu parsel üzerinden yol hakkı talep etmesidir. Başarılı bir hafta dileriz!",
+            fridayHeader: "🏡 İyi Hafta Sonları & Tapu Bilgisi: Yolu Olmayan Araziler",
+            fridayBody: "Yola cephesi olmayan parsellerde geçit hakkı tapu kütüğüne tescil edilmeden inşaat ruhsatı alınamaz. Huzurlu hafta sonları!"
         )
     ]
 
     private func scheduleTapuDictionaryWeeklyNotifications(center: UNUserNotificationCenter) {
-        // Salı Günü Sabah 10:00 (Weekday: 3, Hour: 10, Minute: 0)
-        // Cuma Günü Sabah 10:00 (Weekday: 6, Hour: 10, Minute: 0)
+        // Eski statik tekrarlayan bildirimleri temizle
+        center.removePendingNotificationRequests(withIdentifiers: ["lokus_dict_tuesday", "lokus_dict_friday"])
 
-        // İlk terim referansı ile tekrarlayan trigger
-        if let first = dictionaryBank.first {
-            // Salı
-            var tuesdayComps = DateComponents()
+        let calendar = Calendar.current
+        let now = Date()
+
+        // Önümüzdeki 20 hafta için dinamik Salı ve Cuma döngüsü
+        for weekOffset in 0..<20 {
+            guard let targetWeekDate = calendar.date(byAdding: .weekOfYear, value: weekOffset, to: now) else { continue }
+            let weekNumber = calendar.component(.weekOfYear, from: targetWeekDate)
+            let item = dictionaryBank[abs(weekNumber) % dictionaryBank.count]
+
+            // Salı Günü Sabah 10:00 (Weekday: 3, Hour: 10, Minute: 0)
+            var tuesdayComps = calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: targetWeekDate)
             tuesdayComps.weekday = 3
             tuesdayComps.hour = 10
             tuesdayComps.minute = 0
 
-            let tuesdayContent = UNMutableNotificationContent()
-            tuesdayContent.title = first.tuesdayHeader
-            tuesdayContent.body = first.tuesdayBody
-            tuesdayContent.sound = .default
-            tuesdayContent.userInfo = ["type": "dictionary", "term": first.term, "day": "tuesday"]
+            if let tuesdayDate = calendar.date(from: tuesdayComps), tuesdayDate > now {
+                let tuesdayContent = UNMutableNotificationContent()
+                tuesdayContent.title = item.tuesdayHeader
+                tuesdayContent.body = item.tuesdayBody
+                tuesdayContent.sound = .default
+                tuesdayContent.userInfo = ["type": "dictionary", "term": item.term, "day": "tuesday", "week": weekNumber]
 
-            let tuesdayTrigger = UNCalendarNotificationTrigger(dateMatching: tuesdayComps, repeats: true)
-            let tuesdayRequest = UNNotificationRequest(
-                identifier: "lokus_dict_tuesday",
-                content: tuesdayContent,
-                trigger: tuesdayTrigger
-            )
-            center.add(tuesdayRequest)
+                let triggerComps = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: tuesdayDate)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComps, repeats: false)
+                let reqId = "lokus_dict_w\(weekNumber)_tue"
+                let request = UNNotificationRequest(identifier: reqId, content: tuesdayContent, trigger: trigger)
+                center.add(request)
+            }
 
-            // Cuma
-            var fridayComps = DateComponents()
+            // Cuma Günü Sabah 10:00 (Weekday: 6, Hour: 10, Minute: 0)
+            var fridayComps = calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: targetWeekDate)
             fridayComps.weekday = 6
             fridayComps.hour = 10
             fridayComps.minute = 0
 
-            let fridayContent = UNMutableNotificationContent()
-            fridayContent.title = first.fridayHeader
-            fridayContent.body = first.fridayBody
-            fridayContent.sound = .default
-            fridayContent.userInfo = ["type": "dictionary", "term": first.term, "day": "friday"]
+            if let fridayDate = calendar.date(from: fridayComps), fridayDate > now {
+                let fridayContent = UNMutableNotificationContent()
+                fridayContent.title = item.fridayHeader
+                fridayContent.body = item.fridayBody
+                fridayContent.sound = .default
+                fridayContent.userInfo = ["type": "dictionary", "term": item.term, "day": "friday", "week": weekNumber]
 
-            let fridayTrigger = UNCalendarNotificationTrigger(dateMatching: fridayComps, repeats: true)
-            let fridayRequest = UNNotificationRequest(
-                identifier: "lokus_dict_friday",
-                content: fridayContent,
-                trigger: fridayTrigger
-            )
-            center.add(fridayRequest)
+                let triggerComps = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fridayDate)
+                let trigger = UNCalendarNotificationTrigger(dateMatching: triggerComps, repeats: false)
+                let reqId = "lokus_dict_w\(weekNumber)_fri"
+                let request = UNNotificationRequest(identifier: reqId, content: fridayContent, trigger: trigger)
+                center.add(request)
+            }
         }
     }
 }

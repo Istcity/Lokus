@@ -79,6 +79,11 @@ final class RecentLocationsStore: ObservableObject {
         persist()
     }
 
+    func clearAll() {
+        locations = []
+        persist()
+    }
+
     private func isDuplicate(
         _ existing: RecentAnalyzedLocation,
         name: String,
