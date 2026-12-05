@@ -12,6 +12,7 @@ struct TCMBPriceChart: View {
     var infoText: String = "TCMB konut birim fiyat endeksinden türetilen yaklaşık m² fiyat serisidir. İlçe çarpanı uygulanabilir. Resmi ekspertiz yerine geçmez."
 
     private let monthCount = 60 // son 5 yıl
+    @State private var selectedPeriod: String?
 
     private var points: [TCMBTimeSeriesPoint] {
         TCMBTimeSeriesStore.districtIndexedSeries(
@@ -19,6 +20,11 @@ struct TCMBPriceChart: View {
             districtMultiplier: districtMultiplier,
             months: monthCount
         )
+    }
+
+    private var selectedPoint: TCMBTimeSeriesPoint? {
+        guard let selectedPeriod else { return nil }
+        return points.first { $0.period == selectedPeriod }
     }
 
     /// Eksen etiketleri: yalnızca yıl (çakışmayı önler).
@@ -36,7 +42,18 @@ struct TCMBPriceChart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            InfoTitle(title: title, info: infoText, font: .caption.bold())
+            HStack {
+                InfoTitle(title: title, info: infoText, font: .caption.bold())
+                Spacer()
+                if let selected = selectedPoint {
+                    Text("\(selected.period): \(Int(selected.housePricePerM2).formatted()) ₺/m²")
+                        .font(.caption2.bold())
+                        .foregroundStyle(Color("AccentOrange"))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color("AccentOrange").opacity(0.12), in: Capsule())
+                }
+            }
 
             if points.count >= 3 {
                 Chart(points) { point in
@@ -50,8 +67,21 @@ struct TCMBPriceChart: View {
                         y: .value("₺/m²", point.housePricePerM2)
                     )
                     .foregroundStyle(Color("AccentOrange").opacity(0.12))
+
+                    if let selected = selectedPoint, selected.period == point.period {
+                        RuleMark(x: .value("Seçili", selected.period))
+                            .foregroundStyle(Color("AccentOrange").opacity(0.5))
+                            .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                        PointMark(
+                            x: .value("Seçili", selected.period),
+                            y: .value("₺/m²", selected.housePricePerM2)
+                        )
+                        .foregroundStyle(Color("AccentOrange"))
+                        .symbolSize(40)
+                    }
                 }
                 .frame(height: 140)
+                .chartXSelection(value: $selectedPeriod)
                 .chartXAxis {
                     AxisMarks(values: yearTickPeriods) { value in
                         AxisGridLine()
@@ -59,6 +89,17 @@ struct TCMBPriceChart: View {
                         if let period = value.as(String.self) {
                             AxisValueLabel {
                                 Text(String(period.prefix(4)))
+                                    .font(.caption2)
+                            }
+                        }
+                    }
+                }
+                .chartYAxis {
+                    AxisMarks(position: .trailing) { value in
+                        AxisGridLine()
+                        if let amount = value.as(Double.self) {
+                            AxisValueLabel {
+                                Text(Self.compactTRY(amount))
                                     .font(.caption2)
                             }
                         }
@@ -79,5 +120,15 @@ struct TCMBPriceChart: View {
                     .foregroundStyle(.secondary)
             }
         }
+    }
+
+    private static func compactTRY(_ value: Double) -> String {
+        if value >= 1_000_000 {
+            return String(format: "%.1f Mn", value / 1_000_000)
+        }
+        if value >= 1_000 {
+            return "\(Int((value / 1_000).rounded())) B"
+        }
+        return "\(Int(value))"
     }
 }

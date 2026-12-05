@@ -43,11 +43,11 @@ enum DeepLinkHandler {
             case "tapu", "hukuk", "glossary":
                 AppRouter.shared.openTapuGlossary()
             case "piyasa", "market":
-                AppRouter.shared.selectedTab = .market
+                AppRouter.shared.openMarket()
             case "karsilastir", "karşılaştır", "compare":
                 AppRouter.shared.openCompare()
             case "belgeler", "documents":
-                AppRouter.shared.selectedTab = .documents
+                AppRouter.shared.openDocuments()
             case "profil", "profile":
                 AppRouter.shared.selectedTab = .profile
             default:
@@ -63,9 +63,7 @@ enum DeepLinkHandler {
         switch tab {
         case .explore: host = "kesfet"
         case .roi: host = "fizibilite"
-        case .market: host = "piyasa"
         case .compare: host = "karsilastir"
-        case .documents: host = "belgeler"
         case .profile: host = "profil"
         }
         var components = URLComponents()

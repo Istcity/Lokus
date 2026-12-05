@@ -155,3 +155,30 @@ struct PrivacyLegalProfileView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+
+/// Çok kaynaklı veri teyit rozeti.
+struct VerifiedDataBadge: View {
+    let metric: VerifiedMetric
+    var compact: Bool = false
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: metric.isVerified ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
+                .foregroundStyle(metric.isVerified ? Color("SuccessGreen") : Color("WarningAmber"))
+                .font(compact ? .caption2 : .caption)
+            if !compact {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(metric.domain.title)
+                        .font(.caption.bold())
+                    Text(metric.badgeText)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                Text(metric.badgeText)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}

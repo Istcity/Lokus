@@ -19,14 +19,7 @@ enum ParcelPricingService {
 
     static func parseAreaM2(tkgm: TKGMParcelResult?, geoParcel: GeoParcelInfo?) -> Double? {
         if let area = geoParcel?.yuzolcum, area > 0 { return area }
-        if let raw = tkgm?.alan {
-            let normalized = raw
-                .replacingOccurrences(of: ".", with: "")
-                .replacingOccurrences(of: ",", with: ".")
-                .filter { "0123456789.".contains($0) }
-            if let value = Double(normalized), value > 0 { return value }
-        }
-        return nil
+        return PropertyMapper.parseArea(tkgm?.alan)
     }
 
     static func valuation(
@@ -39,12 +32,21 @@ enum ParcelPricingService {
         let buildable = ROIFormulas.buildableArea(landM2: landAreaM2, kaks: kaks)
         let landValue = round((landAreaM2 * landPricePerM2) / 500) * 500
         let buildableValue = round((buildable * housePricePerM2) / 500) * 500
+        // Çifte sayımı önle: geliştirme hasılatı (buildableValue) zaten arsa + inşaatı içerir.
+        // İmarlı parselde ham arsa değeri ile %45 kat karşılığı arsa payının dengeli ortalaması alınır.
+        let indicativeParcelValue: Double
+        if buildable > 0, buildableValue > 0 {
+            let residualLandShare = buildableValue * 0.45
+            indicativeParcelValue = round(((landValue + residualLandShare) / 2.0) / 500) * 500
+        } else {
+            indicativeParcelValue = landValue
+        }
         return ParcelValuation(
             landAreaM2: landAreaM2,
             buildableAreaM2: buildable,
             landValue: landValue,
             buildableValue: buildableValue,
-            totalIndicativeValue: landValue + buildableValue,
+            totalIndicativeValue: indicativeParcelValue,
             housePricePerM2: housePricePerM2,
             landPricePerM2: landPricePerM2,
             kaks: kaks,

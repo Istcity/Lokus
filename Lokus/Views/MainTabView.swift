@@ -3,54 +3,45 @@
 
 import SwiftUI
 
-/// Ana sekme navigasyonu — 6 sekme her zaman görünür (Daha Fazla yok).
+/// Ana sekme navigasyonu — 4 native sekme (sekme state'i ve navigasyon yığını korunur).
 struct MainTabView: View {
     @ObservedObject private var router = AppRouter.shared
 
     var body: some View {
-        VStack(spacing: 0) {
-            ZStack {
-                MapRadarView()
-                    .accessibilityIdentifier("screen.explore")
-                    .opacity(router.selectedTab == .explore ? 1 : 0)
-                    .allowsHitTesting(router.selectedTab == .explore)
-
-                if router.selectedTab == .market {
-                    NavigationStack {
-                        MarketOverviewView { province in
-                            if let coordinate = ProvinceMapFocus.defaultCoordinate(for: province) {
-                                AppRouter.shared.openExplore(at: coordinate)
-                            }
-                        } onSelectSample: { coordinate in
-                            AppRouter.shared.openExplore(at: coordinate)
-                        }
-                    }
-                    .accessibilityIdentifier("screen.market")
-                } else if router.selectedTab == .compare {
-                    NavigationStack {
-                        CompareHubView()
-                    }
-                    .accessibilityIdentifier("screen.compare")
-                } else if router.selectedTab == .roi {
-                    NavigationStack {
-                        ROIAnalysisView()
-                    }
-                    .accessibilityIdentifier("screen.roi")
-                } else if router.selectedTab == .documents {
-                    NavigationStack {
-                        DocumentBuilderView()
-                    }
-                    .accessibilityIdentifier("screen.documents")
-                } else if router.selectedTab == .profile {
-                    NavigationStack {
-                        ProfileView()
-                    }
-                    .accessibilityIdentifier("screen.profile")
+        TabView(selection: $router.selectedTab) {
+            MapRadarView()
+                .accessibilityIdentifier("screen.explore")
+                .tabItem {
+                    Label("Keşfet", systemImage: "map.fill")
                 }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .tag(AppTab.explore)
 
-            LokusTabBar(selection: $router.selectedTab)
+            NavigationStack {
+                CompareHubView()
+            }
+            .accessibilityIdentifier("screen.compare")
+            .tabItem {
+                Label("Karşılaştır", systemImage: "arrow.left.arrow.right")
+            }
+            .tag(AppTab.compare)
+
+            NavigationStack {
+                ROIAnalysisView()
+            }
+            .accessibilityIdentifier("screen.roi")
+            .tabItem {
+                Label("Fizibilite", systemImage: "chart.line.uptrend.xyaxis")
+            }
+            .tag(AppTab.roi)
+
+            NavigationStack {
+                ProfileView()
+            }
+            .accessibilityIdentifier("screen.profile")
+            .tabItem {
+                Label("Profil", systemImage: "person.circle")
+            }
+            .tag(AppTab.profile)
         }
         .tint(Color("AccentOrange"))
     }

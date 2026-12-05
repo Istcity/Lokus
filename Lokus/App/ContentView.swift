@@ -21,6 +21,11 @@ struct ContentView: View {
             }
         }
         .task {
+            // Büyük JSON referans indekslerini Main Thread'i kilitlemeden arka planda ısıt.
+            SettlementReferenceStore.preloadReferenceIndex()
+            SettlementReferenceStore.preloadSearchIndex()
+            PublicFacilityReferenceStore.preload()
+
             bootstrapSDKs()
             consumeHandoff()
             InterstitialTapTracker.installIfNeeded()
@@ -52,6 +57,32 @@ struct ContentView: View {
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button("Kapat") { router.showTapuGlossary = false }
+                        }
+                    }
+            }
+        }
+        .sheet(isPresented: $router.showMarketOverview) {
+            NavigationStack {
+                MarketOverviewView { province in
+                    if let coordinate = ProvinceMapFocus.defaultCoordinate(for: province) {
+                        AppRouter.shared.openExplore(at: coordinate)
+                    }
+                } onSelectSample: { coordinate in
+                    AppRouter.shared.openExplore(at: coordinate)
+                }
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Kapat") { router.showMarketOverview = false }
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $router.showDocuments) {
+            NavigationStack {
+                DocumentBuilderView()
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Kapat") { router.showDocuments = false }
                         }
                     }
             }

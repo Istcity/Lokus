@@ -55,7 +55,7 @@ struct DocumentBuilderView: View {
                 Button("Reklam İzle") {
                     Task {
                         if await PremiumFeatureGate.unlockExportWithRewardedAd() {
-                            // erişim açıldı — kullanıcı tekrar PDF’e basabilir
+                            createPDF()
                         }
                     }
                 }

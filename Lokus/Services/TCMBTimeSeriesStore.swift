@@ -66,6 +66,13 @@ enum TCMBTimeSeriesStore {
         }
     }
 
+    private static let yearMonthFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM"
+        return f
+    }()
+
     private static func syntheticSeries(
         currentPrice: Double,
         months: Int,
@@ -73,8 +80,7 @@ enum TCMBTimeSeriesStore {
     ) -> [TCMBTimeSeriesPoint] {
         let monthlyGrowth = pow(1 + annualGrowthPercent / 100, 1.0 / 12.0) - 1
         var points: [TCMBTimeSeriesPoint] = []
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM"
+        let formatter = Self.yearMonthFormatter
         let calendar = Calendar.current
         for offset in stride(from: months - 1, through: 0, by: -1) {
             guard let date = calendar.date(byAdding: .month, value: -offset, to: Date()) else { continue }

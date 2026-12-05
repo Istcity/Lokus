@@ -18,10 +18,10 @@ struct ParcelPricingCard: View {
                 metric("İnşaat alanı", value: "\(Int(valuation.buildableAreaM2).formatted()) m²")
             }
             HStack {
-                metric("Arsa değeri", value: "\(Int(valuation.landValue).formatted()) ₺")
-                metric("Yapı değeri", value: "\(Int(valuation.buildableValue).formatted()) ₺")
+                metric("Ham arsa değeri", value: "\(Int(valuation.landValue).formatted()) ₺")
+                metric("Tahmini proje hasılatı", value: "\(Int(valuation.buildableValue).formatted()) ₺")
             }
-            Text("Gösterge toplam: \(Int(valuation.totalIndicativeValue).formatted()) ₺")
+            Text("Gösterge parsel değeri: \(Int(valuation.totalIndicativeValue).formatted()) ₺")
                 .font(.footnote.bold())
             Text("KAKS \(valuation.kaks, format: .number.precision(.fractionLength(2))) × \(Int(valuation.housePricePerM2).formatted()) ₺/m²")
                 .font(.caption2)

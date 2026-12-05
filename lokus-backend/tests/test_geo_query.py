@@ -22,7 +22,8 @@ async def test_kadikoy_returns_parcel_and_zoning():
 async def test_sea_returns_null_parcel():
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
-        response = await client.get("/api/query", params={"lat": 40.80, "lng": 29.10})
+        # Marmara Denizi Moda/Kadıköy açıkları (_is_sea poligonu)
+        response = await client.get("/api/query", params={"lat": 40.95, "lng": 29.00})
     assert response.status_code == 200
     assert response.json()["parcel"] is None
 
@@ -42,3 +43,11 @@ async def test_health():
         response = await client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+@pytest.mark.asyncio
+async def test_admin_etl_requires_auth():
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.post("/admin/etl/run")
+    assert response.status_code in (401, 503)

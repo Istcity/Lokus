@@ -53,6 +53,7 @@ struct ProfileView: View {
             Section("Bildirimler & Anlık İletişim") {
                 LabeledContent("Otomatik Bildirimler", value: "Salı & Cuma 10:00")
                 LabeledContent("Milli & Dini Bayramlar", value: "Daimi Aktif (2026–2030)")
+                #if DEBUG
                 if let token = UserDefaults.standard.string(forKey: "lokus_apns_device_token") {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Anlık Bildirim (APNs) Cihaz Anahtarı")
@@ -73,6 +74,9 @@ struct ProfileView: View {
                 } else {
                     LabeledContent("Anlık Bildirim (APNs)", value: "İzin Verildiğinde Aktif")
                 }
+                #else
+                LabeledContent("Anlık Bildirim (APNs)", value: "İzin Verildiğinde Aktif")
+                #endif
             }
 
             Section("Apple Hesabı") {
@@ -113,6 +117,7 @@ struct ProfileView: View {
             }
 
             Section("Abonelik") {
+                #if DEBUG
                 if PremiumAccess.bypassEnabled {
                     Label("Test modu — tüm özellikler açık", systemImage: "checkmark.seal.fill")
                         .foregroundStyle(Color("SuccessGreen"))
@@ -128,6 +133,7 @@ struct ProfileView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                #endif
 
                 HStack {
                     Text("Durum")
@@ -206,6 +212,7 @@ struct ProfileView: View {
                 }
             }
 
+            #if DEBUG
             Section("Davet Kodu") {
                 NavigationLink {
                     InviteCodeView()
@@ -216,6 +223,7 @@ struct ProfileView: View {
                     )
                 }
             }
+            #endif
 
 
             Section("Veri Senkronizasyonu") {
@@ -229,9 +237,11 @@ struct ProfileView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                #if DEBUG
                 if let version = verifiedStore.manifestVersion {
                     LabeledContent("Manifest sürümü", value: version)
                 }
+                #endif
 
                 Button {
                     manualSync()
@@ -252,6 +262,7 @@ struct ProfileView: View {
                     Label("Detaylı Senkron Durumu", systemImage: "info.circle")
                 }
 
+                #if DEBUG
                 ForEach(verifiedStore.fileStatuses()) { file in
                     HStack {
                         Label(file.title, systemImage: file.statusIcon)
@@ -262,6 +273,7 @@ struct ProfileView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+                #endif
             }
 
             Section("Veri ve Teyit") {
@@ -284,7 +296,25 @@ struct ProfileView: View {
                 }
             }
 
-            Section("Veriler") {
+            Section("Araçlar & Rehberler") {
+                NavigationLink {
+                    MarketOverviewView { province in
+                        if let coordinate = ProvinceMapFocus.defaultCoordinate(for: province) {
+                            AppRouter.shared.openExplore(at: coordinate)
+                        }
+                    } onSelectSample: { coordinate in
+                        AppRouter.shared.openExplore(at: coordinate)
+                    }
+                } label: {
+                    Label("Piyasa Panoraması", systemImage: "chart.bar.doc.horizontal")
+                }
+
+                NavigationLink {
+                    DocumentBuilderView()
+                } label: {
+                    Label("Belge & Sözleşme Şablonları", systemImage: "doc.badge.plus")
+                }
+
                 NavigationLink {
                     TapuAssistantView()
                 } label: {
@@ -349,11 +379,13 @@ struct ProfileView: View {
                 Text("Harita analizi, piyasa panoraması, fizibilite, sözlük ve belge önizleme ücretsizdir. Premium yalnızca PDF dışa aktarma ve reklamsız kullanım içindir.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                #if DEBUG
                 LabeledContent("Reklam durumu") {
                     Text(adStatusLabel)
                         .foregroundStyle(.secondary)
                 }
                 .font(.footnote)
+                #endif
             }
         }
         .navigationTitle("")

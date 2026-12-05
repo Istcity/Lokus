@@ -81,6 +81,7 @@ struct InteractiveCoachTourOverlay: View {
                 .safeAreaPadding(.bottom, 24)
             }
         }
+        .environment(\.colorScheme, .dark)
         .transition(.opacity)
     }
 

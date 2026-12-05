@@ -46,17 +46,12 @@ extension PriceEstimate {
         return round(((spread / housePricePerM2) * 100.0) * 10.0) / 10.0
     }
 
-    /// Tahmini brüt yıllık kira getirisi (fiyat seviyesine göre kalibre edilmiş amortisman)
+    /// Tahmini brüt yıllık kira getirisi — fiyat seviyesine göre yumuşak sürekli eğri (%4.5 – %7.5).
     var estimatedGrossRentalYieldPercent: Double {
-        if housePricePerM2 > 120_000 {
-            return 4.8
-        } else if housePricePerM2 > 70_000 {
-            return 5.6
-        } else if housePricePerM2 > 40_000 {
-            return 6.4
-        } else {
-            return 7.2
-        }
+        let clampedPrice = min(max(housePricePerM2, 20_000), 180_000)
+        let ratio = (clampedPrice - 20_000) / (180_000 - 20_000)
+        let yield = 7.4 - ratio * 2.8
+        return round(yield * 10.0) / 10.0
     }
 
     /// Tahmini kira amortisman süresi (yıl)
@@ -154,13 +149,18 @@ enum PriceEngine {
         let weightedHouse = weightedMedian(sources.map { ($0.valuePerM2, $0.weight) })
         var house = weightedHouse * userFactor
 
-        if rayic?.isNeighborhoodScope != true {
+        let hasMarketPremiumSource = sources.contains { $0.id == "market-premium" }
+        let hasSettlementComparablesSource = sources.contains { $0.id == "settlement-comparables" }
+        if rayic?.isNeighborhoodScope != true && !hasMarketPremiumSource && !hasSettlementComparablesSource {
             house *= settlementAdjustment(
                 settlementName: settlementName,
                 population: population,
                 isNeighborhood: isSettlementNeighborhood,
                 district: district
             )
+        } else if !isSettlementNeighborhood {
+            // Kırsal köy indirimi, yerel emsal yoksa kentsel ilçe ortalamasını aşağı çeker.
+            house *= 0.48
         }
 
         if localizedSamples > 1, let coordinate {
@@ -224,8 +224,12 @@ enum PriceEngine {
         land = round(land / 500) * 500
 
         let spread = spreadFor(sources: sources, estimate: house)
-        let confidence = confidenceLevel(sources: sources, spread: spread)
-        let lowFloor = marketFloor > 0 ? marketFloor : max(tcmbFloor ?? 0, 5_000)
+        let confidence = confidenceLevel(sources: sources, spread: spread, estimate: house)
+        // Alt bant asla hesaplanan tahmini (`house`) aşamaz (kırsal/uygun ilçelerde min > max hatasını önle).
+        let lowFloor = marketFloor > 0 ? min(marketFloor, house) : 5_000
+        let rawLow = round((house - spread) / 500) * 500
+        let safeLow = min(max(rawLow, lowFloor), house)
+        let safeHigh = max(round((house + spread) / 500) * 500, house)
 
         var note = methodologyNote(
             for: province,
@@ -248,8 +252,8 @@ enum PriceEngine {
         return PriceEstimate(
             housePricePerM2: house,
             landPricePerM2: land,
-            lowHousePricePerM2: max(round((house - spread) / 500) * 500, lowFloor),
-            highHousePricePerM2: round((house + spread) / 500) * 500,
+            lowHousePricePerM2: safeLow,
+            highHousePricePerM2: safeHigh,
             confidence: confidence,
             sources: sources,
             methodologyNote: note,
@@ -626,18 +630,18 @@ enum PriceEngine {
             else if population < 1_000 { factor -= 0.12 }
         }
         
-        // Kırsal köy / dış çeper ayrımı:
+        // Kırsal köy / dış çeper ayrımı (kentsel mahalle zaten ilçe bazında temsil edildiği için 1.0 tutulur):
         if !isNeighborhood {
-            factor *= 0.42 // Kırsal köy, ilçe merkezinin ~%42'si seviyesine iner
-        } else {
-            factor *= 1.15 // Kentsel mahalle katsayısı
+            factor *= 0.45 // Kırsal köy, ilçe merkezinin ~%45'i seviyesine iner
         }
 
         if let premium = premiumNeighborhoodFactor(settlementName: settlementName, district: district) {
-            factor *= premium
+            // İlçe çarpanı zaten uygulandığı için mahalle içi göreli fark yumuşatılarak eklenir (çifte şişirmeyi önler).
+            let dampedBoost = 1.0 + (premium - 1.0) * 0.45
+            factor *= dampedBoost
         }
 
-        return min(max(factor, 0.28), 3.40)
+        return min(max(factor, 0.30), 1.85)
     }
 
     private static func premiumNeighborhoodFactor(settlementName: String, district: DistrictIndex) -> Double? {
@@ -704,14 +708,14 @@ enum PriceEngine {
         return max((maxV - minV) / 2, estimate * 0.08)
     }
 
-    private static func confidenceLevel(sources: [PriceReferenceSource], spread: Double) -> PriceConfidence {
+    private static func confidenceLevel(sources: [PriceReferenceSource], spread: Double, estimate: Double) -> PriceConfidence {
         let hasTCMB = sources.contains { $0.id == "tcmb" && $0.isOfficial }
         let hasProfile = sources.contains { $0.id == "district-tier" }
         let hasRayic = sources.contains { $0.id == "municipal-rayic" }
         let hasComparables = sources.contains { $0.id == "settlement-comparables" }
         let hasMarket = sources.contains { $0.id == "market-premium" }
         let officialCount = sources.filter(\.isOfficial).count
-        let ratio = spread / max(sources.first?.valuePerM2 ?? 1, 1)
+        let ratio = spread / max(estimate, 1)
         if hasMarket && hasTCMB && ratio < 0.32 { return .high }
         if hasComparables && hasTCMB && ratio < 0.26 { return .high }
         if hasTCMB && hasProfile && hasRayic && ratio < 0.24 { return .high }

@@ -10,12 +10,13 @@ enum DistrictPricePremium {
         let tcmb = TCMBReferenceStore.resolvedPrice(forPlate: province.plateNumber)?.housePricePerM2
             ?? PriceCalibrationStore.provincePrice(from: province.avgHousePrice, plateNumber: province.plateNumber)
 
-        if let named = namedDistrictMultiplier(districtName: district.name, provinceName: province.name) {
-            return named
-        }
-
+        // Önce uzaktan güncellenebilen piyasa prestij referansı, yoksa yerel isim/çapa çarpanları.
         if let market = MarketPremiumStore.districtMultiplier(districtId: district.apiId, tcmbHousePerM2: tcmb) {
             return clamp(market)
+        }
+
+        if let named = namedDistrictMultiplier(districtName: district.name, provinceName: province.name) {
+            return named
         }
 
         if let anchorMultiplier = PriceEngine.anchorMultiplier(forDistrictId: district.apiId) {

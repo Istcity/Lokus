@@ -20,13 +20,14 @@ struct NumberTickerView: View {
         Text("\(prefix)\(displayValue.formatted(.number.precision(.fractionLength(0))))\(suffix)")
             .font(.title.bold())
             .foregroundStyle(Color("AccentOrange"))
+            .contentTransition(.numericText(value: displayValue))
+            .monospacedDigit()
             .onAppear {
                 withAnimation(.easeOut(duration: duration)) {
                     displayValue = targetValue
                 }
             }
             .onChange(of: targetValue) { _, newValue in
-                displayValue = 0
                 withAnimation(.easeOut(duration: duration)) {
                     displayValue = newValue
                 }

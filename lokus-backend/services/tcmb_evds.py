@@ -238,16 +238,26 @@ PROVINCE_CENTROIDS: dict[int, tuple[float, float]] = {
 }
 
 
+_kfe_cache: dict[str, Any] = {"timestamp": 0.0, "data": None}
+
+
 async def get_national_kfe() -> dict[str, Any] | None:
+    now = time.monotonic()
+    if _kfe_cache["data"] is not None and (now - _kfe_cache["timestamp"]) < CACHE_TTL_SECONDS:
+        return _kfe_cache["data"]
+
     rows = await _fetch_datagroup(KFE_GROUP, months_back=6)
     if not rows:
-        return None
+        return _kfe_cache["data"]
     value, period = _latest_value(rows, "TP_KFE_TR")
     if value is None:
-        return None
-    return {
+        return _kfe_cache["data"]
+    payload = {
         "indexValue": value,
         "baseYear": 2023,
         "period": period,
         "source": "TCMB EVDS — Konut Fiyat Endeksi (Türkiye)",
     }
+    _kfe_cache["timestamp"] = now
+    _kfe_cache["data"] = payload
+    return payload

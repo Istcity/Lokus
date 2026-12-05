@@ -22,9 +22,18 @@ final class RevenueCatService: ObservableObject {
     /// Davet kodu vb. lokal unlock değişince UI yenilemek için.
     @Published private(set) var accessEpoch: Int = 0
 
+    private static let cachedPremiumKey = "lokus_cached_is_premium_v1"
+    private static let cachedExpirationKey = "lokus_cached_premium_exp_v1"
     private var purchasesDelegateInstalled = false
 
-    private init() {}
+    private init() {
+        let cachedExp = UserDefaults.standard.object(forKey: Self.cachedExpirationKey) as? Date
+        let cachedPremium = UserDefaults.standard.bool(forKey: Self.cachedPremiumKey)
+        if cachedPremium, cachedExp == nil || (cachedExp ?? .distantPast) > Date() {
+            isPremium = true
+            expirationDate = cachedExp
+        }
+    }
 
     func bumpAccessEpoch() {
         accessEpoch += 1
@@ -153,6 +162,12 @@ final class RevenueCatService: ObservableObject {
         let entitlement = customerInfo.entitlements[AppConfiguration.premiumEntitlementID]
         isPremium = entitlement?.isActive == true
         expirationDate = entitlement?.expirationDate
+        UserDefaults.standard.set(isPremium, forKey: Self.cachedPremiumKey)
+        if let exp = expirationDate {
+            UserDefaults.standard.set(exp, forKey: Self.cachedExpirationKey)
+        } else {
+            UserDefaults.standard.removeObject(forKey: Self.cachedExpirationKey)
+        }
     }
 
     private func refreshCustomerInfo() async {
@@ -160,8 +175,14 @@ final class RevenueCatService: ObservableObject {
             let customerInfo = try await Purchases.shared.customerInfo()
             applyCustomerInfo(customerInfo)
         } catch {
-            isPremium = false
-            expirationDate = nil
+            // Ağ hatasında (ör. kırsal alanda çevrimdışı inceleme) mevcut abonelik durumunu koru.
+            // Süresi dolmuş önbellek varsa sıfırla.
+            if let exp = expirationDate, exp <= Date() {
+                isPremium = false
+                expirationDate = nil
+                UserDefaults.standard.set(false, forKey: Self.cachedPremiumKey)
+                UserDefaults.standard.removeObject(forKey: Self.cachedExpirationKey)
+            }
         }
     }
 

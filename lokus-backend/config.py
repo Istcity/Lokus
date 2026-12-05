@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     app_name: str = "Lokus Geo API"
     app_version: str = "1.0.0"
     tcmb_evds_api_key: str = ""
+    admin_api_key: str = ""
 
 
 settings = Settings()

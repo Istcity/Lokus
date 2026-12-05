@@ -51,7 +51,8 @@ struct CompareScoreRadarView: View {
     }
 
     private func radarGrid(size: CGFloat) -> some View {
-        let axes = max(scores.first?.components.count ?? 4, 3)
+        let components = scores.first?.components ?? []
+        let axes = max(components.count, 3)
         return ZStack {
             ForEach(1...3, id: \.self) { ring in
                 PolygonShape(sides: axes, scale: CGFloat(ring) / 3.0)
@@ -66,7 +67,21 @@ struct CompareScoreRadarView: View {
                 }
                 .stroke(Color.secondary.opacity(0.2), lineWidth: 1)
             }
+            ForEach(0..<components.count, id: \.self) { i in
+                let labelPos = point(index: i, count: axes, scale: 1.14, size: size)
+                Text(shortAxisTitle(components[i].title))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .position(labelPos)
+            }
         }
+        .frame(width: size, height: size)
+    }
+
+    private func shortAxisTitle(_ full: String) -> String {
+        let firstWord = full.split(separator: " ").first.map(String.init) ?? full
+        return firstWord.count > 11 ? String(firstWord.prefix(10)) + "…" : firstWord
     }
 
     private func radarPolygon(

@@ -12,6 +12,8 @@ enum LocalGeoLayerLoader {
         .parcels: "kadikoy_parcels",
         .infrastructure: "kadikoy_infrastructure",
     ]
+    private static var parsedCache: [MapOverlayType: [GeoLayerFeature]] = [:]
+    private static let cacheLock = NSLock()
 
     static func fetchLayers(
         region: MKCoordinateRegion,
@@ -21,17 +23,34 @@ enum LocalGeoLayerLoader {
         var all: [GeoLayerFeature] = []
 
         for layer in active where layer != .faultLines && layer != .highVoltageLines && layer != .waterBasins && layer != .rentalYield {
-            guard let fileName = fileNames[layer],
-                  let url = Bundle.main.url(forResource: fileName, withExtension: "geojson", subdirectory: "GeoLayers")
-                    ?? Bundle.main.url(forResource: fileName, withExtension: "geojson"),
-                  let data = try? Data(contentsOf: url) else { continue }
-
-            let parsed = GeoLayerParser.parse(data: data, layer: layer)
+            let parsed = features(for: layer)
             all.append(contentsOf: parsed.filter { feature in
                 intersects(feature: feature, bbox: bbox)
             })
         }
         return all
+    }
+
+    private static func features(for layer: MapOverlayType) -> [GeoLayerFeature] {
+        cacheLock.lock()
+        if let cached = parsedCache[layer] {
+            cacheLock.unlock()
+            return cached
+        }
+        cacheLock.unlock()
+
+        guard let fileName = fileNames[layer],
+              let url = Bundle.main.url(forResource: fileName, withExtension: "geojson", subdirectory: "GeoLayers")
+                ?? Bundle.main.url(forResource: fileName, withExtension: "geojson"),
+              let data = try? Data(contentsOf: url) else {
+            return []
+        }
+
+        let parsed = GeoLayerParser.parse(data: data, layer: layer)
+        cacheLock.lock()
+        parsedCache[layer] = parsed
+        cacheLock.unlock()
+        return parsed
     }
 
     private static func bbox(for region: MKCoordinateRegion) -> (minLat: Double, maxLat: Double, minLng: Double, maxLng: Double) {

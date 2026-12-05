@@ -140,13 +140,21 @@ final class TCMBReferenceStore: ObservableObject {
         persist()
     }
 
+    private static let evdsDateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "dd-MM-yyyy"
+        return f
+    }()
+
+    private static let isoDateFormatter = ISO8601DateFormatter()
+
     private func refreshBulkFromEVDS() async {
         guard let key = AppConfiguration.tcmbEVDSAPIKey else { return }
 
         let end = Date()
         let start = Calendar.current.date(byAdding: .month, value: -18, to: end) ?? end
-        let fmt = DateFormatter()
-        fmt.dateFormat = "dd-MM-yyyy"
+        let fmt = Self.evdsDateFormatter
         let path = "datagroup=bie_birimfiyat&startDate=\(fmt.string(from: start))&endDate=\(fmt.string(from: end))&type=json"
         guard let url = URL(string: "https://evds3.tcmb.gov.tr/igmevdsms-dis/\(path)") else { return }
 
@@ -210,8 +218,7 @@ final class TCMBReferenceStore: ObservableObject {
 
         let end = Date()
         let start = Calendar.current.date(byAdding: .month, value: -18, to: end) ?? end
-        let fmt = DateFormatter()
-        fmt.dateFormat = "dd-MM-yyyy"
+        let fmt = Self.evdsDateFormatter
         let field = "TP_BIRIMFIYAT_\(suffix)"
         let path = "datagroup=bie_birimfiyat&startDate=\(fmt.string(from: start))&endDate=\(fmt.string(from: end))&type=json"
         guard let url = URL(string: "https://evds3.tcmb.gov.tr/igmevdsms-dis/\(path)") else { return nil }
@@ -338,7 +345,7 @@ final class TCMBReferenceStore: ObservableObject {
         let provinces: [String: BundledTCMBEntry]
 
         var parsedDate: Date {
-            ISO8601DateFormatter().date(from: lastUpdated) ?? Date.distantPast
+            TCMBReferenceStore.isoDateFormatter.date(from: lastUpdated) ?? Date.distantPast
         }
     }
 

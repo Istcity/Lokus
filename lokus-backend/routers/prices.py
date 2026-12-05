@@ -24,12 +24,18 @@ async def tcmb_status() -> dict:
 async def tcmb_province_price(plate_number: int) -> dict:
     if not tcmb_evds.is_configured():
         raise HTTPException(status_code=503, detail="TCMB EVDS API anahtarı yapılandırılmamış")
-    result = await tcmb_evds.get_province_unit_price(plate_number)
+    try:
+        result = await tcmb_evds.get_province_unit_price(plate_number)
+    except Exception:
+        raise HTTPException(status_code=502, detail="TCMB EVDS servisine erişilemedi")
     if not result:
         raise HTTPException(status_code=404, detail="Bu il için TCMB birim fiyatı bulunamadı")
-    kfe = await tcmb_evds.get_national_kfe()
-    if kfe:
-        result["kfe"] = kfe
+    try:
+        kfe = await tcmb_evds.get_national_kfe()
+        if kfe:
+            result["kfe"] = kfe
+    except Exception:
+        pass
     result["disclaimer"] = "TCMB ortanca m² fiyatı — il geneli; mahalle/ilçe farkını yansıtmaz."
     return result
 

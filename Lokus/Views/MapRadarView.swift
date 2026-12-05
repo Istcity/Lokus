@@ -29,7 +29,6 @@ struct MapRadarView: View {
                 mapContent
                     .mapStyle(resolvedMapStyle(for: viewModel.mapBaseStyle))
                     .onTapGesture { screenPoint in
-                        AdMobService.shared.recordUserInteraction()
                         dismissAddressSearch()
                         guard let coordinate = proxy.convert(screenPoint, from: .local) else { return }
                         
@@ -39,77 +38,77 @@ struct MapRadarView: View {
                         generator.impactOccurred()
                         
                         viewModel.addPin(at: coordinate)
-                        isShadowPanelExpanded = true
                         presentInfoSheet()
                     }
             }
             .ignoresSafeArea()
             .overlay(alignment: .top) {
-                // Üstte banner, hemen altında logo + [Arsa/Konut] Seçici + piyasa + sadeleştirme butonu
+                // Üstte banner, hemen altında sade [Logo + Arsa/Konut + Sade Mod] çubuğu
                 VStack(spacing: 8) {
                     AdBannerStrip(transparentBackground: true)
                     mapTopChrome
-                    if !isMinimalMode && !recentLocations.locations.isEmpty && !showInfoSheet {
+                    if isSearchFocused && !recentLocations.locations.isEmpty && !showInfoSheet {
                         recentLocationsRow
                             .transition(.move(edge: .top).combined(with: .opacity))
                     }
+                    if viewModel.isLoading {
+                        ProgressView("Konum analiz ediliyor…")
+                            .font(.caption)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(.ultraThinMaterial, in: Capsule())
+                            .transition(.opacity)
+                    } else if viewModel.isLoadingParcelBoundary {
+                        HStack(spacing: 6) {
+                            ProgressView()
+                                .controlSize(.small)
+                                .tint(Color("AccentOrange"))
+                            Text("Parsel yükleniyor…")
+                                .font(.caption2.weight(.medium))
+                                .foregroundStyle(.secondary)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .padding(.horizontal, 16)
+                        .transition(.opacity.combined(with: .scale(scale: 0.9)))
+                        .animation(.easeInOut(duration: 0.25), value: viewModel.isLoadingParcelBoundary)
+                    }
                 }
                 .safeAreaPadding(.top, 4)
-                .animation(.spring(response: 0.38, dampingFraction: 0.8), value: isMinimalMode)
-            }
-            .overlay(alignment: .top) {
-                if !isMinimalMode {
-                    topBadges
-                        .safeAreaPadding(.top, recentLocations.locations.isEmpty ? 120 : 168)
-                        .transition(.opacity)
-                }
+                .animation(.spring(response: 0.35, dampingFraction: 0.82), value: isMinimalMode)
+                .animation(.spring(response: 0.3, dampingFraction: 0.85), value: isSearchFocused)
             }
             .overlay(alignment: .bottom) {
-                mapControls
-                    .padding(.horizontal, 16)
-                    // Arama çubuğunun ve özet peek bar'ının üstünde kalır; özet açıldığında yukarı kayar.
-                    .padding(.bottom, peekBarVisible ? 148 : 80)
-                    .animation(.spring(response: 0.35, dampingFraction: 0.8), value: peekBarVisible)
-                    .opacity(isSearchFocused || addressSearch.isActive ? 0.35 : 1)
-                    .allowsHitTesting(!(isSearchFocused || addressSearch.isActive))
-                    .zIndex(1)
+                if !isMinimalMode {
+                    mapControls
+                        .padding(.horizontal, 16)
+                        // MapInfoPeekBar zaten safeAreaInset içinde olduğu için çift padding eklenmez.
+                        .padding(.bottom, (!showInfoSheet && isShadowPanelExpanded) ? 185 : 74)
+                        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isShadowPanelExpanded)
+                        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: showInfoSheet)
+                        .opacity(isSearchFocused || addressSearch.isActive ? 0.35 : 1)
+                        .allowsHitTesting(!(isSearchFocused || addressSearch.isActive))
+                        .transition(.opacity)
+                        .zIndex(1)
+                }
             }
             .overlay(alignment: .bottom) {
                 VStack(spacing: 8) {
-                    // Detay kartı aşağı alındığında veya Güneş butonuna basıldığında açılan tam enine Güneş & Gölge Çubuğu
+                    // Yalnızca Güneş butonuna basıldığında açılan Güneş & Gölge Çubuğu
                     if !showInfoSheet && isShadowPanelExpanded {
                         SolarShadowHorizontalBar(viewModel: viewModel, isVisible: $isShadowPanelExpanded)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
-                    }
-
-                    if !showInfoSheet {
+                    } else if !showInfoSheet && !isMinimalMode {
                         addressSearchBar
                     }
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, peekBarVisible ? 82 : 18)
-                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: peekBarVisible)
+                .padding(.bottom, 12)
                 .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isShadowPanelExpanded)
+                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isMinimalMode)
                 .zIndex(2)
-            }
-            .overlay(alignment: .topTrailing) {
-                if viewModel.isLoadingParcelBoundary {
-                    HStack(spacing: 6) {
-                        ProgressView()
-                            .controlSize(.small)
-                            .tint(Color("AccentOrange"))
-                        Text("Parsel yükleniyor…")
-                            .font(.caption2.weight(.medium))
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(.ultraThinMaterial, in: Capsule())
-                    .padding(.trailing, 16)
-                    .safeAreaPadding(.top, 8)
-                    .transition(.opacity.combined(with: .scale(scale: 0.9)))
-                    .animation(.easeInOut(duration: 0.25), value: viewModel.isLoadingParcelBoundary)
-                }
             }
 
             .overlay {
@@ -197,8 +196,14 @@ struct MapRadarView: View {
                     router.pendingCoordinate = nil
                     presentInfoSheet()
                     hasCompletedDiscoverTour = true
-                } else if !hasCompletedDiscoverTour {
-                    await runFirstDiscoverTour()
+                }
+            }
+            .onChange(of: hasCompletedDiscoverTour) { _, completed in
+                // Coach turu kapandıktan sonra konum takibini başlat (üst üste alert çakışmasını önle).
+                if completed && !viewModel.userOverrideActive {
+                    Task {
+                        await runFirstDiscoverTour()
+                    }
                 }
             }
             .alert("Konumunuzla başlayın", isPresented: $showLocationTourPrompt) {
@@ -262,22 +267,13 @@ struct MapRadarView: View {
 
             Spacer(minLength: 4)
 
-            Button {
-                showMarketOverview = true
-            } label: {
-                Image(systemName: "chart.bar.doc.horizontal")
-                    .font(.title3)
-                    .foregroundStyle(Color("AccentOrange"))
-                    .frame(width: controlSize, height: controlSize)
-                    .background(.ultraThinMaterial, in: Circle())
-                    .shadow(radius: 2)
-            }
-            .accessibilityLabel("Piyasa Panorama")
-
             // Ekranı sadeleştir / Odak Modu butonu
             Button {
                 withAnimation(.spring(response: 0.36, dampingFraction: 0.78)) {
                     isMinimalMode.toggle()
+                    if isMinimalMode {
+                        isShadowPanelExpanded = false
+                    }
                     let haptic = UIImpactFeedbackGenerator(style: .medium)
                     haptic.prepare()
                     haptic.impactOccurred()
@@ -359,36 +355,18 @@ struct MapRadarView: View {
 
     @ViewBuilder
     private var infoSheetContent: some View {
-        if let geo = viewModel.locationAnalysisResult, viewModel.selectedVillage != nil {
+        if let village = viewModel.selectedVillage {
             LocationAnalysisSheet(
-                data: geo,
+                data: viewModel.locationAnalysisResult,
                 category: viewModel.selectedCategory,
                 settlement: viewModel.resolvedSettlement,
                 coordinate: viewModel.lastTappedCoordinate,
                 environmentProfile: viewModel.environmentProfile,
-                village: viewModel.selectedVillage,
-                priceEstimate: viewModel.priceEstimate,
-                nearestFault: viewModel.nearestFault,
-                faultAnalysis: viewModel.faultAnalysis,
-                tkgmLookup: viewModel.tkgmParcelLookup,
-                dsiWaterReport: viewModel.dsiWaterReport,
-                highVoltageProximity: viewModel.highVoltageProximity,
-                housingFactorsReport: viewModel.housingFactorsReport,
-                onDismiss: dismissInfoSheet,
-                onRefresh: { await refreshMapSelection() },
-                showCachedBanner: viewModel.showingCachedGeoData || viewModel.showingOfflineAnalysisCache
-            )
-        } else if let village = viewModel.selectedVillage {
-            BottomSheetView(
                 village: village,
-                coordinate: viewModel.lastTappedCoordinate,
-                category: viewModel.selectedCategory,
-                settlement: viewModel.resolvedSettlement,
                 priceEstimate: viewModel.priceEstimate,
                 lokusScore: viewModel.lokusScore,
                 nearestFault: viewModel.nearestFault,
                 faultAnalysis: viewModel.faultAnalysis,
-                environmentProfile: viewModel.environmentProfile,
                 tkgmLookup: viewModel.tkgmParcelLookup,
                 dsiWaterReport: viewModel.dsiWaterReport,
                 highVoltageProximity: viewModel.highVoltageProximity,
@@ -438,11 +416,6 @@ struct MapRadarView: View {
     /// Detay kartını aşağı indirdiğinde seçimi SİLMEZ; haritada ve peek bar'da tutar.
     private func dismissInfoSheet() {
         showInfoSheet = false
-    }
-
-    private func dismissInfoSheetAndClear() {
-        showInfoSheet = false
-        viewModel.clearSelection()
     }
 
     private func refreshMapSelection() async {
@@ -1304,19 +1277,6 @@ private func resolvedMapStyle(for base: MapBaseStyle) -> MapStyle {
         .imagery(elevation: .realistic)
     case .hybrid:
         .hybrid(elevation: .realistic)
-    }
-}
-
-/// Harita pin görünümü.
-/// Harita pin görünümü — 3D hedef seçici tasarımı.
-struct PinView: View {
-    let pin: MapPin
-
-    var body: some View {
-        Target3DSelectorView(
-            title: pin.title,
-            isSelected: true
-        )
     }
 }
 

@@ -10,12 +10,12 @@
     {
       "key": "fault_lines",
       "path": "fault_lines.json",
-      "sha256": "6dbcaf0ffe90991b480eb70a90e2dcf4a97c0e69d75cc44162d29dfb53833042"
+      "sha256": "9443d45bb05e712611be91864d77aee14cc2c4bbea68e052c81e72d10ee05b4e"
     },
     {
       "key": "high_voltage_transmission",
       "path": "high_voltage_transmission.json",
-      "sha256": "b082181b40b86aaeb8dc2656b203bb2eefb5e6f2ec9f9ef57213f461da6e495c"
+      "sha256": "8ee4c6f087d2b9a8a19baaf5f3a0ae537f66c53fba8a2a7e6df8e26a2ee7af9e"
     },
     {
       "key": "province_climate",
@@ -30,7 +30,7 @@
     {
       "key": "district_price_anchors",
       "path": "district_price_anchors.json",
-      "sha256": "7f50f8375e980766cf252494e35714fbec9cf5064a12cb6313f36f553de51cc3"
+      "sha256": "3b024dfb154f25a7eb270819dff4ea60578a44681629bb0c61863cc094dce7f5"
     },
     {
       "key": "tcmb_province_prices",
@@ -63,12 +63,12 @@
     {
       "key": "regional_summary",
       "path": "regional_summary.json",
-      "sha256": "0fdc8f502d50df5d426118981183039b0a491c654d5af635d1ad746549c7da68"
+      "sha256": "bf0dbf86d9315cd2bab28609aa37c1cced2e27865eb2e020e6c5ee202934919f"
     },
     {
       "key": "administrative_index",
       "path": "administrative_index.json",
-      "sha256": "759ad45803444f9dc6974fb78fc650092130750375486c5d0de69975ee6dba4c"
+      "sha256": "61ff6a6d42ab3e5a82a43381c48a8952c743b8461aba1f803d8a72c81b12985c"
     },
     {
       "key": "settlement_reference_prices",
@@ -78,7 +78,7 @@
     {
       "key": "market_premium_locations",
       "path": "market_premium_locations.json",
-      "sha256": "b571681366038e0133bf20ae515aefcfaa95a2b473fbfc16b769f1a7c60c9937"
+      "sha256": "801d95f865bf3c9f6874d24b036bfaab4f53e23dd2cd883c10455be28321a0ab"
     },
     {
       "key": "settlement_search_index",

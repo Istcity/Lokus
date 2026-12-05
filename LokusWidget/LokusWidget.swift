@@ -104,6 +104,18 @@ struct LokusWidgetView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
+        Group {
+            if family == .systemMedium {
+                mediumLayout
+            } else {
+                smallLayout
+            }
+        }
+        .padding()
+        .containerBackground(.fill.tertiary, for: .widget)
+    }
+
+    private var smallLayout: some View {
         VStack(alignment: .leading, spacing: 6) {
             widgetBrandHeader
             if entry.hasData {
@@ -121,6 +133,7 @@ struct LokusWidgetView: View {
                     Text(entry.district)
                         .font(.caption2)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     if entry.housePrice > 0 {
@@ -134,22 +147,86 @@ struct LokusWidgetView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                if family == .systemMedium, entry.lokusScore == nil, entry.housePrice <= 0 {
-                    Text("Fiyat/skor henüz yok — uygulamada yenileyin")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
             } else {
-                Text("Favori veya son bölge yok")
-                    .font(.caption.bold())
-                Text("Keşfet’te bir konum analiz edin veya favori ekleyin")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                emptyStateText
             }
         }
-        .padding()
-        .containerBackground(.fill.tertiary, for: .widget)
+    }
+
+    private var mediumLayout: some View {
+        HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 6) {
+                widgetBrandHeader
+                if entry.hasData {
+                    HStack(spacing: 4) {
+                        Text(entry.regionName)
+                            .font(.headline)
+                            .lineLimit(1)
+                        if entry.isFavorite {
+                            Image(systemName: "star.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.orange)
+                        }
+                    }
+                    if !entry.district.isEmpty {
+                        Text(entry.district)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                    Text("Haritada aç →")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.orange)
+                } else {
+                    emptyStateText
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if entry.hasData {
+                Divider()
+                VStack(alignment: .trailing, spacing: 8) {
+                    if let score = entry.lokusScore {
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text("LOKUS SKORU")
+                                .font(.system(size: 9, weight: .semibold))
+                                .foregroundStyle(.secondary)
+                            Text("\(score)/100\(entry.lokusGrade.map { " · \($0)" } ?? "")")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.primary)
+                        }
+                    }
+                    if entry.housePrice > 0 {
+                        VStack(alignment: .trailing, spacing: 2) {
+                            Text("KONUT ORTALAMA")
+                                .font(.system(size: 9, weight: .semibold))
+                                .foregroundStyle(.secondary)
+                            Text("\(Int(entry.housePrice).formatted()) ₺/m²")
+                                .font(.subheadline.bold())
+                                .foregroundStyle(.orange)
+                        }
+                    } else if entry.lokusScore == nil {
+                        Text("Fiyat/skor için uygulamada yenileyin")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.trailing)
+                    }
+                }
+                .frame(minWidth: 115, alignment: .trailing)
+            }
+        }
+    }
+
+    private var emptyStateText: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Favori veya son bölge yok")
+                .font(.caption.bold())
+            Text("Keşfet’te bir konum analiz edin veya favori ekleyin")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     @ViewBuilder

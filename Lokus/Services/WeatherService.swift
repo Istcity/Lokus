@@ -11,7 +11,25 @@ actor WeatherService {
     private let session: URLSession
     private var weatherCache: [String: (snapshot: CurrentWeatherSnapshot, expiry: Date)] = [:]
     private var precipCache: [String: (alert: PrecipitationAlert, expiry: Date)] = [:]
+    private var climateCache: [String: (normals: (summerC: Double?, winterC: Double?, precipMm: Double?), expiry: Date)] = [:]
     private let cacheTTL: TimeInterval = 30 * 60
+    private let climateCacheTTL: TimeInterval = 24 * 3600
+
+    private static let openMeteoHourlyFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone.current
+        f.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        return f
+    }()
+
+    private static let isoFractionalFormatter: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return f
+    }()
+
+    private static let isoStandardFormatter = ISO8601DateFormatter()
 
     private init() {
         let config = URLSessionConfiguration.default
@@ -77,6 +95,11 @@ actor WeatherService {
 
     /// Open-Meteo iklim normalleri — yerel iklim teyidi için.
     func climateNormals(at coordinate: CLLocationCoordinate2D) async -> (summerC: Double?, winterC: Double?, precipMm: Double?)? {
+        let key = String(format: "%.2f,%.2f", coordinate.latitude, coordinate.longitude)
+        if let cached = climateCache[key], cached.expiry > Date() {
+            return cached.normals
+        }
+
         var components = URLComponents(string: "https://climate-api.open-meteo.com/v1/climate")!
         components.queryItems = [
             URLQueryItem(name: "latitude", value: String(coordinate.latitude)),
@@ -90,7 +113,8 @@ actor WeatherService {
         guard let url = components.url else { return nil }
 
         do {
-            let (data, _) = try await session.data(from: url)
+            let (data, response) = try await session.data(from: url)
+            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return nil }
             guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let monthly = json["monthly"] as? [String: Any],
                   let temps = monthly["temperature_2m_mean"] as? [Double],
@@ -102,7 +126,9 @@ actor WeatherService {
             let summer = summerMonths.map { temps[$0] }.reduce(0, +) / 3
             let winter = winterMonths.map { temps[$0] }.reduce(0, +) / 3
             let annualPrecip = precip.reduce(0, +)
-            return (summer, winter, annualPrecip)
+            let result = (summerC: Optional(summer), winterC: Optional(winter), precipMm: Optional(annualPrecip))
+            climateCache[key] = (result, Date().addingTimeInterval(climateCacheTTL))
+            return result
         } catch {
             return nil
         }
@@ -119,9 +145,6 @@ actor WeatherService {
             return nil
         }
 
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        let fallbackFormatter = ISO8601DateFormatter()
         let now = Date()
         let horizon = now.addingTimeInterval(24 * 3600)
 
@@ -131,7 +154,10 @@ actor WeatherService {
         var rainHours = 0
 
         for index in 0..<min(times.count, precip.count) {
-            guard let hour = formatter.date(from: times[index]) ?? fallbackFormatter.date(from: times[index]) else {
+            let rawTime = times[index]
+            guard let hour = Self.openMeteoHourlyFormatter.date(from: rawTime)
+                    ?? Self.isoFractionalFormatter.date(from: rawTime)
+                    ?? Self.isoStandardFormatter.date(from: rawTime) else {
                 continue
             }
             guard hour >= now, hour <= horizon else { continue }

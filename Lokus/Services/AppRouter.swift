@@ -4,22 +4,18 @@
 import CoreLocation
 import Foundation
 
-/// Uygulama sekmeleri.
+/// Uygulama sekmeleri (native 4 sekme — Apple HIG uyumlu).
 enum AppTab: Int, Hashable, CaseIterable {
     case explore = 0
-    case market = 1
-    case compare = 2
-    case roi = 3
-    case documents = 4
-    case profile = 5
+    case compare = 1
+    case roi = 2
+    case profile = 3
 
     var title: String {
         switch self {
         case .explore: "Keşfet"
-        case .market: "Piyasa"
         case .compare: "Karşılaştır"
         case .roi: "Fizibilite"
-        case .documents: "Belgeler"
         case .profile: "Profil"
         }
     }
@@ -35,16 +31,25 @@ final class AppRouter: ObservableObject {
     @Published var pendingDocumentType: DocumentType?
     @Published var showFavorites = false
     @Published var showTapuGlossary = false
+    @Published var showMarketOverview = false
+    @Published var showDocuments = false
 
     private init() {}
 
     func openExplore(at coordinate: CLLocationCoordinate2D) {
+        showMarketOverview = false
+        showDocuments = false
+        showFavorites = false
         pendingCoordinate = coordinate
         selectedTab = .explore
     }
 
     func openCompare() {
         selectedTab = .compare
+    }
+
+    func openMarket() {
+        showMarketOverview = true
     }
 
     func openROI(at coordinate: CLLocationCoordinate2D?) {
@@ -61,7 +66,7 @@ final class AppRouter: ObservableObject {
 
     func openDocuments(with type: DocumentType? = nil) {
         pendingDocumentType = type
-        selectedTab = .documents
+        showDocuments = true
     }
 
     func openTapuGlossary() {

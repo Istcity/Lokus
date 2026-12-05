@@ -5,12 +5,29 @@ import SwiftUI
 import UserNotifications
 import CoreLocation
 
+/// Konum izni isteğini bellekte canlı tutan yardımcı sınıf.
+private final class OnboardingLocationRequester: NSObject, ObservableObject, CLLocationManagerDelegate {
+    private let manager = CLLocationManager()
+
+    override init() {
+        super.init()
+        manager.delegate = self
+    }
+
+    func request() {
+        manager.requestWhenInUseAuthorization()
+    }
+}
+
 /// Modern, interaktif ilk açılış özeti ve şeffaf izin yönetim sayfası.
 struct OnboardingView: View {
     @Binding var hasSeenOnboarding: Bool
+    @AppStorage("disclaimerAccepted") private var disclaimerAccepted = false
+    @StateObject private var locationRequester = OnboardingLocationRequester()
     @State private var currentPage = 0
     @State private var hasRequestedNotification = false
     @State private var hasRequestedLocation = false
+    @State private var acceptedLegalInOnboarding = true
 
     private let totalPages = 4
 
@@ -58,13 +75,13 @@ struct OnboardingView: View {
                     )
                     .tag(1)
 
-                    // Sayfa 3: Otomatik Tebrikler & Tapu Sözlüğü
+                    // Sayfa 3: Resmi Parsel, Afet & Karşılaştırma
                     featureSlide(
-                        icon: "book.pages.fill",
+                        icon: "shield.lefthalf.filled.badge.checkmark",
                         iconColor: .indigo,
-                        title: "Özel Günler & Tapu Sözlüğü",
-                        description: "Resmi ve dini bayram kutlamaları ile haftada 2 gün (Salı & Cuma 10:00) altın değerinde tapu ipuçları otomatik olarak cihazınıza gelsin.",
-                        highlight: "📖 İntifa, şufa, gabari, iskan terimleri cebinizde"
+                        title: "Risk, İmar ve Karşılaştırma",
+                        description: "Fay hattı, DSİ su koruma havzası, yüksek gerilim ve TCMB/belediye fiyat verileriyle birden fazla bölgeyi tek ekranda kıyaslayın.",
+                        highlight: "⚖️ Veriye dayalı, şeffaf yatırım kararı"
                     )
                     .tag(2)
 
@@ -250,6 +267,15 @@ struct OnboardingView: View {
                     .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
+                // Yasal Bilgilendirme Onayı (ayrı engel ekranına gerek kalmadan akıcı geçiş)
+                Toggle(isOn: $acceptedLegalInOnboarding) {
+                    Text("Sunulan fiyat, imar ve risk analizlerinin bilgi amaçlı olduğunu; resmi işlem öncesi TKGM ve belediyeden teyit gerektiğini okudum.")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                .tint(Color("AccentOrange"))
+                .padding(12)
+                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
             }
             .padding(.horizontal, 20)
 
@@ -270,12 +296,14 @@ struct OnboardingView: View {
     }
 
     private func requestLocationPermission() {
-        let manager = CLLocationManager()
-        manager.requestWhenInUseAuthorization()
+        locationRequester.request()
         hasRequestedLocation = true
     }
 
     private func completeOnboarding() {
+        if acceptedLegalInOnboarding {
+            disclaimerAccepted = true
+        }
         hasSeenOnboarding = true
     }
 }

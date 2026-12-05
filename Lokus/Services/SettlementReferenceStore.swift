@@ -76,14 +76,38 @@ enum SettlementReferenceStore {
     }
 
     private static var cachedIndex: Index?
+    private static var indexLoadTask: Task<Void, Never>?
+    private static let indexLock = NSLock()
 
     static func reloadCache() {
+        indexLock.lock()
         cachedIndex = nil
+        indexLoadTask?.cancel()
+        indexLoadTask = nil
+        indexLock.unlock()
+
         searchLock.lock()
         searchEntries = nil
         searchBuckets = [:]
+        searchLoadTask?.cancel()
         searchLoadTask = nil
         searchLock.unlock()
+    }
+
+    /// 24 MB referans fiyat indeksini arka planda (Main Thread'i kilitlemeden) hazırlar.
+    static func preloadReferenceIndex() {
+        indexLock.lock()
+        let ready = cachedIndex != nil
+        let loading = indexLoadTask != nil
+        indexLock.unlock()
+        guard !ready, !loading else { return }
+
+        let task = Task.detached(priority: .utility) {
+            _ = Self.decodeAndCacheIndex()
+        }
+        indexLock.lock()
+        indexLoadTask = task
+        indexLock.unlock()
     }
 
     /// Seçilen yerleşimin önceden hesaplanmış 3 referans ortalaması (veya en yakın kayıt).
@@ -436,13 +460,10 @@ enum SettlementReferenceStore {
     }
 
     private static func searchSnapshot() -> SearchSnapshot? {
-        if let ready = loadSearchCatalog() {
-            searchLock.lock()
-            let buckets = searchBuckets
-            searchLock.unlock()
-            return SearchSnapshot(entries: ready, buckets: buckets)
-        }
-        return nil
+        searchLock.lock()
+        defer { searchLock.unlock() }
+        guard let ready = searchEntries else { return nil }
+        return SearchSnapshot(entries: ready, buckets: searchBuckets)
     }
 
     @discardableResult
@@ -492,7 +513,30 @@ enum SettlementReferenceStore {
     }
 
     private static func loadIndex() -> Index? {
-        if let cachedIndex { return cachedIndex }
+        indexLock.lock()
+        if let cachedIndex {
+            indexLock.unlock()
+            return cachedIndex
+        }
+        indexLock.unlock()
+
+        if Thread.isMainThread {
+            preloadReferenceIndex()
+            return nil
+        }
+
+        return decodeAndCacheIndex()
+    }
+
+    @discardableResult
+    private static func decodeAndCacheIndex() -> Index? {
+        indexLock.lock()
+        if let cachedIndex {
+            indexLock.unlock()
+            return cachedIndex
+        }
+        indexLock.unlock()
+
         guard let data = VerifiedDataStore.shared.dataPreferringCache(
             bundleResource: "settlement_reference_prices",
             cacheKey: "settlement_reference_prices"
@@ -500,7 +544,10 @@ enum SettlementReferenceStore {
               let index = try? JSONDecoder().decode(Index.self, from: data) else {
             return nil
         }
+        indexLock.lock()
         cachedIndex = index
+        indexLoadTask = nil
+        indexLock.unlock()
         return index
     }
 }

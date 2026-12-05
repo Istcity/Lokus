@@ -115,6 +115,10 @@ final class AdMobService: NSObject, ObservableObject {
             return false
         }
 
+        guard rewardedContinuation == nil else {
+            return false
+        }
+
         isShowingAd = true
         didEarnRewarded = false
         self.rewardedAd = nil
@@ -123,8 +127,14 @@ final class AdMobService: NSObject, ObservableObject {
         return await withCheckedContinuation { continuation in
             rewardedContinuation = continuation
             rewardedAd.present(fromRootViewController: rootVC) { [weak self] in
-                Task { @MainActor in
-                    self?.didEarnRewarded = true
+                if Thread.isMainThread {
+                    MainActor.assumeIsolated {
+                        self?.didEarnRewarded = true
+                    }
+                } else {
+                    Task { @MainActor in
+                        self?.didEarnRewarded = true
+                    }
                 }
             }
         }

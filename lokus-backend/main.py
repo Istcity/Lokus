@@ -38,12 +38,13 @@ app.state.limiter = geo_query.limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
-origins = [o.strip() for o in settings.cors_origins.split(",")]
+origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+allow_all = not origins or origins == ["*"]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins if origins != ["*"] else ["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=["*"] if allow_all else origins,
+    allow_credentials=not allow_all,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 

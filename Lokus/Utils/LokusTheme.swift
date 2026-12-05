@@ -16,7 +16,7 @@ enum LokusTheme {
 
     static func cardBorder(cornerRadius: CGFloat = cardCornerRadius) -> some View {
         RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-            .stroke(Color.white.opacity(0.2), lineWidth: 0.5)
+            .stroke(Color.primary.opacity(0.10), lineWidth: 0.75)
     }
 }
 

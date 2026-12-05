@@ -21,7 +21,9 @@ actor GeoLayerService {
         region: MKCoordinateRegion,
         active: Set<MapOverlayType>
     ) async -> [GeoLayerFeature] {
-        let geoLayers = active.filter { $0 != .faultLines && $0 != .highVoltageLines }
+        let geoLayers = active.filter {
+            $0 != .faultLines && $0 != .highVoltageLines && $0 != .waterBasins && $0 != .rentalYield
+        }
         guard !geoLayers.isEmpty else { return [] }
 
         var remote: [GeoLayerFeature] = []
@@ -49,10 +51,10 @@ actor GeoLayerService {
         base: URL,
         bbox: (minLng: Double, minLat: Double, maxLng: Double, maxLat: Double)
     ) async -> [GeoLayerFeature] {
-        var components = URLComponents(
+        guard var components = URLComponents(
             url: base.appendingPathComponent("api/layers/\(layer.rawValue)/geojson"),
             resolvingAgainstBaseURL: false
-        )!
+        ) else { return [] }
         components.queryItems = [
             URLQueryItem(name: "min_lng", value: String(bbox.minLng)),
             URLQueryItem(name: "min_lat", value: String(bbox.minLat)),

@@ -54,12 +54,15 @@ final class AutoCelebrationAndDictionaryNotificationService {
         let body: String
     }
 
+    private static let maxHolidayNotifications = 24
+    private static let maxDictionaryWeeks = 12 // 12 hafta × 2 gün = 24 bildirim (toplam ≤48, iOS 64 sınırının altında)
+
     private func scheduleFiveYearHolidays(center: UNUserNotificationCenter) {
         let events = generateFiveYearHolidayCalendar()
         let now = Date()
         let cal = Calendar.current
 
-        for event in events {
+        let upcoming: [(event: HolidayEvent, comps: DateComponents, date: Date)] = events.compactMap { event in
             var comps = DateComponents()
             comps.year = event.year
             comps.month = event.month
@@ -67,16 +70,22 @@ final class AutoCelebrationAndDictionaryNotificationService {
             comps.hour = 10 // Sabah tam 10:00
             comps.minute = 0
             comps.timeZone = .current
+            guard let eventDate = cal.date(from: comps), eventDate > now else { return nil }
+            return (event, comps, eventDate)
+        }
+        .sorted { $0.date < $1.date }
+        .prefix(Self.maxHolidayNotifications)
+        .map { $0 }
 
-            guard let eventDate = cal.date(from: comps), eventDate > now else { continue }
-
+        for item in upcoming {
+            let event = item.event
             let content = UNMutableNotificationContent()
             content.title = event.title
             content.body = event.body
             content.sound = .default
             content.userInfo = ["type": "celebration", "id": event.id, "year": event.year]
 
-            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: item.comps, repeats: false)
             let request = UNNotificationRequest(
                 identifier: "lokus_holiday_\(event.id)_\(event.year)",
                 content: content,
@@ -382,8 +391,8 @@ final class AutoCelebrationAndDictionaryNotificationService {
         let calendar = Calendar.current
         let now = Date()
 
-        // Önümüzdeki 20 hafta için dinamik Salı ve Cuma döngüsü
-        for weekOffset in 0..<20 {
+        // Önümüzdeki 12 hafta (24 bildirim) için kayan pencereli Salı ve Cuma döngüsü
+        for weekOffset in 0..<Self.maxDictionaryWeeks {
             guard let targetWeekDate = calendar.date(byAdding: .weekOfYear, value: weekOffset, to: now) else { continue }
             let weekNumber = calendar.component(.weekOfYear, from: targetWeekDate)
             let item = dictionaryBank[abs(weekNumber) % dictionaryBank.count]

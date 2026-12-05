@@ -33,6 +33,21 @@ actor TKGMParcelGeometryService {
 
     // MARK: - Public
 
+    /// `TKGMParcelService` tek HTTP yanıtından gelen ham GeoJSON verisindeki geometriyi
+    /// doğrudan önbelleğe alır; böylece ikinci bir ağ isteği atılmaz.
+    func cacheFromGeoJSON(
+        data: Data,
+        coordinate: CLLocationCoordinate2D,
+        parcel: TKGMParcelResult
+    ) {
+        guard let coords = parseGeoJSON(data: data), !coords.isEmpty else { return }
+        let entry = CachedGeometry(coordinates: coords, fetchedAt: Date())
+        let coordKey = String(format: "%.5f,%.5f", coordinate.latitude, coordinate.longitude)
+        let parcelKey = "\(parcel.mahalleId)-\(parcel.adaNo)-\(parcel.parselNo)"
+        cache[coordKey] = entry
+        cache[parcelKey] = entry
+    }
+
     /// Koordinat üzerinden parsel poligon koordinatlarını çeker.
     /// Önce koordinat-tabanlı (çalışan) endpoint'ten GeoJSON geometry'yi ayrıştırır.
     /// Başarısız olursa fallback olarak mahalleId/ada/parsel endpoint'ini dener.

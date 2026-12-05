@@ -237,14 +237,12 @@ final class MapViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     private var hasReceivedInitialLocation = false
     /// Programatik kamera hareketinden hemen sonra pan sanılmasın.
+    private static let isoDateFormatter = ISO8601DateFormatter()
     private var ignoreFollowBreakUntil: Date?
     private var resolveTask: Task<Void, Never>?
     private var resolveGeneration = 0
 
     init() {
-        faultLines = (try? dataLoader.loadFaultLines()) ?? []
-        highVoltageLines = HighVoltageReferenceStore.lines
-        highVoltageCrossings = HighVoltageReferenceStore.crossings
         locationManager.$currentLocation
             .compactMap { $0 }
             .sink { [weak self] coordinate in
@@ -270,7 +268,22 @@ final class MapViewModel: ObservableObject {
             }
             .store(in: &cancellables)
 
-        refreshBudgetMarkers()
+        // Ağır JSON decode işlemlerini scene-create sırasında Main Thread'i bloklamamak için arka plana al.
+        Task { [weak self] in
+            let loader = self?.dataLoader ?? DataLoader()
+            let (loadedFaults, loadedHVLines, loadedHVCrossings) = await Task.detached(priority: .userInitiated) {
+                let faults = (try? loader.loadFaultLines()) ?? []
+                let hvLines = HighVoltageReferenceStore.lines
+                let hvCrossings = HighVoltageReferenceStore.crossings
+                return (faults, hvLines, hvCrossings)
+            }.value
+
+            guard let self else { return }
+            self.faultLines = loadedFaults
+            self.highVoltageLines = loadedHVLines
+            self.highVoltageCrossings = loadedHVCrossings
+            self.refreshBudgetMarkers()
+        }
 
         // Uygulama açılışında son seçilen/analiz edilen konumu otomatik geri yükle (Persistence)
         if let cached = LastAnalysisCache.load() {
@@ -281,24 +294,14 @@ final class MapViewModel: ObservableObject {
             selectedVillage = cached.village
             nearestVillage = cached.village
             locationAnalysisResult = cached.geoResult
-            
-            var districtId = 0
-            var provincePlate = 0
-            if let (province, district) = try? AdministrativeDataStore.shared.district(
-                provinceName: cached.provinceName,
-                districtName: cached.districtName
-            ) {
-                districtId = district.apiId
-                provincePlate = province.plateNumber
-            }
-            
+
             resolvedSettlement = ResolvedSettlement(
                 village: cached.village,
                 provinceName: cached.provinceName,
                 districtName: cached.districtName,
                 settlementName: cached.settlementName,
-                districtId: districtId,
-                provincePlate: provincePlate,
+                districtId: 0,
+                provincePlate: 0,
                 dataSource: .estimated,
                 officialPopulation: nil,
                 isNeighborhood: true,
@@ -310,6 +313,33 @@ final class MapViewModel: ObservableObject {
             )
             mapPosition = .region(region)
             pins = [MapPin(coordinate: lastCoord, title: cached.settlementName)]
+
+            Task { [weak self] in
+                let ids: (Int, Int) = await Task.detached(priority: .utility) {
+                    if let (province, district) = try? AdministrativeDataStore.shared.district(
+                        provinceName: cached.provinceName,
+                        districtName: cached.districtName
+                    ) {
+                        return (district.apiId, province.plateNumber)
+                    }
+                    return (0, 0)
+                }.value
+                guard let self, self.lastTappedCoordinate.latitude == lastCoord.latitude,
+                      self.lastTappedCoordinate.longitude == lastCoord.longitude,
+                      ids.0 != 0 || ids.1 != 0 else { return }
+                self.resolvedSettlement = ResolvedSettlement(
+                    village: cached.village,
+                    provinceName: cached.provinceName,
+                    districtName: cached.districtName,
+                    settlementName: cached.settlementName,
+                    districtId: ids.0,
+                    provincePlate: ids.1,
+                    dataSource: .estimated,
+                    officialPopulation: nil,
+                    isNeighborhood: true,
+                    settlementApiId: nil
+                )
+            }
         }
     }
 
@@ -647,7 +677,7 @@ final class MapViewModel: ObservableObject {
             GeoDataSource(
                 katman: "poi",
                 kaynak: "Apple MapKit (yerel)",
-                guncellemeTarihi: ISO8601DateFormatter().string(from: Date()).prefix(10).description,
+                guncellemeTarihi: Self.isoDateFormatter.string(from: Date()).prefix(10).description,
                 lisans: "Apple Maps"
             )
         )
@@ -730,7 +760,7 @@ final class MapViewModel: ObservableObject {
                             kaks: fallbackZoning.kaks,
                             yapilasmaTuru: "Tarım / Kırsal Alan",
                             maxKat: fallbackZoning.maxFloors,
-                            sonGuncelleme: ISO8601DateFormatter().string(from: Date()),
+                            sonGuncelleme: Self.isoDateFormatter.string(from: Date()),
                             confidenceLevel: .medium
                         )
                         geoResult = LocationAnalysisResult(
@@ -1089,14 +1119,6 @@ final class MapViewModel: ObservableObject {
             return direct
         }
 
-        if let json = await BackendReferenceService.shared.fetchTKGMParcel(
-            lat: coordinate.latitude,
-            lng: coordinate.longitude
-        ), let parsed = Self.parseTKGM(from: json) {
-            TKGMParcelCache.set(parsed, for: coordinate)
-            return parsed
-        }
-
         return nil
     }
 
@@ -1200,14 +1222,9 @@ final class MapViewModel: ObservableObject {
         }
     }
 
-    /// Seçilen noktanın alt sayfa (sheet) açıkken görünür harita alanının tam ortasında kalmasını sağlar.
+    /// Seçilen noktayı ekranın tam ortasına odaklar (ofset/kayma olmadan).
     func focusCoordinateAboveSheet(_ coordinate: CLLocationCoordinate2D) {
-        // Alt sayfa ekranın alt %50'sini kapladığı için, dokunulan noktanın görünür alanda tam göz hizasında kalması için hafif enlem ofseti
-        let targetCenter = CLLocationCoordinate2D(
-            latitude: coordinate.latitude - 0.0011,
-            longitude: coordinate.longitude
-        )
-        diveInCamera(to: targetCenter, distance: 380, pitch: 45, animated: true)
+        diveInCamera(to: coordinate, distance: 380, pitch: 45, animated: true)
     }
 
     // MARK: - Gölge & Işık Analizi (Yaz / Kış / Bahar Desteği)

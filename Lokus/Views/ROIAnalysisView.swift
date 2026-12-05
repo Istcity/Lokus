@@ -99,7 +99,12 @@ struct ROIAnalysisView: View {
         .alert("Premium veya reklam", isPresented: $showPremiumExportAlert) {
             Button("Tamam", role: .cancel) {}
             Button("Reklam İzle") {
-                Task { _ = await PremiumFeatureGate.unlockExportWithRewardedAd() }
+                Task {
+                    if await PremiumFeatureGate.unlockExportWithRewardedAd(),
+                       let result = viewModel.result {
+                        exportPDF(result: result)
+                    }
+                }
             }
         } message: {
             Text(PremiumFeatureGate.exportDenialMessage)
@@ -381,21 +386,53 @@ struct ROIAnalysisView: View {
                 )
                 Chart(Array(result.fiveYearProjection.enumerated()), id: \.offset) { item in
                     LineMark(
-                        x: .value("Yıl", item.offset),
+                        x: .value("Yıl", item.offset + 1),
+                        y: .value("Değer", item.element)
+                    )
+                    .foregroundStyle(Color("AccentOrange"))
+                    PointMark(
+                        x: .value("Yıl", item.offset + 1),
                         y: .value("Değer", item.element)
                     )
                     .foregroundStyle(Color("AccentOrange"))
                     AreaMark(
-                        x: .value("Yıl", item.offset),
+                        x: .value("Yıl", item.offset + 1),
                         y: .value("Değer", item.element)
                     )
                     .foregroundStyle(Color("AccentOrange").opacity(0.15))
                 }
                 .frame(height: 180)
-                .chartXAxisLabel("Yıl")
-                .chartYAxisLabel("₺")
+                .chartXAxis {
+                    AxisMarks(values: .stride(by: 1)) { value in
+                        AxisGridLine()
+                        if let year = value.as(Int.self) {
+                            AxisValueLabel("Yıl \(year)")
+                        }
+                    }
+                }
+                .chartYAxis {
+                    AxisMarks(position: .trailing) { value in
+                        AxisGridLine()
+                        if let amount = value.as(Double.self) {
+                            AxisValueLabel {
+                                Text(Self.compactCurrency(amount))
+                                    .font(.caption2)
+                            }
+                        }
+                    }
+                }
             }
         }
+    }
+
+    private static func compactCurrency(_ value: Double) -> String {
+        if value >= 1_000_000 {
+            return String(format: "%.1f Mn ₺", value / 1_000_000)
+        }
+        if value >= 1_000 {
+            return "\(Int((value / 1_000).rounded())) B ₺"
+        }
+        return "\(Int(value)) ₺"
     }
 
     private func detailSection(result: ROIResult) -> some View {

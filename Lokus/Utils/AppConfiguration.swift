@@ -54,10 +54,7 @@ enum AppConfiguration {
         }
         return raw == "1" || raw.lowercased() == "true" || raw.lowercased() == "yes"
         #else
-        guard let raw = stringRaw(forKey: "TEST_BYPASS_PREMIUM") else {
-            return false
-        }
-        return raw == "1" || raw.lowercased() == "true" || raw.lowercased() == "yes"
+        false
         #endif
     }
 
@@ -139,11 +136,18 @@ enum AppConfiguration {
     static let geoAttributionText =
         "Parsel ve imar verileri TKGM, ilgili belediyeler ve Çevre Bakanlığı açık veri kaynaklarından derlenmektedir. Bilgilerin güncelliği ve doğruluğu için resmi kaynaklara başvurunuz."
 
-    private static func string(forKey key: String) -> String? {
+    /// `Secrets.plist` içeriği uygulama ömrü boyunca bir kez diskten okunur.
+    private static let secretsDictionary: [String: Any] = {
         guard let url = Bundle.main.url(forResource: secretsFileName, withExtension: "plist"),
               let data = try? Data(contentsOf: url),
-              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-              let value = plist[key] as? String,
+              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any] else {
+            return [:]
+        }
+        return plist
+    }()
+
+    private static func string(forKey key: String) -> String? {
+        guard let value = secretsDictionary[key] as? String,
               !value.isEmpty,
               !value.hasPrefix("YOUR_") else {
             return nil
@@ -153,10 +157,7 @@ enum AppConfiguration {
 
     /// Boolean plist değeri (TEST_BYPASS_PREMIUM vb.).
     fileprivate static func stringRaw(forKey key: String) -> String? {
-        guard let url = Bundle.main.url(forResource: secretsFileName, withExtension: "plist"),
-              let data = try? Data(contentsOf: url),
-              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any],
-              let value = plist[key] as? String,
+        guard let value = secretsDictionary[key] as? String,
               !value.isEmpty else {
             return nil
         }

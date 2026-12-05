@@ -41,21 +41,28 @@ actor TKGMParcelService {
 
         for urlString in candidates {
             guard let url = URL(string: urlString) else { continue }
-            if let result = await fetch(from: url) {
+            if let result = await fetch(from: url, coordinate: coordinate) {
                 return result
             }
         }
         return nil
     }
 
-    private func fetch(from url: URL) async -> TKGMParcelResult? {
+    private func fetch(from url: URL, coordinate: CLLocationCoordinate2D) async -> TKGMParcelResult? {
         var request = URLRequest(url: url)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
 
         do {
             let (data, response) = try await session.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return nil }
-            return parse(data: data)
+            guard let result = parse(data: data) else { return nil }
+            // Aynı yanıttaki parsel sınır geometrisini hemen önbelleğe al (ikinci HTTP isteğini önle).
+            await TKGMParcelGeometryService.shared.cacheFromGeoJSON(
+                data: data,
+                coordinate: coordinate,
+                parcel: result
+            )
+            return result
         } catch {
             return nil
         }

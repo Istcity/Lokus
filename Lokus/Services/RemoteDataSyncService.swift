@@ -60,7 +60,9 @@ actor RemoteDataSyncService {
             }
         }
 
-        if successCount > 0 {
+        // Yalnızca tüm dosyalar hatasız indirildiyse 7 günlük senkron damgasını bas;
+        // kısmi hatalarda bir sonraki açılışta eksik dosyalar yeniden denenebilsin.
+        if successCount > 0, errors.isEmpty {
             store.markSynced(version: manifest?.version)
         }
 
@@ -69,7 +71,13 @@ actor RemoteDataSyncService {
         if successCount > 0 {
             await MainActor.run {
                 RentalYieldAnalyzer.invalidateCache()
+                PriceEngine.reloadCache()
+                SettlementReferenceStore.reloadCache()
+                PublicFacilityReferenceStore.reloadCache()
             }
+            SettlementReferenceStore.preloadReferenceIndex()
+            SettlementReferenceStore.preloadSearchIndex()
+            PublicFacilityReferenceStore.preload()
             await FavoriteNotificationService.evaluateFavoritesAfterDataRefresh()
             await OfflinePrefetchService.prefetchFavoritesAndReferences()
         }
@@ -106,6 +114,8 @@ actor RemoteDataSyncService {
             .init(key: "water_landscape", path: "water_landscape.json", sha256: nil),
             .init(key: "regional_summary", path: "regional_summary.json", sha256: nil),
             .init(key: "administrative_index", path: "administrative_index.json", sha256: nil),
+            .init(key: "turkey_geography", path: "turkey_geography.json", sha256: nil),
+            .init(key: "district_centers", path: "district_centers.json", sha256: nil),
         ]
     }
 

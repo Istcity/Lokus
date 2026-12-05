@@ -6,6 +6,7 @@ import CoreLocation
 
 /// Ham analiz verilerini (Backend Geo, TKGM, Bölgesel Fiyat) LandProperty veya ResidentialProperty modellerine dönüştürür.
 enum PropertyMapper {
+    private static let isoFormatter = ISO8601DateFormatter()
 
     /// Türkçe metin/sayı formatlarına duyarlı alan (m²) çözümleyici
     static func parseArea(_ raw: String?) -> Double? {
@@ -70,8 +71,7 @@ enum PropertyMapper {
         let totalPrice = unitM2 * totalArea
 
         let date: Date = {
-            let formatter = ISO8601DateFormatter()
-            if let dateStr = geo?.zoning?.sonGuncelleme, let d = formatter.date(from: dateStr) {
+            if let dateStr = geo?.zoning?.sonGuncelleme, let d = Self.isoFormatter.date(from: dateStr) {
                 return d
             }
             return Date()
