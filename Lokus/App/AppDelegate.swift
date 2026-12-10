@@ -67,6 +67,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         #if DEBUG
         print("📲 [APNs] Device token registered: \(token)")
         #endif
+        Task {
+            await PushTokenService.registerDeviceToken(token)
+        }
     }
 
     func application(

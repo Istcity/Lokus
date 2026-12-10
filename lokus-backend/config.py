@@ -16,5 +16,12 @@ class Settings(BaseSettings):
     tcmb_evds_api_key: str = ""
     admin_api_key: str = ""
 
+    # Apple Push Notification service (APNs)
+    apns_key_id: str = ""
+    apns_team_id: str = ""
+    apns_bundle_id: str = "com.sinannergiz.lokus"
+    apns_private_key: str = ""  # .p8 içerik metni (satır sonları \n olabilir)
+    push_token_store_path: str = "data/device_tokens.json"
+
 
 settings = Settings()
