@@ -46,6 +46,7 @@ final class TCMBReferenceStore: ObservableObject {
 
     private let storageKey = "tcmb_province_price_cache"
     private let ttl: TimeInterval = 24 * 3600
+    private var inFlightRefreshAllTask: Task<Void, Never>?
 
     private init() {
         load()
@@ -106,18 +107,47 @@ final class TCMBReferenceStore: ObservableObject {
     }
 
     func refreshAllProvinces() async {
-        await refreshBulkFromEVDS()
-        for plate in 1...81 {
-            if cache[plate] == nil || cache[plate]?.isInterpolated == true {
-                if let backend = await fetchFromBackend(plate: plate) {
-                    store(backend)
-                    continue
+        if let existing = inFlightRefreshAllTask {
+            await existing.value
+            return
+        }
+        let task = Task { [weak self] in
+            guard let self else { return }
+            await self.refreshBulkFromEVDS()
+            let missingPlates = (1...81).filter {
+                self.cache[$0] == nil || self.cache[$0]?.isInterpolated == true
+            }
+            for batchStart in stride(from: 0, to: missingPlates.count, by: 8) {
+                let batch = Array(missingPlates[batchStart..<min(batchStart + 8, missingPlates.count)])
+                let results = await withTaskGroup(of: (Int, TCMBProvincePriceReference?).self) { group in
+                    for plate in batch {
+                        group.addTask {
+                            let fetched = await self.fetchFromBackend(plate: plate)
+                            return (plate, fetched)
+                        }
+                    }
+                    var collected: [(Int, TCMBProvincePriceReference?)] = []
+                    for await item in group {
+                        collected.append(item)
+                    }
+                    return collected
                 }
-                if let fallback = Self.interpolate(forPlate: plate, adminProvinceAvg: adminAvg(for: plate), cached: cache) {
-                    store(fallback)
+                for (plate, backend) in results {
+                    if let backend {
+                        self.store(backend)
+                    } else if let fallback = Self.interpolate(
+                        forPlate: plate,
+                        adminProvinceAvg: self.adminAvg(for: plate),
+                        cached: self.cache
+                    ) {
+                        self.store(fallback)
+                    }
                 }
             }
         }
+        inFlightRefreshAllTask = task
+        await task.value
+        inFlightRefreshAllTask = nil
     }
 
     func refreshAllMajorProvinces() async {

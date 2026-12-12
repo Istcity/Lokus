@@ -51,7 +51,12 @@ actor GeoQueryService {
             throw GeoQueryError.backendNotConfigured
         }
 
-        var components = URLComponents(url: base.appendingPathComponent("api/query"), resolvingAgainstBaseURL: false)!
+        guard var components = URLComponents(
+            url: base.appendingPathComponent("api/query"),
+            resolvingAgainstBaseURL: false
+        ) else {
+            throw GeoQueryError.networkUnavailable
+        }
         components.queryItems = [
             URLQueryItem(name: "lat", value: String(lat)),
             URLQueryItem(name: "lng", value: String(lng)),

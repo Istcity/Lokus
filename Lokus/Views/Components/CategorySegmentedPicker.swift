@@ -29,7 +29,7 @@ public struct CategorySegmentedPicker: View {
                         Text(category.shortTitle)
                             .font(.system(size: 11.5, weight: .bold, design: .rounded))
                     }
-                    .foregroundColor(isSelected ? .white : .primary.opacity(0.75))
+                    .foregroundColor(isSelected ? .white : .primary)
                     .padding(.vertical, 7)
                     .padding(.horizontal, 12)
                     .background {
@@ -41,6 +41,7 @@ public struct CategorySegmentedPicker: View {
                     }
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
         .padding(3.5)

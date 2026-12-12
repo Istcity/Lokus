@@ -70,6 +70,7 @@ actor RemoteDataSyncService {
         await MainActor.run { SyncStatusStore.shared.finishSync(result: result) }
         if successCount > 0 {
             await MainActor.run {
+                AdministrativeDataStore.shared.invalidateCache()
                 RentalYieldAnalyzer.invalidateCache()
                 PriceEngine.reloadCache()
                 SettlementReferenceStore.reloadCache()

@@ -31,7 +31,7 @@ CATEGORY_MAP = {
 async def fetch_poi(lat: float, lng: float, radius_m: int = 500) -> POIData:
     """OpenStreetMap Overpass üzerinden POI çeker."""
     query = f"""
-    [out:json][timeout:15];
+    [out:json][timeout:7];
     (
       node["amenity"~"school|kindergarten|hospital|clinic|pharmacy"](around:{radius_m},{lat},{lng});
       node["shop"~"supermarket|convenience"](around:{radius_m},{lat},{lng});
@@ -43,7 +43,7 @@ async def fetch_poi(lat: float, lng: float, radius_m: int = 500) -> POIData:
     """
     try:
         async with aiohttp.ClientSession() as session:
-            async with session.post(OVERPASS_URL, data={"data": query}, timeout=aiohttp.ClientTimeout(total=20)) as resp:
+            async with session.post(OVERPASS_URL, data={"data": query}, timeout=aiohttp.ClientTimeout(total=8)) as resp:
                 if resp.status != 200:
                     logger.warning("Overpass HTTP %s", resp.status)
                     return POIData()

@@ -118,6 +118,16 @@ struct CompareHubView: View {
                 .background(.bar)
             }
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    AppRouter.shared.showFavorites = true
+                } label: {
+                    Label("Favoriler", systemImage: "star.fill")
+                }
+                .accessibilityLabel("Favori bölgeleri aç")
+            }
+        }
         .overlay(alignment: .top) {
             if let toast {
                 Text(toast)
@@ -127,12 +137,13 @@ struct CompareHubView: View {
                     .background(.ultraThinMaterial, in: Capsule())
                     .padding(.top, 8)
                     .transition(.opacity)
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
-                            withAnimation { self.toast = nil }
-                        }
-                    }
             }
+        }
+        .task(id: toast) {
+            guard toast != nil else { return }
+            try? await Task.sleep(for: .seconds(1.4))
+            guard !Task.isCancelled else { return }
+            withAnimation { self.toast = nil }
         }
         .sheet(isPresented: $showCompare) {
             CompareRegionsView(locations: compareStore.slots)

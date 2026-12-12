@@ -11,17 +11,20 @@ import Foundation
 final class AdministrativeDataStore {
     static let shared = AdministrativeDataStore()
 
+    private let lock = NSLock()
     private var cachedIndex: AdministrativeIndex?
 
     private init() {}
 
     func invalidateCache() {
-        cachedIndex = nil
+        lock.withLock { cachedIndex = nil }
     }
 
     /// Tam idari indeksi yükler.
     func loadIndex() throws -> AdministrativeIndex {
-        if let cachedIndex { return cachedIndex }
+        if let existing = lock.withLock({ cachedIndex }) {
+            return existing
+        }
 
         guard let data = VerifiedDataStore.shared.dataPreferringCache(
             bundleResource: Constants.administrativeIndexFileName,
@@ -31,7 +34,7 @@ final class AdministrativeDataStore {
         }
 
         let index = try JSONDecoder().decode(AdministrativeIndex.self, from: data)
-        cachedIndex = index
+        lock.withLock { cachedIndex = index }
         return index
     }
 

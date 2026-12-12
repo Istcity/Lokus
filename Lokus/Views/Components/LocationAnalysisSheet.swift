@@ -43,6 +43,7 @@ struct LocationAnalysisSheet: View {
     @State private var showPremiumExportAlert = false
     @State private var isWatchingAd = false
     @State private var actionToast: String?
+    @State private var toastTask: Task<Void, Never>?
 
     private var resolvedPriceEstimate: PriceEstimate? {
         if let priceEstimate { return priceEstimate }
@@ -479,52 +480,67 @@ struct LocationAnalysisSheet: View {
             }
             Spacer()
             // Sıra: Karşılaştır → Link → PDF → Favori → Çıkış
-            if let settlement, let coordinate {
-                Button {
-                    addToCompare()
-                } label: {
-                    Image(systemName: isInCompare ? "arrow.left.arrow.right.circle.fill" : "arrow.left.arrow.right")
-                        .foregroundStyle(Color("AccentOrange"))
-                }
-                .opacity(!isInCompare && compareStore.isFull ? 0.4 : 1)
-                .accessibilityIdentifier("explore.addCompare")
-                .accessibilityLabel(compareAccessibilityLabel)
-            }
-            if let coordinate {
-                Button {
-                    shareLocationLink(coordinate: coordinate)
-                } label: {
-                    Image(systemName: "link")
-                        .foregroundStyle(Color("AccentOrange"))
-                }
-                .accessibilityIdentifier("explore.shareLink")
-                .accessibilityLabel("Konum linkini paylaş")
-            }
-            Button {
-                Task {
-                    guard await PremiumFeatureGate.ensureExportAccess() else {
-                        showPremiumExportAlert = true
-                        return
+            HStack(spacing: 2) {
+                if let settlement, let coordinate {
+                    Button {
+                        addToCompare()
+                    } label: {
+                        Image(systemName: isInCompare ? "arrow.left.arrow.right.circle.fill" : "arrow.left.arrow.right")
+                            .foregroundStyle(Color("AccentOrange"))
+                            .frame(width: 36, height: 44)
+                            .contentShape(Rectangle())
                     }
-                    await exportPDF()
+                    .opacity(!isInCompare && compareStore.isFull ? 0.4 : 1)
+                    .accessibilityIdentifier("explore.addCompare")
+                    .accessibilityLabel(compareAccessibilityLabel)
                 }
-            } label: {
-                Image(systemName: "square.and.arrow.up")
-                    .foregroundStyle(Color("AccentOrange"))
-            }
-            .accessibilityIdentifier("explore.export")
-            if let settlement, let coordinate {
+                if let coordinate {
+                    Button {
+                        shareLocationLink(coordinate: coordinate)
+                    } label: {
+                        Image(systemName: "link")
+                            .foregroundStyle(Color("AccentOrange"))
+                            .frame(width: 36, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier("explore.shareLink")
+                    .accessibilityLabel("Konum linkini paylaş")
+                }
                 Button {
-                    toggleFavorite(settlement: settlement, coordinate: coordinate)
+                    Task {
+                        guard await PremiumFeatureGate.ensureExportAccess() else {
+                            showPremiumExportAlert = true
+                            return
+                        }
+                        await exportPDF()
+                    }
                 } label: {
-                    Image(systemName: isFavorite ? "star.fill" : "star")
+                    Image(systemName: "square.and.arrow.up")
                         .foregroundStyle(Color("AccentOrange"))
+                        .frame(width: 36, height: 44)
+                        .contentShape(Rectangle())
                 }
-                .accessibilityIdentifier("explore.favorite")
-            }
-            Button { onDismiss?() } label: {
-                Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(.secondary)
+                .accessibilityIdentifier("explore.export")
+                .accessibilityLabel("PDF raporu paylaş")
+                if let settlement, let coordinate {
+                    Button {
+                        toggleFavorite(settlement: settlement, coordinate: coordinate)
+                    } label: {
+                        Image(systemName: isFavorite ? "star.fill" : "star")
+                            .foregroundStyle(Color("AccentOrange"))
+                            .frame(width: 36, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier("explore.favorite")
+                    .accessibilityLabel(isFavorite ? "Favorilerden çıkar" : "Favorilere ekle")
+                }
+                Button { onDismiss?() } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                        .frame(width: 36, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("Kapat")
             }
         }
     }
@@ -544,10 +560,7 @@ struct LocationAnalysisSheet: View {
         let blurb = shareParts.joined(separator: "\n")
         ActivitySharePresenter.present(items: [blurb, url])
         UIPasteboard.general.string = blurb
-        withAnimation { actionToast = "Detaylı analiz paylaşıldı" }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            withAnimation { actionToast = nil }
-        }
+        showToast("Detaylı analiz paylaşıldı")
     }
 
     private var isFavorite: Bool {
@@ -570,25 +583,40 @@ struct LocationAnalysisSheet: View {
     private func addToCompare() {
         guard let settlement, let coordinate else { return }
         if isInCompare {
-            withAnimation { actionToast = "Zaten karşılaştırmada" }
+            showToast("Zaten karşılaştırmada")
         } else if compareStore.isFull {
-            withAnimation { actionToast = "En fazla \(CompareSelectionStore.maxCount) bölge" }
+            showToast("En fazla \(CompareSelectionStore.maxCount) bölge")
         } else if compareStore.add(from: settlement, coordinate: coordinate) {
-            withAnimation { actionToast = "Karşılaştırmaya eklendi" }
+            showToast("Karşılaştırmaya eklendi")
         } else {
-            withAnimation { actionToast = "En fazla \(CompareSelectionStore.maxCount) bölge" }
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            withAnimation { actionToast = nil }
+            showToast("En fazla \(CompareSelectionStore.maxCount) bölge")
         }
     }
 
     private func toggleFavorite(settlement: ResolvedSettlement, coordinate: CLLocationCoordinate2D) {
-        if isFavorite { return }
-        favorites.add(from: settlement, coordinate: coordinate)
-        withAnimation { actionToast = "Favorilere eklendi" }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            withAnimation { actionToast = nil }
+        if let existing = favorites.favorites.first(where: {
+            GeoUtils.namesMatch($0.name, settlement.settlementName)
+                && GeoUtils.namesMatch($0.districtName, settlement.districtName)
+        }) {
+            favorites.remove(existing)
+            UISelectionFeedbackGenerator().selectionChanged()
+            showToast("Favorilerden çıkarıldı")
+        } else {
+            favorites.add(from: settlement, coordinate: coordinate)
+            UISelectionFeedbackGenerator().selectionChanged()
+            showToast("Favorilere eklendi")
+        }
+    }
+
+    private func showToast(_ message: String) {
+        toastTask?.cancel()
+        withAnimation { actionToast = message }
+        toastTask = Task {
+            try? await Task.sleep(for: .seconds(1.6))
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                withAnimation { actionToast = nil }
+            }
         }
     }
 
@@ -675,7 +703,9 @@ struct LocationAnalysisSheet: View {
             )
             await Task.yield()
             ActivitySharePresenter.present(items: [url])
-        } catch {}
+        } catch {
+            showToast("PDF raporu oluşturulamadı")
+        }
     }
 }
 

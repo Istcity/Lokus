@@ -8,14 +8,22 @@ import CoreLocation
 /// Konum izni isteğini bellekte canlı tutan yardımcı sınıf.
 private final class OnboardingLocationRequester: NSObject, ObservableObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
+    @Published var authorizationStatus: CLAuthorizationStatus
 
     override init() {
+        self.authorizationStatus = manager.authorizationStatus
         super.init()
         manager.delegate = self
     }
 
     func request() {
         manager.requestWhenInUseAuthorization()
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        DispatchQueue.main.async {
+            self.authorizationStatus = manager.authorizationStatus
+        }
     }
 }
 
@@ -25,8 +33,7 @@ struct OnboardingView: View {
     @AppStorage("disclaimerAccepted") private var disclaimerAccepted = false
     @StateObject private var locationRequester = OnboardingLocationRequester()
     @State private var currentPage = 0
-    @State private var hasRequestedNotification = false
-    @State private var hasRequestedLocation = false
+    @State private var notificationStatus: UNAuthorizationStatus = .notDetermined
     @State private var acceptedLegalInOnboarding = true
 
     private let totalPages = 4
@@ -41,14 +48,16 @@ struct OnboardingView: View {
                 HStack {
                     LokusBrandView(style: .compact)
                     Spacer()
-                    Button("Turu Atla") {
-                        completeOnboarding()
+                    if currentPage < totalPages - 1 {
+                        Button("Turu Atla") {
+                            withAnimation { currentPage = totalPages - 1 }
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Color.primary.opacity(0.06), in: Capsule())
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Color.primary.opacity(0.06), in: Capsule())
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
@@ -182,105 +191,127 @@ struct OnboardingView: View {
     }
 
     private var permissionsSlide: some View {
-        VStack(spacing: 20) {
-            Spacer()
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 20) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 54))
+                    .foregroundStyle(Color("AccentOrange"))
+                    .padding(.top, 16)
 
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 54))
-                .foregroundStyle(Color("AccentOrange"))
-
-            VStack(spacing: 8) {
-                Text("Deneyiminizi Kişiselleştirin")
-                    .font(.title3.bold())
-                Text("En doğru konum analizleri ve otomatik tapu ipuçları için izinlerinizi onaylayın. İzin vermediğinizde hiçbir bildirim gitmez.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 16)
-            }
-
-            VStack(spacing: 12) {
-                // Bildirim İzni Butonu
-                Button {
-                    requestNotificationPermission()
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: hasRequestedNotification ? "bell.badge.fill" : "bell.fill")
-                            .font(.title3)
-                            .foregroundStyle(Color("AccentOrange"))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Bildirim İzni")
-                                .font(.subheadline.bold())
-                                .foregroundStyle(.primary)
-                            Text("Bayram kutlamaları & haftalık tapu ipuçları")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        if hasRequestedNotification {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(Color("SuccessGreen"))
-                        } else {
-                            Text("İzin Ver")
-                                .font(.caption.bold())
-                                .foregroundStyle(Color("AccentOrange"))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(Color("AccentOrange").opacity(0.12), in: Capsule())
-                        }
-                    }
-                    .padding(12)
-                    .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
-                }
-                .buttonStyle(.plain)
-
-                // Konum İzni Butonu
-                Button {
-                    requestLocationPermission()
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "location.fill")
-                            .font(.title3)
-                            .foregroundStyle(Color("AccentOrange"))
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Konum İzni")
-                                .font(.subheadline.bold())
-                                .foregroundStyle(.primary)
-                            Text("Yakınınızdaki parselleri ve bölge değerlerini görme")
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        if hasRequestedLocation {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundStyle(Color("SuccessGreen"))
-                        } else {
-                            Text("İzin Ver")
-                                .font(.caption.bold())
-                                .foregroundStyle(Color("AccentOrange"))
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(Color("AccentOrange").opacity(0.12), in: Capsule())
-                        }
-                    }
-                    .padding(12)
-                    .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
-                }
-                .buttonStyle(.plain)
-                // Yasal Bilgilendirme Onayı (ayrı engel ekranına gerek kalmadan akıcı geçiş)
-                Toggle(isOn: $acceptedLegalInOnboarding) {
-                    Text("Sunulan fiyat, imar ve risk analizlerinin bilgi amaçlı olduğunu; resmi işlem öncesi TKGM ve belediyeden teyit gerektiğini okudum.")
-                        .font(.caption2)
+                VStack(spacing: 8) {
+                    Text("Deneyiminizi Kişiselleştirin")
+                        .font(.title3.bold())
+                    Text("En doğru konum analizleri ve otomatik tapu ipuçları için izinlerinizi onaylayın. İzin vermediğinizde hiçbir bildirim gitmez.")
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 16)
                 }
-                .tint(Color("AccentOrange"))
-                .padding(12)
-                .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
-            }
-            .padding(.horizontal, 20)
 
-            Spacer()
-            Spacer()
+                VStack(spacing: 12) {
+                    // Bildirim İzni Butonu
+                    Button {
+                        requestNotificationPermission()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: isNotificationGranted ? "bell.badge.fill" : "bell.fill")
+                                .font(.title3)
+                                .foregroundStyle(Color("AccentOrange"))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Bildirim İzni")
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.primary)
+                                Text("Bayram kutlamaları & haftalık tapu ipuçları")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            permissionBadge(
+                                granted: isNotificationGranted,
+                                denied: notificationStatus == .denied
+                            )
+                        }
+                        .padding(12)
+                        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+
+                    // Konum İzni Butonu
+                    Button {
+                        requestLocationPermission()
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "location.fill")
+                                .font(.title3)
+                                .foregroundStyle(Color("AccentOrange"))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Konum İzni")
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(.primary)
+                                Text("Yakınınızdaki parselleri ve bölge değerlerini görme")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            permissionBadge(
+                                granted: isLocationGranted,
+                                denied: locationRequester.authorizationStatus == .denied
+                                    || locationRequester.authorizationStatus == .restricted
+                            )
+                        }
+                        .padding(12)
+                        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+
+                    // Yasal Bilgilendirme Onayı (ayrı engel ekranına gerek kalmadan akıcı geçiş)
+                    Toggle(isOn: $acceptedLegalInOnboarding) {
+                        Text("Sunulan fiyat, imar ve risk analizlerinin bilgi amaçlı olduğunu; resmi işlem öncesi TKGM ve belediyeden teyit gerektiğini okudum.")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                    .tint(Color("AccentOrange"))
+                    .padding(12)
+                    .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 12))
+                }
+                .padding(.horizontal, 20)
+            }
+            .padding(.bottom, 16)
+        }
+        .task {
+            let settings = await UNUserNotificationCenter.current().notificationSettings()
+            notificationStatus = settings.authorizationStatus
+        }
+    }
+
+    private var isNotificationGranted: Bool {
+        notificationStatus == .authorized || notificationStatus == .provisional || notificationStatus == .ephemeral
+    }
+
+    private var isLocationGranted: Bool {
+        locationRequester.authorizationStatus == .authorizedWhenInUse
+            || locationRequester.authorizationStatus == .authorizedAlways
+    }
+
+    @ViewBuilder
+    private func permissionBadge(granted: Bool, denied: Bool) -> some View {
+        if granted {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(Color("SuccessGreen"))
+        } else if denied {
+            Text("Kapalı")
+                .font(.caption.bold())
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(Color.primary.opacity(0.06), in: Capsule())
+        } else {
+            Text("İzin Ver")
+                .font(.caption.bold())
+                .foregroundStyle(Color("AccentOrange"))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(Color("AccentOrange").opacity(0.12), in: Capsule())
         }
     }
 
@@ -288,7 +319,8 @@ struct OnboardingView: View {
         Task {
             let center = UNUserNotificationCenter.current()
             let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
-            hasRequestedNotification = true
+            let settings = await center.notificationSettings()
+            notificationStatus = settings.authorizationStatus
             if granted {
                 await AutoCelebrationAndDictionaryNotificationService.shared.syncNotifications()
             }
@@ -297,7 +329,6 @@ struct OnboardingView: View {
 
     private func requestLocationPermission() {
         locationRequester.request()
-        hasRequestedLocation = true
     }
 
     private func completeOnboarding() {

@@ -217,20 +217,13 @@ struct AdBannerStrip: View {
     var body: some View {
         Group {
             if shouldShowAds {
-                ZStack {
-                    BannerAdView(adUnitID: AppConfiguration.bannerAdUnitID)
-                        .frame(height: bannerHeight)
-                        .frame(maxWidth: .infinity)
-                        .opacity(adMob.bannerLoadState == .loaded ? 1 : 0)
-
-                    if adMob.bannerLoadState != .loaded {
-                        adPlaceholder
-                            .frame(height: bannerHeight)
-                            .frame(maxWidth: .infinity)
-                    }
-                }
-                .background(stripBackground)
-                .clipShape(RoundedRectangle(cornerRadius: inline ? 12 : 0, style: .continuous))
+                BannerAdView(adUnitID: AppConfiguration.bannerAdUnitID)
+                    .frame(height: adMob.bannerLoadState == .loaded ? bannerHeight : 0)
+                    .frame(maxWidth: .infinity)
+                    .opacity(adMob.bannerLoadState == .loaded ? 1 : 0)
+                    .clipped()
+                    .background(adMob.bannerLoadState == .loaded ? stripBackground : Color.clear)
+                    .clipShape(RoundedRectangle(cornerRadius: inline ? 12 : 0, style: .continuous))
             }
         }
         .onAppear {

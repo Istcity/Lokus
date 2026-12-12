@@ -81,21 +81,39 @@ struct MapRadarView: View {
                 .animation(.spring(response: 0.3, dampingFraction: 0.85), value: isSearchFocused)
             }
             .overlay(alignment: .bottom) {
-                if !isMinimalMode {
-                    mapControls
-                        .padding(.horizontal, 16)
-                        // MapInfoPeekBar zaten safeAreaInset içinde olduğu için çift padding eklenmez.
-                        .padding(.bottom, (!showInfoSheet && isShadowPanelExpanded) ? 185 : 74)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isShadowPanelExpanded)
-                        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: showInfoSheet)
-                        .opacity(isSearchFocused || addressSearch.isActive ? 0.35 : 1)
-                        .allowsHitTesting(!(isSearchFocused || addressSearch.isActive))
-                        .transition(.opacity)
-                        .zIndex(1)
-                }
-            }
-            .overlay(alignment: .bottom) {
-                VStack(spacing: 8) {
+                VStack(spacing: 10) {
+                    if !hasCompletedDiscoverTour && !showInfoSheet && !isMinimalMode {
+                        Button {
+                            withAnimation(.easeOut(duration: 0.2)) {
+                                hasCompletedDiscoverTour = true
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                Image(systemName: "hand.tap.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(Color("AccentOrange"))
+                                Text("Analiz için haritada bir noktaya dokunun")
+                                    .font(.caption.weight(.semibold))
+                                Image(systemName: "xmark")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(.ultraThinMaterial, in: Capsule())
+                            .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+                        }
+                        .buttonStyle(.plain)
+                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    }
+
+                    if !isMinimalMode {
+                        mapControls
+                            .opacity(isSearchFocused || addressSearch.isActive ? 0.35 : 1)
+                            .allowsHitTesting(!(isSearchFocused || addressSearch.isActive))
+                            .transition(.opacity)
+                    }
+
                     // Yalnızca Güneş butonuna basıldığında açılan Güneş & Gölge Çubuğu
                     if !showInfoSheet && isShadowPanelExpanded {
                         SolarShadowHorizontalBar(viewModel: viewModel, isVisible: $isShadowPanelExpanded)
@@ -108,17 +126,8 @@ struct MapRadarView: View {
                 .padding(.bottom, 12)
                 .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isShadowPanelExpanded)
                 .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isMinimalMode)
+                .animation(.spring(response: 0.35, dampingFraction: 0.8), value: showInfoSheet)
                 .zIndex(2)
-            }
-
-            .overlay {
-                if !hasCompletedDiscoverTour {
-                    InteractiveCoachTourOverlay(isPresented: Binding(
-                        get: { !hasCompletedDiscoverTour },
-                        set: { if !$0 { hasCompletedDiscoverTour = true } }
-                    ))
-                    .zIndex(10)
-                }
             }
             .onAppear {
                 SettlementReferenceStore.preloadSearchIndex()
@@ -385,15 +394,23 @@ struct MapRadarView: View {
                 showCachedBanner: viewModel.showingCachedGeoData || viewModel.showingOfflineAnalysisCache
             )
         } else {
-            VStack(spacing: 16) {
-                ProgressView("Konum analiz ediliyor…")
-                    .tint(Color("AccentOrange"))
-                Text(viewModel.selectionParcelOrTitle ?? "Seçilen nokta çözümleniyor…")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 10) {
+                    ProgressView()
+                        .tint(Color("AccentOrange"))
+                    Text(viewModel.selectionParcelOrTitle ?? "Konum analiz ediliyor…")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(0..<3, id: \.self) { _ in
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(Color.primary.opacity(0.06))
+                        .frame(height: 68)
+                }
+                Spacer()
             }
-            .padding(32)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .accessibilityIdentifier("explore.analyzing")
         }
     }

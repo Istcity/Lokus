@@ -736,6 +736,15 @@ final class MapViewModel: ObservableObject {
             let resolved = try await resolvedTask
             guard isResolveCurrent(generation) else { return }
 
+            // Yerel yerleşim ve fay verisini hemen yayınla; Render soğuk başlangıcı UI'ı kilitlemesin.
+            resolvedSettlement = updateSelection ? resolved : resolvedSettlement
+            nearestVillage = resolved.village
+            if updateSelection {
+                selectedVillage = resolved.village
+                lastTappedCoordinate = coordinate
+            }
+            assessFaultDistance(at: coordinate)
+
             let geoRaw = await geoTask
             guard isResolveCurrent(generation) else { return }
 

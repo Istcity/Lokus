@@ -18,7 +18,15 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         UNUserNotificationCenter.current().delegate = self
         BackgroundDataRefreshScheduler.register()
         BackgroundDataRefreshScheduler.scheduleNext()
-        BackgroundDataRefreshScheduler.runForegroundSyncIfStale()
+        Task {
+            // Render ücretsiz katmanındaki soğuk başlangıcı önceden uyandır.
+            if let baseURL = AppConfiguration.geoBackendURL {
+                let healthURL = baseURL.appendingPathComponent("health")
+                var request = URLRequest(url: healthURL)
+                request.timeoutInterval = 60
+                _ = try? await URLSession.shared.data(for: request)
+            }
+        }
         Task {
             await FavoriteNotificationService.requestAuthorizationIfNeeded()
             await AutoCelebrationAndDictionaryNotificationService.shared.syncNotifications()
@@ -27,9 +35,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             }
         }
 
-        if let response = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
-            // Yerel bildirimler için response delegate kullanılır; burada remote yok.
-            _ = response
+        if let remotePayload = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
+            Task { @MainActor in
+                _ = FavoriteNotificationService.handleNotificationUserInfo(remotePayload)
+            }
         }
         return true
     }
@@ -89,6 +98,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         #if DEBUG
         print("📨 [APNs] Received push payload: \(userInfo)")
         #endif
-        completionHandler(.newData)
+        completionHandler(.noData)
     }
 }

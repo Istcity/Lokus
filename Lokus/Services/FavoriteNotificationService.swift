@@ -97,7 +97,12 @@ enum FavoriteNotificationService {
     /// Bildirim dokunuşunu Keşfet konumuna yönlendirir.
     @MainActor
     static func handleNotificationResponse(_ response: UNNotificationResponse) -> Bool {
-        let info = response.notification.request.content.userInfo
+        handleNotificationUserInfo(response.notification.request.content.userInfo)
+    }
+
+    /// Bildirim `userInfo` sözlüğünden derin bağlantı veya konum yönlendirmesi yapar.
+    @MainActor
+    static func handleNotificationUserInfo(_ info: [AnyHashable: Any]) -> Bool {
         if let lat = info["lat"] as? Double, let lon = info["lon"] as? Double {
             let coordinate = CLLocationCoordinate2D(latitude: lat, longitude: lon)
             AppRouter.shared.openExplore(at: coordinate)
@@ -114,7 +119,8 @@ enum FavoriteNotificationService {
             LocationViewModel.shared.update(coordinate: coordinate, address: "Favori konum")
             return true
         }
-        if let link = info["deepLink"] as? String, let url = URL(string: link) {
+        if let link = (info["deepLink"] as? String) ?? (info["deep_link"] as? String),
+           let url = URL(string: link) {
             return DeepLinkHandler.handle(url: url)
         }
         if let favoriteId = info["favoriteId"] as? String,

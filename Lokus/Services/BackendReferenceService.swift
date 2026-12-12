@@ -48,7 +48,12 @@ actor BackendReferenceService {
         guard AppConfiguration.isGeoBackendConfigured,
               let base = AppConfiguration.geoBackendURL else { return nil }
 
-        var components = URLComponents(url: base.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
+        guard var components = URLComponents(
+            url: base.appendingPathComponent(path),
+            resolvingAgainstBaseURL: false
+        ) else {
+            return nil
+        }
         if !query.isEmpty { components.queryItems = query }
 
         guard let url = components.url else { return nil }

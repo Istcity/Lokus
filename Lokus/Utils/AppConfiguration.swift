@@ -157,6 +157,9 @@ enum AppConfiguration {
 
     /// Boolean plist değeri (TEST_BYPASS_PREMIUM vb.).
     fileprivate static func stringRaw(forKey key: String) -> String? {
+        if let boolValue = secretsDictionary[key] as? Bool {
+            return boolValue ? "true" : "false"
+        }
         guard let value = secretsDictionary[key] as? String,
               !value.isEmpty else {
             return nil

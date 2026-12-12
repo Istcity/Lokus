@@ -5,7 +5,9 @@ import Foundation
 
 /// APNs cihaz token'ını Lokus backend'ine kaydeder.
 enum PushTokenService {
-    private static let lastSyncedDefaultsKey = "lokus_apns_last_synced_signature"
+    private static let lastSyncedSignatureKey = "lokus_apns_last_synced_signature"
+    private static let lastSyncedAtKey = "lokus_apns_last_synced_at"
+    private static let resyncInterval: TimeInterval = 24 * 60 * 60
 
     private struct RegisterPayload: Encodable {
         let token: String
@@ -27,7 +29,9 @@ enum PushTokenService {
 
         let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
         let signature = "\(baseURL.absoluteString)|\(environment)|\(cleanToken)|\(appVersion ?? "")"
-        if UserDefaults.standard.string(forKey: lastSyncedDefaultsKey) == signature {
+        let lastSyncedAt = UserDefaults.standard.double(forKey: lastSyncedAtKey)
+        let isFresh = (Date().timeIntervalSince1970 - lastSyncedAt) < resyncInterval
+        if UserDefaults.standard.string(forKey: lastSyncedSignatureKey) == signature && isFresh {
             return
         }
 
@@ -50,7 +54,8 @@ enum PushTokenService {
         do {
             let (_, response) = try await URLSession.shared.data(for: request)
             if let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) {
-                UserDefaults.standard.set(signature, forKey: lastSyncedDefaultsKey)
+                UserDefaults.standard.set(signature, forKey: lastSyncedSignatureKey)
+                UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: lastSyncedAtKey)
                 #if DEBUG
                 print("✅ [APNs] Device token synced to backend (\(environment))")
                 #endif
