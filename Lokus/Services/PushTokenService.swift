@@ -34,7 +34,7 @@ enum PushTokenService {
         let endpoint = baseURL.appendingPathComponent("devices/register")
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
-        request.timeoutInterval = 15
+        request.timeoutInterval = 60
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         let payload = RegisterPayload(
