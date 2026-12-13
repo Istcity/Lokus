@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     admin_api_key: str = ""
 
     # Apple Push Notification service (APNs)
+    push_database_url: str = ""  # Opsiyonel: sadece push token'ları için ayrı kalıcı Postgres URL
     apns_key_id: str = ""
     apns_team_id: str = ""
     apns_bundle_id: str = "com.sinannergiz.lokus"

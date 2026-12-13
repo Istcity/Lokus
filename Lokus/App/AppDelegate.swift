@@ -27,12 +27,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
                 _ = try? await URLSession.shared.data(for: request)
             }
         }
+        application.registerForRemoteNotifications()
         Task {
             await FavoriteNotificationService.requestAuthorizationIfNeeded()
             await AutoCelebrationAndDictionaryNotificationService.shared.syncNotifications()
-            await MainActor.run {
-                application.registerForRemoteNotifications()
-            }
         }
 
         if let remotePayload = launchOptions?[.remoteNotification] as? [AnyHashable: Any] {
@@ -72,7 +70,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     ) {
         let tokenParts = deviceToken.map { data in String(format: "%02.2hhx", data) }
         let token = tokenParts.joined()
-        UserDefaults.standard.set(token, forKey: "lokus_apns_device_token")
+        UserDefaults.standard.set(token, forKey: PushTokenService.deviceTokenStorageKey)
         #if DEBUG
         print("📲 [APNs] Device token registered: \(token)")
         #endif

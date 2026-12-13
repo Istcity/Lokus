@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from routers.admin import require_admin_key
 from services.push_service import (
+    get_push_storage_mode,
     is_apns_configured,
     list_device_tokens,
     register_device_token,
@@ -75,6 +76,7 @@ async def notification_stats() -> dict:
         "production": prod,
         "sandbox": sandbox,
         "apns_configured": is_apns_configured(),
+        "storage": get_push_storage_mode(),
     }
 
 
@@ -149,6 +151,7 @@ _PANEL_HTML = """<!doctype html>
         <span class="pill" id="statProd">Prod: —</span>
         <span class="pill" id="statSandbox">Sandbox: —</span>
         <span class="pill" id="statApns">APNs: —</span>
+        <span class="pill" id="statStorage">Depo: —</span>
       </div>
 
       <label for="adminKey">Admin Anahtarı (X-Admin-Key)</label>
@@ -214,6 +217,7 @@ _PANEL_HTML = """<!doctype html>
         document.getElementById("statProd").textContent = "Prod: " + data.production;
         document.getElementById("statSandbox").textContent = "Sandbox: " + data.sandbox;
         document.getElementById("statApns").textContent = "APNs: " + (data.apns_configured ? "Hazır" : "Eksik");
+        document.getElementById("statStorage").textContent = "Depo: " + (data.storage === "postgres" ? "PostgreSQL" : "JSON (geçici)");
       } catch (e) {
         showStatus("Bağlantı hatası: " + e.message, false);
       }

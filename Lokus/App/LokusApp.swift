@@ -6,6 +6,7 @@ import SwiftUI
 @main
 struct LokusApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @AppStorage("appThemeMode") private var appThemeMode: AppThemeMode = .system
 
@@ -22,6 +23,13 @@ struct LokusApp: App {
                 }
                 .onOpenURL { url in
                     _ = DeepLinkHandler.handle(url: url)
+                }
+                .onChange(of: scenePhase) { _, newPhase in
+                    if newPhase == .active {
+                        Task {
+                            await PushTokenService.syncStoredTokenIfNeeded()
+                        }
+                    }
                 }
         }
     }

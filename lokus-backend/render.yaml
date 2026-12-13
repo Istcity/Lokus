@@ -10,6 +10,18 @@ services:
     envVars:
       - key: USE_MOCK_DATA
         value: "true"
+      - key: DATABASE_URL
+        sync: false
       - key: TCMB_EVDS_API_KEY
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: APNS_KEY_ID
+        sync: false
+      - key: APNS_TEAM_ID
+        sync: false
+      - key: APNS_BUNDLE_ID
+        value: "com.sinannergiz.lokus"
+      - key: APNS_PRIVATE_KEY
         sync: false
     plan: free

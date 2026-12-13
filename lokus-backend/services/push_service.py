@@ -15,9 +15,10 @@ import httpx
 import jwt
 from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
 from config import settings
-from database import SessionLocal
+from database import SessionLocal, build_async_engine, engine, is_remote_postgres_url
 from models.device_token import DeviceToken
 
 logger = logging.getLogger(__name__)
@@ -28,6 +29,11 @@ APNS_SANDBOX_HOST = "https://api.sandbox.push.apple.com"
 JWT_TTL_SECONDS = 50 * 60  # Apple 60 dakikaya kadar izin verir; 50 dk'da yenile.
 
 _file_lock = asyncio.Lock()
+_db_init_lock = asyncio.Lock()
+_push_engine: Optional[AsyncEngine] = None
+_push_engine_url: str = ""
+_push_session_factory: Optional[async_sessionmaker[AsyncSession]] = None
+_initialized_table_url: str = ""
 _cached_jwt: Optional[str] = None
 _cached_jwt_at: float = 0.0
 
@@ -77,6 +83,59 @@ def _get_apns_jwt() -> str:
 # MARK: - Token Store (PostgreSQL veya JSON dosya yedeği)
 
 
+def _resolve_push_database_url() -> str:
+    """Push token'ları için kullanılacak Postgres URL'sini belirler (yoksa boş string)."""
+    if settings.push_database_url.strip():
+        return settings.push_database_url.strip()
+    if not settings.use_mock_data and settings.database_url.strip():
+        return settings.database_url.strip()
+    if is_remote_postgres_url(settings.database_url):
+        return settings.database_url.strip()
+    return ""
+
+
+def get_push_storage_mode() -> Literal["postgres", "json"]:
+    """Aktif push token depolama motorunu döner."""
+    return "postgres" if _resolve_push_database_url() else "json"
+
+
+async def _get_push_session_maker() -> async_sessionmaker[AsyncSession]:
+    """Push token tablosunu (yoksa otomatik oluşturarak) hazırlar ve session maker döner."""
+    global _push_engine, _push_engine_url, _push_session_factory, _initialized_table_url
+
+    target_url = _resolve_push_database_url()
+    if not target_url:
+        raise RuntimeError("PostgreSQL push deposu yapılandırılmamış.")
+
+    if target_url == settings.database_url.strip():
+        active_engine = engine
+        active_session_factory = SessionLocal
+    else:
+        if _push_engine is None or _push_engine_url != target_url:
+            _push_engine = build_async_engine(target_url)
+            _push_engine_url = target_url
+            _push_session_factory = async_sessionmaker(
+                _push_engine, class_=AsyncSession, expire_on_commit=False
+            )
+            _initialized_table_url = ""
+        active_engine = _push_engine
+        assert _push_session_factory is not None
+        active_session_factory = _push_session_factory
+
+    if _initialized_table_url != target_url:
+        async with _db_init_lock:
+            if _initialized_table_url != target_url:
+                async with active_engine.begin() as conn:
+                    await conn.run_sync(
+                        lambda sync_conn: DeviceToken.__table__.create(
+                            bind=sync_conn, checkfirst=True
+                        )
+                    )
+                _initialized_table_url = target_url
+
+    return active_session_factory
+
+
 def _json_store_path() -> Path:
     return Path(settings.push_token_store_path)
 
@@ -105,9 +164,10 @@ async def register_device_token(
     app_version: Optional[str] = None,
 ) -> StoredDevice:
     clean_token = token.strip().lower()
-    now_iso = datetime.now(timezone.utc).isoformat()
+    now_dt = datetime.now(timezone.utc)
+    now_iso = now_dt.isoformat()
 
-    if settings.use_mock_data:
+    if get_push_storage_mode() == "json":
         async with _file_lock:
             store = _read_json_store()
             store[clean_token] = {
@@ -124,13 +184,23 @@ async def register_device_token(
             updated_at=now_iso,
         )
 
-    async with SessionLocal() as session:
+    session_factory = await _get_push_session_maker()
+    async with session_factory() as session:
         stmt = (
             pg_insert(DeviceToken)
-            .values(token=clean_token, environment=environment, app_version=app_version)
+            .values(
+                token=clean_token,
+                environment=environment,
+                app_version=app_version,
+                updated_at=now_dt,
+            )
             .on_conflict_do_update(
                 index_elements=[DeviceToken.token],
-                set_={"environment": environment, "app_version": app_version},
+                set_={
+                    "environment": environment,
+                    "app_version": app_version,
+                    "updated_at": now_dt,
+                },
             )
         )
         await session.execute(stmt)
@@ -145,7 +215,7 @@ async def register_device_token(
 
 
 async def list_device_tokens(environment_filter: Optional[str] = None) -> list[StoredDevice]:
-    if settings.use_mock_data:
+    if get_push_storage_mode() == "json":
         async with _file_lock:
             store = _read_json_store()
         devices = [
@@ -161,7 +231,8 @@ async def list_device_tokens(environment_filter: Optional[str] = None) -> list[S
             devices = [d for d in devices if d.environment == environment_filter]
         return devices
 
-    async with SessionLocal() as session:
+    session_factory = await _get_push_session_maker()
+    async with session_factory() as session:
         stmt = select(DeviceToken)
         if environment_filter in ("production", "sandbox"):
             stmt = stmt.where(DeviceToken.environment == environment_filter)
@@ -182,7 +253,7 @@ async def remove_device_tokens(tokens: list[str]) -> int:
         return 0
     clean_tokens = [t.strip().lower() for t in tokens]
 
-    if settings.use_mock_data:
+    if get_push_storage_mode() == "json":
         async with _file_lock:
             store = _read_json_store()
             removed = 0
@@ -194,7 +265,8 @@ async def remove_device_tokens(tokens: list[str]) -> int:
                 _write_json_store(store)
         return removed
 
-    async with SessionLocal() as session:
+    session_factory = await _get_push_session_maker()
+    async with session_factory() as session:
         result = await session.execute(
             delete(DeviceToken).where(DeviceToken.token.in_(clean_tokens))
         )
