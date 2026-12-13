@@ -27,6 +27,8 @@ def _generate_test_p8_pem() -> str:
 def test_register_device_and_stats(tmp_path, monkeypatch):
     store_file = tmp_path / "device_tokens.json"
     monkeypatch.setattr(settings, "use_mock_data", True)
+    monkeypatch.setattr(settings, "database_url", "postgresql+asyncpg://lokus:lokus@localhost:5432/lokus_geo")
+    monkeypatch.setattr(settings, "push_database_url", "")
     monkeypatch.setattr(settings, "push_token_store_path", str(store_file))
     monkeypatch.setattr(settings, "admin_api_key", "secret-admin-key")
 
@@ -69,6 +71,8 @@ def test_register_device_and_stats(tmp_path, monkeypatch):
 def test_send_push_cleans_invalid_tokens(tmp_path, monkeypatch):
     store_file = tmp_path / "device_tokens.json"
     monkeypatch.setattr(settings, "use_mock_data", True)
+    monkeypatch.setattr(settings, "database_url", "postgresql+asyncpg://lokus:lokus@localhost:5432/lokus_geo")
+    monkeypatch.setattr(settings, "push_database_url", "")
     monkeypatch.setattr(settings, "push_token_store_path", str(store_file))
     monkeypatch.setattr(settings, "admin_api_key", "secret-admin-key")
     monkeypatch.setattr(settings, "apns_key_id", "KEY1234567")

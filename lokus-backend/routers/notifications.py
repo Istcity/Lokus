@@ -155,8 +155,11 @@ _PANEL_HTML = """<!doctype html>
       </div>
 
       <label for="adminKey">Admin Anahtarı (X-Admin-Key)</label>
-      <input id="adminKey" type="password" placeholder="ADMIN_API_KEY" autocomplete="off" />
-      <button type="button" class="secondary" id="refreshBtn">Cihaz Sayısını Yenile</button>
+      <input id="adminKey" type="password" placeholder="ADMIN_API_KEY" autocomplete="current-password" />
+      <div class="row">
+        <button type="button" class="secondary" id="refreshBtn">Cihaz Sayısını Yenile</button>
+        <button type="button" class="secondary" id="forgetKeyBtn">Anahtarı Unut</button>
+      </div>
 
       <form id="pushForm">
         <label for="title">Başlık *</label>
@@ -194,8 +197,12 @@ _PANEL_HTML = """<!doctype html>
     const keyInput = document.getElementById("adminKey");
     const statusBox = document.getElementById("statusBox");
     const sendBtn = document.getElementById("sendBtn");
-    const savedKey = sessionStorage.getItem("lokus_admin_key") || "";
-    if (savedKey) keyInput.value = savedKey;
+    const STORAGE_KEY = "lokus_admin_key";
+    const savedKey = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || "";
+    if (savedKey) {
+      keyInput.value = savedKey;
+      localStorage.setItem(STORAGE_KEY, savedKey);
+    }
 
     function showStatus(msg, ok) {
       statusBox.textContent = msg;
@@ -205,7 +212,7 @@ _PANEL_HTML = """<!doctype html>
     async function loadStats() {
       const key = keyInput.value.trim();
       if (!key) return;
-      sessionStorage.setItem("lokus_admin_key", key);
+      localStorage.setItem(STORAGE_KEY, key);
       try {
         const res = await fetch("/admin/notifications/stats", { headers: { "X-Admin-Key": key } });
         const data = await res.json();
@@ -224,13 +231,19 @@ _PANEL_HTML = """<!doctype html>
     }
 
     document.getElementById("refreshBtn").addEventListener("click", loadStats);
+    document.getElementById("forgetKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(STORAGE_KEY);
+      keyInput.value = "";
+      showStatus("Kayıtlı anahtar bu tarayıcıdan temizlendi.", true);
+    });
     if (savedKey) loadStats();
 
     document.getElementById("pushForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const key = keyInput.value.trim();
       if (!key) { showStatus("Lütfen Admin Anahtarını girin.", false); return; }
-      sessionStorage.setItem("lokus_admin_key", key);
+      localStorage.setItem(STORAGE_KEY, key);
 
       sendBtn.disabled = true;
       sendBtn.textContent = "Gönderiliyor...";
